@@ -1,0 +1,14 @@
+name: energo-delo
+services:
+  energo-delo:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      ENERGO_MODEL_PROVIDER: local
+      ENERGO_MAIL_MODE: local
+    volumes:
+      - ./data/runtime:/app/data/runtime
+      - ./data/cache:/app/data/cache
+      - ./artifacts:/app/artifacts
+    restart: "no"

@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pyc
+.DS_Store
+data/cache/
+data/runtime/
+artifacts/tmp/
+.playwright-cli/
+tmp/
+output/playwright/*.zip
+*.tsbuildinfo
+output/energo-delo-submission.zip

@@ -1,0 +1,101 @@
+[
+  {
+    "file": "Акт_11.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+    "to": "lawyer@demo.local",
+    "message_id": "<acef66a9a5bd4f0bbb4f94827cfc9919@energo.local>"
+  },
+  {
+    "file": "Акт_10.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "8286123b10bce0f74e9c292e944217d537dea47df4503b6a45298b06370f3738",
+    "to": "lawyer@demo.local",
+    "message_id": "<6628c939a99340bbaa7c2170774a6641@energo.local>"
+  },
+  {
+    "file": "Акт_09.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "9d9d878868149ec947a7ddf730c8293a107222602fe9e7086a9f1258fd041ca6",
+    "to": "lawyer@demo.local",
+    "message_id": "<5bdf7361ae044f02b59283ade01f8f89@energo.local>"
+  },
+  {
+    "file": "Акт_08.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "a5dc97237f80221a7c5314627e70a3f4ef53b3eff91746e1d7cf701c46d0564b",
+    "to": "lawyer@demo.local",
+    "message_id": "<9671d8fcf7e54310b0291350f1352647@energo.local>"
+  },
+  {
+    "file": "Акт_07.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "d1fdd45b0e944a7eff12dd1cf094396d72f0c66626921995295735687b1b5e57",
+    "to": "lawyer@demo.local",
+    "message_id": "<e2f258de9b2a493283cd7621adb81abf@energo.local>"
+  },
+  {
+    "file": "Акт_06.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "9a0f3398a26f0dd9cfc1892e025065c9653a3501d935ef38b780f50d4935b129",
+    "to": "lawyer@demo.local",
+    "message_id": "<b095925a195d477aa61dc9b532c0e622@energo.local>"
+  },
+  {
+    "file": "Акт_05.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "a4245ad3b2fbb8ee3caf182d57e64842771de4d809d11d355f124b1ffb9e2536",
+    "to": "lawyer@demo.local",
+    "message_id": "<df8e2fd3332e4f45919665cc6fb4fe8c@energo.local>"
+  },
+  {
+    "file": "Акт_04.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "6503dacbfa9df665387c140441a2bc5f88d547fe1fb7aef1a81df22bd8b45fd8",
+    "to": "lawyer@demo.local",
+    "message_id": "<852e0bb76deb46c0bcac2b3f01e1f4ed@energo.local>"
+  },
+  {
+    "file": "Акт_03.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "beba06420a9265d50b50dbf72c7f9ba2357f00411e05326f293108b19170e99e",
+    "to": "lawyer@demo.local",
+    "message_id": "<7a9299cf74dd497eae229fc806731200@energo.local>"
+  },
+  {
+    "file": "Акт_02.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "ad203b6133800cbb68ab7069f3efabc9ba09c4629d60349d5c1db1ecaa16d54c",
+    "to": "lawyer@demo.local",
+    "message_id": "<d4e0a2cdb3384046ba4a4e62ef922576@energo.local>"
+  },
+  {
+    "file": "Акт_01.pdf",
+    "status": "local",
+    "received": true,
+    "attachment_sha256_verified": true,
+    "sha256": "b5d5b9c2dab45b2f4211b8c9883d58a6f78ce3bc70ad22f540109a9a3c63dde2",
+    "to": "lawyer@demo.local",
+    "message_id": "<94fc503614544c0a8d5e686ba0a9b62f@energo.local>"
+  }
+]
