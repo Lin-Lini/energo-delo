@@ -768,10 +768,16 @@ progress::-moz-progress-bar {
   border-radius: 5px;
   flex-shrink: 0;
 }
-.file-icon.xml {
+.file-icon.xml,
+.file-icon.fssp {
   color: #7e9c82;
   background: #f1f6ef;
   border-color: #e4eee2;
+}
+.file-icon.writ {
+  color: #8d7a55;
+  background: #f8f4eb;
+  border-color: #eee7d7;
 }
 .document-name-button > span:last-child {
   display: block;
@@ -885,14 +891,43 @@ progress::-moz-progress-bar {
   color: #9eabb1;
   font-size: 9px;
   border-top: 1px solid var(--line);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.table-range {
+  margin-right: auto;
+}
+.page-size-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.page-size-select select {
+  border: 1px solid #e6ebed;
+  border-radius: 4px;
+  padding: 6px;
+  background: #fff;
+  color: #637d87;
+  font: inherit;
+  font-size: 11px;
 }
 .table-pagination {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
 }
-.table-pagination > button {
-  font-size: 9px;
+.pagination-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pagination-gap {
+  width: 18px;
+  text-align: center;
+}
+.table-pagination button {
+  font-size: 11px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -901,8 +936,21 @@ progress::-moz-progress-bar {
   color: #7d909a;
   padding: 7px 9px;
   border-radius: 4px;
+  min-width: 30px;
+  height: 30px;
+  justify-content: center;
 }
-.table-pagination > button:disabled {
+.table-pagination button:hover:not(:disabled) {
+  background: #f1f7f3;
+  border-color: #b7d2c2;
+}
+.table-pagination button[aria-current="page"] {
+  background: #edf5ef;
+  border-color: #aacbb8;
+  color: #34765c;
+  font-weight: 600;
+}
+.table-pagination button:disabled {
   background: #fafbfc;
   color: #a7b2b6;
 }
@@ -2224,12 +2272,16 @@ progress::-moz-progress-bar {
 }
 .pipeline {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 17px;
-  margin-top: 25px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+  margin: 25px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.pipeline > div {
+.pipeline-step {
   position: relative;
+  min-width: 0;
+  text-align: center;
 }
 .pipeline-icon {
   width: 39px;
@@ -2239,7 +2291,7 @@ progress::-moz-progress-bar {
   border-radius: 9px;
   background: #f1f6ee;
   color: #9cb28e;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
 }
 .pipeline strong {
   font-size: 11px;
@@ -2250,11 +2302,13 @@ progress::-moz-progress-bar {
   font-size: 9px;
   margin-top: 6px;
   color: #afbea7;
+  line-height: 1.6;
 }
 .pipeline-arrow {
   position: absolute;
-  right: 12%;
-  top: 10px;
+  left: calc(100% + 16px);
+  top: 19.5px;
+  transform: translate(-50%, -50%);
   color: #c4d1bd;
 }
 .config-grid {
@@ -2866,11 +2920,29 @@ progress::-moz-progress-bar {
     padding: 20px;
   }
   .pipeline {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 23px 15px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .pipeline-step {
+    display: grid;
+    grid-template-columns: 39px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    text-align: left;
+    align-items: center;
+  }
+  .pipeline-icon {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .pipeline p {
+    grid-column: 2;
+    margin-top: 3px;
   }
   .pipeline-arrow {
-    right: 4%;
+    left: 19.5px;
+    top: calc(100% + 12.5px);
+    transform: translate(-50%, -50%) rotate(90deg);
   }
   .pipeline strong {
     font-size: 10px;
@@ -3052,7 +3124,7 @@ progress::-moz-progress-bar {
     border-radius: 0;
   }
   .pipeline {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {

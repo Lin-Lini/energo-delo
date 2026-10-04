@@ -8,6 +8,7 @@ import {
   Check,
   CheckCheck,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   CircleHelp,
   FileCheck2,
@@ -103,6 +104,7 @@ export default function App() {
     error: boolean;
   } | null>(null);
   const [tablePage, setTablePage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const notify = useCallback(
     (message: string, error = false) => setToast({ message, error }),
@@ -141,7 +143,7 @@ export default function App() {
     const timer = window.setTimeout(() => setToast(null), 6500);
     return () => window.clearTimeout(timer);
   }, [toast]);
-  useEffect(() => setTablePage(1), [query, filter, typeFilter]);
+  useEffect(() => setTablePage(1), [query, filter, typeFilter, pageSize]);
 
   const closeDocument = useCallback(() => setSelectedId(null), []);
   const closeUpload = useCallback(() => setUploadOpen(false), []);
@@ -168,9 +170,21 @@ export default function App() {
       }),
     [documents, query, filter, typeFilter],
   );
-  const pageSize = 12;
   const tablePageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentTablePage = Math.min(tablePage, tablePageCount);
+  useEffect(() => {
+    setTablePage((current) => Math.min(current, tablePageCount));
+  }, [tablePageCount]);
+  const pageNumbers = Array.from(
+    { length: tablePageCount },
+    (_, index) => index + 1,
+  ).filter(
+    (page) =>
+      tablePageCount <= 7 ||
+      page === 1 ||
+      page === tablePageCount ||
+      Math.abs(page - currentTablePage) <= 1,
+  );
   const visibleDocuments = filtered.slice(
     (currentTablePage - 1) * pageSize,
     currentTablePage * pageSize,
@@ -848,30 +862,72 @@ export default function App() {
                       </table>
                     </div>
                     <footer className="table-footer">
-                      <span>
+                      <span
+                        className="table-range"
+                        role="status"
+                        aria-live="polite"
+                      >
                         {selected.size ? `Выбрано: ${selected.size} · ` : ""}
                         Показано {(currentTablePage - 1) * pageSize + 1}–
                         {Math.min(currentTablePage * pageSize, filtered.length)}{" "}
                         из {filtered.length}
                       </span>
-                      <div className="table-pagination">
+                      <label className="page-size-select">
+                        На странице
+                        <select
+                          aria-label="Документов на странице"
+                          value={pageSize}
+                          onChange={(event) =>
+                            setPageSize(Number(event.target.value))
+                          }
+                        >
+                          {[10, 20, 50].map((size) => (
+                            <option key={size} value={size}>
+                              {size}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <nav
+                        className="table-pagination"
+                        aria-label="Страницы документов"
+                      >
                         <button
+                          aria-label="Предыдущая страница документов"
                           disabled={currentTablePage <= 1}
                           onClick={() => setTablePage(currentTablePage - 1)}
                         >
-                          Назад
+                          <ChevronLeft size={15} />
                         </button>
-                        <span>
-                          {currentTablePage}{" "}
-                          <span className="muted">/ {tablePageCount}</span>
-                        </span>
+                        {pageNumbers.map((page, index) => (
+                          <span className="pagination-item" key={page}>
+                            {index > 0 && page - pageNumbers[index - 1] > 1 && (
+                              <span
+                                className="pagination-gap"
+                                aria-hidden="true"
+                              >
+                                …
+                              </span>
+                            )}
+                            <button
+                              aria-label={`Страница ${page}`}
+                              aria-current={
+                                page === currentTablePage ? "page" : undefined
+                              }
+                              onClick={() => setTablePage(page)}
+                            >
+                              {page}
+                            </button>
+                          </span>
+                        ))}
                         <button
+                          aria-label="Следующая страница документов"
                           disabled={currentTablePage >= tablePageCount}
                           onClick={() => setTablePage(currentTablePage + 1)}
                         >
-                          Далее <ChevronRight size={13} />
+                          <ChevronRight size={15} />
                         </button>
-                      </div>
+                      </nav>
                     </footer>
                   </>
                 )}

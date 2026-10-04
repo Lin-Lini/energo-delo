@@ -4,10 +4,10 @@ import {
   AlertCircle,
   Check,
   Clock3,
-  FileCode2,
   FileText,
+  Landmark,
   LoaderCircle,
-  ScanLine,
+  ScrollText,
 } from "lucide-react";
 import type { DocumentStatus, DocumentType } from "./types";
 
@@ -119,16 +119,16 @@ export function FileIcon({
   type?: string;
 }) {
   const xml = filename.toLowerCase().endsWith(".xml");
-  const Icon = xml
-    ? FileCode2
-    : type === "writ" ||
-        type === "enforcement_writ" ||
-        type === "execution_writ"
-      ? ScanLine
-      : FileText;
+  const writ = ["writ", "enforcement_writ", "execution_writ"].includes(
+    type || "",
+  );
+  const fssp = ["fssp", "fssp_order"].includes(type || "");
+  const Icon = fssp ? Landmark : writ ? ScrollText : FileText;
   return (
-    <span className={`file-icon ${xml ? "xml" : ""}`}>
-      <Icon size={21} strokeWidth={1.6} />
+    <span
+      className={`file-icon ${fssp ? "fssp" : writ ? "writ" : xml ? "xml" : ""}`}
+    >
+      <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
     </span>
   );
 }

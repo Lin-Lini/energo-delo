@@ -161,7 +161,7 @@ export default function DocumentViewer({
       >
         <header className="viewer-header">
           <div className="viewer-title-group">
-            <span className="eyebrow">Карточка документа</span>
+            <span className="eyebrow">Документ</span>
             <h2 id="viewer-title">
               {document?.filename || "Загрузка документа…"}
             </h2>

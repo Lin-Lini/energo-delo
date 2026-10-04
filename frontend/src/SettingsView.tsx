@@ -105,7 +105,7 @@ export default function SettingsView({
       </div>
       <section className="settings-card pipeline-card">
         <h3>Путь документа</h3>
-        <div className="pipeline">
+        <ol className="pipeline" aria-label="Этапы обработки документа">
           {[
             { icon: FolderOpen, title: "Приём", text: "PDF и XML" },
             {
@@ -125,18 +125,22 @@ export default function SettingsView({
             },
             { icon: FileCheck2, title: "Результат", text: "Таблица и письма" },
           ].map((step, index) => (
-            <div key={step.title}>
+            <li className="pipeline-step" key={step.title}>
               <span className="pipeline-icon">
-                <step.icon size={20} />
+                <step.icon size={20} aria-hidden="true" />
               </span>
               <strong>{step.title}</strong>
               <p>{step.text}</p>
               {index < 4 && (
-                <ChevronRight className="pipeline-arrow" size={17} />
+                <ChevronRight
+                  className="pipeline-arrow"
+                  size={17}
+                  aria-hidden="true"
+                />
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
       <section className="settings-card">
         <h3>Текущая конфигурация</h3>
