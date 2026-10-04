@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-04",
+  "scope": "Documentation aligned with backend after MR 3; frontend source unchanged",
+  "tests_passed": 285,
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "markdown_file_links": "README, runtime architecture and report registry checked",
+  "example_toml": "all parsed",
+  "live_interfaces": {
+    "a2a": {
+      "protocol": "1.0",
+      "unauthorized_rejected": true,
+      "message_received": true,
+      "output_pseudonymized": true
+    },
+    "mcp": {
+      "transport": "stdio",
+      "tools": [
+        "ask_copilot",
+        "explain_field",
+        "get_document",
+        "get_workflow_trace",
+        "search_documents"
+      ],
+      "resources": 1,
+      "prompts": 1,
+      "output_pseudonymized": true
+    },
+    "document_unchanged": true
+  },
+  "paid_model_calls": false,
+  "limits": [
+    "Documentation update is not a new extraction quality measurement",
+    "Large Qwen full comparison and external employee inbox remain unverified"
+  ]
+}
