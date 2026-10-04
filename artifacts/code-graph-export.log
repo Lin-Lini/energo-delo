@@ -1,2 +1,1 @@
-  warning: skill at /Users/lin-lin/.codex/skills/graphify is from graphify 0.9.46, package is 0.9.70. Run 'graphify install --platform codex' to update it (a plain 'graphify install' refreshes only the detected platform).
 graph.html written - open in any browser, no server needed

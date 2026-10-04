@@ -1,4 +1,3 @@
-  warning: skill at /Users/lin-lin/.codex/skills/graphify is from graphify 0.9.46, package is 0.9.70. Run 'graphify install --platform codex' to update it (a plain 'graphify install' refreshes only the detected platform).
 [graphify extract] scanning /Users/lin-lin/Desktop/хакатоны/интерРАО/backend/app
 [graphify extract] found 21 code, 0 docs, 0 papers, 0 images
 [graphify extract] AST extraction on 21 code files...

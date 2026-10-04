@@ -1,4 +1,3 @@
-  warning: skill at /Users/lin-lin/.codex/skills/graphify is from graphify 0.9.46, package is 0.9.70. Run 'graphify install --platform codex' to update it (a plain 'graphify install' refreshes only the detected platform).
 Graph: graphify-out/graph.json (279 nodes) | Traversal: BFS depth=2 | Start: ['ModelAdapter', 'process_file()', 'read_pdf()', 'pdf_reader.py', 'validation.py'] | 136 nodes found
 
 [!] TRUNCATED: showing 48 of 136 nodes (~1100-token budget). The answer may be among the 88 cut nodes — raise the token budget (CLI: --budget) or narrow the query (e.g. context_filter=['call'], or get_node for a specific symbol).
