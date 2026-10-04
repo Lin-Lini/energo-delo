@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     smtp_host: str = "127.0.0.1"
     smtp_port: int = 1025
     smtp_user: str = ""
-    smtp_password: str = ""
+    smtp_password: str = Field(default="", repr=False, exclude=True)
     smtp_starttls: bool = False
     auto_mail: bool = True
     max_file_bytes: int = 30 * 1024 * 1024

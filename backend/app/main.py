@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import logging
 import re
 import shutil
 import uuid
@@ -26,6 +27,8 @@ from app.pipeline import Worker
 from app.runtime_keys import runtime_key
 from app.store import RevisionConflict, Store
 from app.validation import validate_result, validate_value
+
+log = logging.getLogger(__name__)
 
 
 class Correction(BaseModel):
@@ -171,7 +174,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     @app.get("/api/documents")
     def documents(
-        page: int | None = Query(default=None, ge=1),
+        page: int | None = Query(default=None, ge=1, le=2147483647),
         page_size: int = Query(default=20, ge=1, le=100),
         query: str = Query(default="", max_length=240),
         status: str = "all",
@@ -193,16 +196,22 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     @app.get("/api/documents/{doc_id}/file")
     def original(doc_id: str):
         row = get_document(doc_id)
+        if not Path(row["path"]).is_file():
+            raise HTTPException(404, "Оригинал документа недоступен")
+        is_pdf = Path(row["path"]).suffix.lower() == ".pdf"
         return FileResponse(
             row["path"],
-            media_type="application/pdf" if row["path"].endswith(".pdf") else "application/xml",
+            media_type="application/pdf" if is_pdf else "application/xml",
             filename=Path(row["filename"]).name,
-            content_disposition_type="inline",
+            content_disposition_type="inline" if is_pdf else "attachment",
+            headers={} if is_pdf else {"Content-Security-Policy": "default-src 'none'; sandbox"},
         )
 
     @app.get("/api/documents/{doc_id}/pages/{number}")
     def page(doc_id: str, number: int):
         row = get_document(doc_id)
+        if not Path(row["path"]).is_file():
+            raise HTTPException(404, "Оригинал документа недоступен")
         if Path(row["path"]).suffix.lower() != ".pdf":
             raise HTTPException(400, "Просмотр страниц доступен для PDF")
         try:
@@ -269,8 +278,12 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         row = get_document(doc_id)
         if row["status"] != "error":
             raise HTTPException(409, "Повторная обработка доступна для документов с ошибкой")
-        with store.connect() as db:
-            db.execute("UPDATE documents SET status='queued',error=NULL WHERE id=?", (doc_id,))
+        if row["result"] or row["revision"]:
+            raise HTTPException(
+                409, "У документа уже есть результат или правки. Повтор не должен их заменять."
+            )
+        if not store.retry_failed(doc_id):
+            raise HTTPException(409, "Документ уже изменён. Обновите карточку и повторите действие.")
         worker.wake_event.set()
         return {"id": doc_id, "status": "queued"}
 
@@ -284,16 +297,18 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         )
         if not paths:
             raise HTTPException(404, "Учебные данные не установлены; см. README")
-        batch_id = store.create_batch()
-        added = 0
+        documents = []
         for path in paths:
             relative = str(path.relative_to(base)) if path.is_relative_to(base) else f"legal_acts/{path.name}"
-            _, new = store.add_document(
-                relative, path.resolve(), hashlib.sha256(path.read_bytes()).hexdigest(), batch_id
-            )
-            added += int(new)
+            documents.append((relative, path.resolve(), hashlib.sha256(path.read_bytes()).hexdigest()))
+        batch_id, duplicates = store.add_batch(documents)
         worker.wake_event.set()
-        return {"id": batch_id, "total": len(paths), "added": added, "duplicates": len(paths) - added}
+        return {
+            "id": batch_id,
+            "total": len(paths),
+            "added": len(paths) - len(duplicates),
+            "duplicates": len(duplicates),
+        }
 
     @app.post("/api/batches", status_code=202)
     async def upload(files: list[UploadFile] = File(...)):
@@ -320,18 +335,25 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
                 path = directory / f"{uuid.uuid4().hex}{extension}"
                 path.write_bytes(body)
                 staged.append((name, path, hashlib.sha256(body).hexdigest()))
-            batch_id = store.create_batch()
-            added = 0
-            for name, path, digest in staged:
-                _, new = store.add_document(name, path.resolve(), digest, batch_id)
-                added += int(new)
-                if not new:
-                    path.unlink()
-            worker.wake_event.set()
-            return {"id": batch_id, "total": len(files), "added": added, "duplicates": len(files) - added}
+            batch_id, duplicates = store.add_batch(staged)
         except Exception:
             shutil.rmtree(directory, ignore_errors=True)
             raise
+        # Once registered, originals must survive even if cleanup of a duplicate fails.
+        for path in duplicates:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                log.warning("Could not remove a staged duplicate from batch %s", batch_id)
+        if len(duplicates) == len(staged):
+            shutil.rmtree(directory, ignore_errors=True)
+        worker.wake_event.set()
+        return {
+            "id": batch_id,
+            "total": len(files),
+            "added": len(files) - len(duplicates),
+            "duplicates": len(duplicates),
+        }
 
     @app.get("/api/export")
     def export(format: str = "xlsx"):
@@ -363,6 +385,8 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         row = next((r for r in store.list_outbox() if r["id"] == mail_id), None)
         if row is None:
             raise HTTPException(404, "Письмо не найдено")
+        if not Path(row["path"]).is_file():
+            raise HTTPException(404, "Файл письма недоступен")
         return FileResponse(row["path"], media_type="message/rfc822", filename=f"{mail_id}.eml")
 
     @app.get("/api/evaluation")

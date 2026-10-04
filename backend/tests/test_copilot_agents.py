@@ -350,3 +350,58 @@ def test_decimal_tool_detects_one_kopeck_excess():
     from app.integrations.finance_server import check_amounts
 
     assert check_amounts("100.00", ["100.01"]).exceeds_total
+
+
+@pytest.mark.parametrize(
+    "answer", ["На странице 7 указано взыскание 1250 руб.", "Взыскание 1250 руб., стр. 7."]
+)
+def test_copilot_can_reference_the_cited_document_page(answer):
+    source = Source(id="S001", filename="court.pdf", page=7, kind="document", text="Взыскать 1250 руб.")
+    validate_draft(Draft(answer=answer, citations=[Citation(source_id="S001", quote=source.text)]), [source])
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Основной долг 7 рублей.",
+        "Долг 7руб.",
+        "Взыскать -1250 руб.",
+        "Взыскать 1250 руб. на странице 8.",
+        "На странице 7 долг 7 руб.",
+        "На странице 7руб.",
+    ],
+)
+def test_page_metadata_does_not_support_a_debt_value_or_another_page(answer):
+    source = Source(
+        id="S001", filename="court.pdf", page=7, kind="document", text="Дело 8. Взыскать 1250 руб."
+    )
+    with pytest.raises(ValueError):
+        validate_draft(
+            Draft(answer=answer, citations=[Citation(source_id="S001", quote=source.text)]), [source]
+        )
+
+
+def test_copilot_cannot_name_an_uncited_source_as_its_evidence():
+    sources = [
+        Source(id="S001", filename="court.pdf", kind="document", text="Взыскать 1250 руб."),
+        Source(id="S002", filename="court.pdf", kind="registry", text="Запись реестра"),
+    ]
+    with pytest.raises(ValueError):
+        validate_draft(
+            Draft(
+                answer="По источнику S002 сумма 1250 руб.",
+                citations=[Citation(source_id="S001", quote="Взыскать")],
+            ),
+            sources,
+        )
+
+
+def test_copilot_resolves_a_localized_reference_only_to_a_cited_source():
+    source = Source(id="S002", filename="court.pdf", kind="document", text="Пени 1250 руб.", page=1)
+    draft = Draft(
+        answer="Пени 1250 руб. (С002).", citations=[{"source_id": "S002", "quote": "Пени 1250 руб."}]
+    )
+    validate_draft(draft, [source])
+    assert draft.answer == "Пени 1250 руб. (S002)."
+    with pytest.raises(ValueError, match="Citation is outside"):
+        validate_draft(Draft(answer="Источник С003.", citations=draft.citations), [source])

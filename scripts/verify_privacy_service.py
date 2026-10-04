@@ -1,11 +1,16 @@
 """Run inside the application container; never prints data, token or replacement map."""
 
+import argparse
 import json
 from pathlib import Path
 
 import httpx
 from app.config import settings
 from app.privacy_client import protect
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=Path("/app/artifacts/tmp/privacy-service-check.json"))
+args = parser.parse_args()
 
 texts = [
     "ИВАНОВ ИВАН ИВАНОВИЧ. ИНН = 012345678901. Дата рождения 01.02.1990.",
@@ -43,5 +48,6 @@ report = {
     "unauthorized_rejected": True,
     "pii_recall_measured": False,
 }
-Path("/app/artifacts/privacy-service-check.json").write_text(json.dumps(report, indent=2) + "\n")
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))

@@ -71,6 +71,12 @@ class Draft(BaseModel):
     citations: list[Citation] = Field(min_length=1, max_length=8)
 
 
+class NumericEvidenceError(ValueError):
+    def __init__(self, pages: int, values: int):
+        super().__init__("Unsupported numeric detail")
+        self.diagnostics = {"unsupported_page_references": pages, "unsupported_numeric_values": values}
+
+
 def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple[list[Source], bool]:
     sources, used, limited = [], 0, False
 
@@ -143,12 +149,16 @@ def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple
 
 def validate_draft(draft: Draft, sources: list[Source]) -> None:
     allowed = {s.id: s for s in sources}
+    cited = {citation.source_id for citation in draft.citations}
     for citation in draft.citations:
         source = allowed.get(citation.source_id)
         if source is None or citation.quote not in source.text:
             raise ValueError("Citation is outside transmitted evidence")
+    references = list(re.finditer(r"\b[SС]\d{3,}\b", draft.answer))
+    if any("S" + reference.group()[1:] not in cited for reference in references):
+        raise ValueError("Citation is outside transmitted evidence")
     # Catch invented numeric details as well as fabricated source references.
-    pattern = r"(?<!\w)\d[\d.,/-]*(?:[ \u00a0\u202f]\d{3}[\d.,/-]*)*(?!\w)"
+    pattern = r"(?<!\d)[+-]?\d[\d.,/-]*(?:[ \u00a0\u202f]\d{3}[\d.,/-]*)*(?!\d)"
 
     def canonical(number):
         raw = number.rstrip(".,").replace(" ", "").replace("\u00a0", "").replace("\u202f", "")
@@ -162,10 +172,30 @@ def validate_draft(draft: Draft, sources: list[Source]) -> None:
 
     available = " ".join(s.text + " " + s.filename for s in sources)
     supported = {canonical(n) for n in re.findall(pattern, available)}
-    if any(canonical(n) not in supported for n in re.findall(pattern, draft.answer)):
-        raise ValueError("Unsupported numeric detail")
+    cited_pages = {s.page for s in sources if s.id in cited and s.kind == "document" and s.page is not None}
+    unsupported_pages, unsupported_values = 0, 0
+    for number in re.finditer(pattern, draft.answer):
+        if any(ref.start() <= number.start() and number.end() <= ref.end() for ref in references):
+            continue
+        prefix = draft.answer[max(0, number.start() - 30) : number.start()]
+        is_page = re.search(r"\b(?:стр\.|страниц(?:а|е|у|ы|ах))\s*$", prefix, re.IGNORECASE)
+        value = number.group().rstrip(".,")
+        if is_page:
+            suffix = draft.answer[number.end() :].lstrip().casefold()
+            if (
+                not value.isdecimal()
+                or int(value) not in cited_pages
+                or suffix.startswith(("руб", "коп", "₽"))
+            ):
+                unsupported_pages += 1
+        elif canonical(number.group()) not in supported:
+            unsupported_values += 1
+    if unsupported_pages or unsupported_values:
+        raise NumericEvidenceError(unsupported_pages, unsupported_values)
     if re.search(r"https?://|\bsk-[A-Za-z0-9_-]+|Bearer\s+\S+", draft.answer):
         raise ValueError("External links or credentials are not an answer")
+    # Russian answers sometimes localize the source prefix. Resolve only validated citations.
+    draft.answer = re.sub(r"\bС(\d{3,})\b", r"S\1", draft.answer)
 
 
 class CopilotService:
@@ -383,6 +413,8 @@ class CopilotService:
                             "Unknown privacy token": "unknown_privacy_token",
                         }.get(str(error), "invalid_model_json")
                     )
+                    if isinstance(error, NumericEvidenceError):
+                        model_run["grounding"] = error.diagnostics
                 event["status"] = model_run["status"]
             else:
                 event["status"] = "skipped"

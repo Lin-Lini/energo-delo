@@ -1,6 +1,7 @@
 """Regressions for evidence validation, review, export and delivery boundaries."""
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -37,7 +38,9 @@ def config(tmp_path):
 def register(store, tmp_path, filename="sample.pdf"):
     source = tmp_path / "original.pdf"
     source.write_bytes(b"%PDF-immutable-original")
-    doc_id, _ = store.add_document(filename, source, "unique-test-document", store.create_batch())
+    doc_id, _ = store.add_document(
+        filename, source, hashlib.sha256(source.read_bytes()).hexdigest(), store.create_batch()
+    )
     return doc_id, source
 
 

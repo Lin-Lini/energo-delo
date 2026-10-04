@@ -15,6 +15,7 @@ artifacts/tmp/
 .playwright-cli/
 tmp/
 output/playwright/*.zip
+output/playwright/verification-*/
 *.tsbuildinfo
 output/energo-delo-submission.zip
 graphify-out/

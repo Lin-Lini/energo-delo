@@ -86,9 +86,7 @@ def main():
             ]
             model_failures = [r for r in runs if r["status"] != "completed"]
             # Keep provider failures visible without skipping export/mail fallback checks.
-            (args.output / "model-runs.json").write_text(
-                json.dumps(runs, ensure_ascii=False, indent=2)
-            )
+            (args.output / "model-runs.json").write_text(json.dumps(runs, ensure_ascii=False, indent=2))
             if cfg.model_provider != "local":
                 assert runs and all(r["schema_version"] == "1.2" for r in runs)
                 for doc in result_entries:

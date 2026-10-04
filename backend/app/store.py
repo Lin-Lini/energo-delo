@@ -134,9 +134,13 @@ class Store:
 
     @contextmanager
     def connect(self):
-        with sqlite3.connect(self.database, timeout=30) as db:
+        db = sqlite3.connect(self.database, timeout=30)
+        try:
             db.row_factory = sqlite3.Row
-            yield db
+            with db:
+                yield db
+        finally:
+            db.close()
 
     def create_batch(self) -> str:
         batch_id = uuid.uuid4().hex
@@ -146,15 +150,47 @@ class Store:
 
     def add_document(self, filename: str, path: Path, digest: str, batch_id: str) -> tuple[str, bool]:
         with self.connect() as db:
-            existing = db.execute("SELECT id FROM documents WHERE sha256=?", (digest,)).fetchone()
-            doc_id = existing["id"] if existing else uuid.uuid4().hex
-            if not existing:
-                db.execute(
-                    "INSERT INTO documents(id,filename,path,sha256,batch_id,created_at) VALUES(?,?,?,?,?,?)",
-                    (doc_id, filename, self.encode_path(path), digest, batch_id, now()),
-                )
-            db.execute("INSERT OR IGNORE INTO batch_documents VALUES(?,?)", (batch_id, doc_id))
+            db.execute("BEGIN IMMEDIATE")
+            return self._add_document(db, filename, path, digest, batch_id)
+
+    def _add_document(self, db, filename: str, path: Path, digest: str, batch_id: str) -> tuple[str, bool]:
+        existing = db.execute("SELECT id FROM documents WHERE sha256=?", (digest,)).fetchone()
+        doc_id = existing["id"] if existing else uuid.uuid4().hex
+        if not existing:
+            db.execute(
+                "INSERT INTO documents(id,filename,path,sha256,batch_id,created_at) VALUES(?,?,?,?,?,?)",
+                (doc_id, filename, self.encode_path(path), digest, batch_id, now()),
+            )
+        db.execute("INSERT OR IGNORE INTO batch_documents VALUES(?,?)", (batch_id, doc_id))
         return doc_id, existing is None
+
+    def add_batch(self, documents: list[tuple[str, Path, str]]) -> tuple[str, list[Path]]:
+        """Register a whole batch atomically; return paths the caller can discard as duplicates."""
+        batch_id = uuid.uuid4().hex
+        duplicates = []
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("INSERT INTO batches VALUES (?, ?)", (batch_id, now()))
+            for filename, path, digest in documents:
+                _, added = self._add_document(db, filename, path, digest, batch_id)
+                if not added:
+                    duplicates.append(path)
+        return batch_id, duplicates
+
+    def retry_failed(self, doc_id: str) -> bool:
+        with self.connect() as db:
+            saved = db.execute(
+                "UPDATE documents SET status='queued',error=NULL "
+                "WHERE id=? AND status='error' AND result IS NULL AND revision=0",
+                (doc_id,),
+            )
+            if saved.rowcount != 1:
+                return False
+            db.execute(
+                "INSERT INTO audit(document_id,created_at,action,payload) VALUES(?,?,?,?)",
+                (doc_id, now(), "retry", json.dumps({"before": "error", "after": "queued"})),
+            )
+        return True
 
     def recover(self):
         with self.connect() as db:
