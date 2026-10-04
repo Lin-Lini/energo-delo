@@ -1,6 +1,0 @@
-[graphify extract] scanning /Users/lin-lin/Desktop/хакатоны/интерРАО/backend/app
-[graphify extract] found 21 code, 0 docs, 0 papers, 0 images
-[graphify extract] AST extraction on 21 code files...
-[graphify extract] wrote /Users/lin-lin/Desktop/хакатоны/интерРАО/graphify-out/graph.json: 279 nodes, 567 edges, 13 communities
-[graphify extract] wrote /Users/lin-lin/Desktop/хакатоны/интерРАО/graphify-out/.graphify_analysis.json
-[graphify extract] next: run `graphify cluster-only /Users/lin-lin/Desktop/хакатоны/интерРАО` to generate GRAPH_REPORT.md and name communities

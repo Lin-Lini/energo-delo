@@ -199,7 +199,7 @@ npm run build
 
 Backend: Python, [FastAPI](https://fastapi.tiangolo.com/), Pydantic, SQLite, PyMuPDF, Tesseract, defusedxml, openpyxl, httpx и aiosmtpd. Координатор распределяет очередь между отдельными процессами обработки; по умолчанию их два. Для одного локального экземпляра не нужны Redis или распределенные сервисы. Python- и JavaScript-зависимости фиксируются `uv.lock` и `package-lock.json`.
 
-Архитектура, требования, макеты экранов и критерии приемки: [docs/implementation-plan.md](docs/implementation-plan.md). Сценарий показа: [docs/demo-script.md](docs/demo-script.md). Локальная ветка реализации: `feature/legal-document-assistant`.
+Архитектура, требования, макеты экранов и критерии приемки: [docs/implementation-plan.md](docs/implementation-plan.md). Сценарий показа: [docs/demo-script.md](docs/demo-script.md). Бэкенд, OCR, модели и инфраструктура развиваются в ветке `feature/energo-delo-prototype`. [Порядок разработки и условия merge](CONTRIBUTING.md).
 
 ## Ограничения и дальнейшая проверка
 
