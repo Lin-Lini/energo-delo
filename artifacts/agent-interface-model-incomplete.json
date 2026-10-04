@@ -1,0 +1,40 @@
+{
+  "a2a": {
+    "protocol": "1.0",
+    "unauthorized_rejected": true,
+    "message_received": true,
+    "output_pseudonymized": true
+  },
+  "mcp": {
+    "transport": "stdio",
+    "tools": [
+      "ask_copilot",
+      "explain_field",
+      "get_document",
+      "get_workflow_trace",
+      "search_documents"
+    ],
+    "resources": 1,
+    "prompts": 1,
+    "output_pseudonymized": true
+  },
+  "model": {
+    "mode": "fallback",
+    "metadata": {
+      "prompt_version": "copilot/1.1",
+      "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+      "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+      "profile": "proxy-qwen",
+      "privacy": {
+        "version": "privacy/1.0",
+        "boundary": "service",
+        "redactions": 8
+      },
+      "status": "failed",
+      "error": "incomplete_response"
+    },
+    "citations": 0,
+    "context_limited": true
+  },
+  "document_unchanged": true
+}

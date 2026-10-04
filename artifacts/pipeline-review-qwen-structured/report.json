@@ -1,0 +1,141 @@
+{
+  "profile": "proxy-qwen",
+  "worker_processes": 2,
+  "elapsed_seconds": 40.483,
+  "scope": "fresh isolated registry; warm OCR cache; real local SMTP; optional paid API",
+  "overview": {
+    "total": 7,
+    "processed": 6,
+    "review": 3,
+    "lawyer": 1,
+    "pending_lawyer": 0,
+    "errors": 1,
+    "pages": 15,
+    "ocr_pages": 9,
+    "processing": false,
+    "by_type": {
+      "court_order": 1,
+      "execution_writ": 2,
+      "fssp": 2,
+      "legal_act": 1,
+      "unknown": 1
+    },
+    "model": {
+      "provider": "openai-compatible",
+      "name": "qwen/qwen3.6-35b-a3b",
+      "available": null,
+      "profile": "proxy-qwen",
+      "configured": true,
+      "check": null
+    },
+    "mail_mode": "local"
+  },
+  "model_runs": [
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_version": "extraction/qwen/1.3",
+      "prompt_sha256": "249e9c86be16d9c97c059b78d1068a86187972f2a12e13065f5511174ac5d090",
+      "context_sha256": "f9fa812218306ea095023c637fdcff52671676836f2cc56792c81a479b40abf9",
+      "context_chars": 7012,
+      "context_coverage": {
+        "complete": true,
+        "included_pages": [
+          1,
+          2
+        ],
+        "omitted_pages": [],
+        "partial_pages": []
+      },
+      "latency_ms": 30187,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 3805,
+        "completion_tokens": 3196,
+        "total_tokens": 7001
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_version": "extraction/qwen/1.3",
+      "prompt_sha256": "e104d149d011295ed8910d35cea4dc3548d916d49f1bcbb102302f7f18244fd5",
+      "context_sha256": "2ef4be3053183fcb5fcc1a80e3092b07ce45c83240fdb04b39ded59c607556ad",
+      "context_chars": 4231,
+      "context_coverage": {
+        "complete": true,
+        "included_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "omitted_pages": [],
+        "partial_pages": []
+      },
+      "latency_ms": 18857,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 2962,
+        "completion_tokens": 1776,
+        "total_tokens": 4738
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_version": "extraction/qwen/1.3",
+      "prompt_sha256": "fa0681f68135e0ef27fdda6127972286bfbf1636a7ee17abf65a8a589cbafdc0",
+      "context_sha256": "ca24840d46648a7dd6647bfecf3d79121694bcce6b8d1b03ffc34347a3473a63",
+      "context_chars": 4802,
+      "context_coverage": {
+        "complete": true,
+        "included_pages": [
+          1
+        ],
+        "omitted_pages": [],
+        "partial_pages": []
+      },
+      "latency_ms": 9076,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 2936,
+        "completion_tokens": 803,
+        "total_tokens": 3739
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 0,
+      "rejected": 0
+    }
+  ],
+  "duplicate_preserves_count": true,
+  "revision_conflict": 409,
+  "human_review": true,
+  "xlsx_exact_columns": true,
+  "csv_members": 5,
+  "failed_document_present_in_export": true,
+  "mail_count": 1,
+  "attachment_sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+  "repeat_delivery": {
+    "sent": 0,
+    "skipped": 1,
+    "errors": []
+  },
+  "pdf_preview": 200
+}

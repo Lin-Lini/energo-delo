@@ -1,0 +1,31 @@
+[project]
+name = "energo-delo"
+version = "0.1.0"
+description = "Local evidence-first court document assistant"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "python-multipart>=0.0.20,<1",
+  "pydantic-settings>=2.8,<3",
+  "pymupdf>=1.25,<2",
+  "openpyxl>=3.1,<4",
+  "defusedxml>=0.7,<1",
+  "httpx>=0.28,<1",
+  "pillow>=11,<13",
+  "pytesseract>=0.3.13,<1",
+  "pymorphy3>=2.0,<3",
+  "aiosmtpd>=1.4,<2",
+  "mcp>=2,<3",
+  "a2a-sdk[http-server]>=1,<2",
+]
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

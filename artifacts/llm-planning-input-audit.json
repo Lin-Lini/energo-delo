@@ -1,0 +1,90 @@
+{
+  "checked_on": "2026-10-04",
+  "model_calls": 0,
+  "purpose": "LLM planning inputs only; no new model integration",
+  "main": {
+    "manifest_files_verified": 72,
+    "sha256_mismatches": []
+  },
+  "legal_acts": {
+    "manifest_files_verified": 14,
+    "sha256_mismatches": []
+  },
+  "columns": {
+    "ocr": [
+      "тип документа",
+      "Файл",
+      "улица",
+      "дом",
+      "кв",
+      "фамилия",
+      "имя",
+      "отчетство",
+      "фио",
+      "дата рождения",
+      "паспорт",
+      "снилс",
+      "инн",
+      "дело_номер",
+      "дело_дата",
+      "период_дз_начало",
+      "период_дз_оконч",
+      "дз_осн",
+      "дз_пени",
+      "дз_пошлина",
+      "соответчики_кол-во",
+      "соответчики_фио"
+    ],
+    "xml": [
+      "FileName",
+      "DocType",
+      "DocType2",
+      "DebtorType",
+      "DocDate",
+      "IdDebtText",
+      "IdDocNo",
+      "IdDocDate",
+      "IdDeloNo",
+      "IdDeloDate",
+      "IdDebtSum",
+      "IpNo",
+      "IdType",
+      "DbtrAdr",
+      "street",
+      "dom",
+      "kv",
+      "DbtrName",
+      "date_start",
+      "date_end",
+      "rub_deb",
+      "rub_peni",
+      "rub_poshlina",
+      "rub_post"
+    ]
+  },
+  "baseline_dataset": {
+    "documents": 76,
+    "pdfs": 55,
+    "xmls": 21,
+    "pages": 144,
+    "processed_pdf_pages": 144,
+    "page_methods": {
+      "text": 91,
+      "ocr": 53
+    }
+  },
+  "baseline_groups": {
+    "ocr": {
+      "nonempty_expected": 436,
+      "nonempty_correct": 405,
+      "missing_expected": 6,
+      "unexpected_populated": 5
+    },
+    "xml": {
+      "nonempty_expected": 438,
+      "nonempty_correct": 436,
+      "missing_expected": 2,
+      "unexpected_populated": 4
+    }
+  }
+}

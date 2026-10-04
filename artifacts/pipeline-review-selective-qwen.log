@@ -1,0 +1,14 @@
+/Users/lin-lin/Desktop/хакатоны/интерРАО/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/Users/lin-lin/Desktop/хакатоны/интерРАО/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/Users/lin-lin/Desktop/хакатоны/интерРАО/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Document dfa322b1ce864ed9a2ef1a5a46e2ebc0 failed: ParseError
+Traceback (most recent call last):
+  File "/Users/lin-lin/Desktop/хакатоны/интерРАО/scripts/verify_pipeline.py", line 175, in <module>
+    main()
+  File "/Users/lin-lin/Desktop/хакатоны/интерРАО/scripts/verify_pipeline.py", line 87, in main
+    assert all(r["status"] == "completed" for r in runs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

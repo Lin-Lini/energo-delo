@@ -1,0 +1,93 @@
+### Result
+{"pagination":{"passed":true,"total":77,"sizes":[10,20,50],"boundary_pages":true,"search_reset":true,"empty":true},"document_title_and_icons":true,"pipeline_desktop":[{"icon":{"x":409.1953125,"y":415.546875},"arrow":{"x":518.3984375,"y":415.546875}},{"icon":{"x":627.59375,"y":415.546875},"arrow":{"x":736.796875,"y":415.546875}},{"icon":{"x":845.9921875,"y":415.546875},"arrow":{"x":955.1953125,"y":415.546875}},{"icon":{"x":1064.390625,"y":415.546875},"arrow":{"x":1173.59375,"y":415.546875}},{"icon":{"x":1282.7890625,"y":415.546875},"arrow":null}],"pipeline_mobile":[{"icon":{"x":58.5,"y":1017.140625},"arrow":{"x":58.5,"y":1049.140625}},{"icon":{"x":58.5,"y":1081.140625},"arrow":{"x":58.5,"y":1113.140625}},{"icon":{"x":58.5,"y":1145.140625},"arrow":{"x":58.5,"y":1177.140625}},{"icon":{"x":58.5,"y":1209.140625},"arrow":{"x":58.5,"y":1241.140625}},{"icon":{"x":58.5,"y":1273.140625},"arrow":null}],"mobile_pagination":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+const checks = {};
+await page.reload();
+function verify(condition, message) {
+  if (!condition) throw new Error(message);
+}
+const rows = page.locator('.documents-table tbody tr');
+const range = page.locator('.table-range');
+await rows.first().waitFor();
+const initialRange = await range.innerText();
+const total = Number(initialRange.match(/из (\d+)/)[1]);
+verify(await rows.count() === 10, 'Default page size must be 10');
+verify(await page.getByRole('button', {name: 'Предыдущая страница документов'}).isDisabled(), 'First page previous must be disabled');
+const firstName = await rows.first().innerText();
+await page.getByRole('button', {name: 'Следующая страница документов'}).click();
+verify((await range.innerText()).includes('11–20'), 'Next page range');
+verify((await rows.first().innerText()) !== firstName, 'Page contents must change');
+const last = Math.ceil(total / 10);
+await page.getByRole('button', {name: `Страница ${last}`, exact: true}).click();
+verify(await rows.count() === total - (last - 1) * 10, 'Last page rows');
+verify(await page.getByRole('button', {name: 'Следующая страница документов'}).isDisabled(), 'Last page next must be disabled');
+await page.getByRole('combobox', {name: 'Документов на странице'}).selectOption('20');
+verify(await rows.count() === 20 && (await range.innerText()).includes('1–20'), 'Page size20 resets to first');
+await page.getByRole('combobox', {name: 'Документов на странице'}).selectOption('50');
+verify(await rows.count() === 50, 'Page size50');
+await page.getByRole('combobox', {name: 'Документов на странице'}).selectOption('10');
+await page.getByRole('button', {name: 'Страница 2', exact: true}).click();
+await page.getByRole('textbox', {name: 'Поиск по названию документа'}).fill('ocr_020');
+verify(await rows.count() === 1 && (await range.innerText()).includes('1–1'), 'Search resets page');
+await page.getByRole('textbox', {name: 'Поиск по названию документа'}).fill('no_such_document_qa');
+await page.getByRole('heading', {name: 'Документы не найдены'}).waitFor();
+verify(await page.getByRole('navigation', {name: 'Страницы документов'}).count() === 0, 'No pagination for empty results');
+await page.getByRole('button', {name: 'Сбросить фильтры'}).click();
+checks.pagination = {passed: true, total, sizes: [10,20,50], boundary_pages: true, search_reset: true, empty: true};
+await page.locator('.table-footer').scrollIntoViewIfNeeded();
+await page.screenshot({path:'output/playwright/updated-pagination.png',fullPage:true});
+
+await page.getByRole('combobox', {name: 'Тип документа'}).selectOption('fssp');
+verify(await rows.count() === 10, 'FSSP first page');
+verify(await rows.locator('svg.lucide-landmark').count() === 10, 'FSSP uses authority icon');
+await page.getByRole('textbox', {name: 'Поиск по названию документа'}).fill('.xml');
+verify(await rows.locator('svg.lucide-landmark').count() === await rows.count(), 'XML keeps semantic FSSP icon');
+await page.getByRole('textbox', {name: 'Поиск по названию документа'}).fill('');
+await page.getByRole('combobox', {name: 'Тип документа'}).selectOption('execution_writ');
+verify(await rows.locator('svg.lucide-scroll-text').count() === await rows.count(), 'Writ uses formal document icon');
+await rows.first().getByRole('button', {name: /^Открыть /}).click();
+const dialog = page.getByRole('dialog');
+await dialog.waitFor();
+verify(await dialog.locator('.viewer-title-group .eyebrow').textContent() === 'Документ', 'Document title');
+await dialog.locator('.fields-list').waitFor();
+await dialog.locator('.document-page').evaluate(image => image.complete || new Promise(resolve => image.addEventListener('load',resolve,{once:true})));
+await page.screenshot({path:'output/playwright/updated-document.png'});
+await page.keyboard.press('Escape');
+checks.document_title_and_icons = true;
+
+await page.getByRole('button', {name: 'Среда обработки', exact:true}).click();
+await page.getByRole('heading', {name:'Путь документа'}).waitFor();
+async function pipelineGeometry(vertical) {
+  const positions = await page.locator('.pipeline-step').evaluateAll(steps => steps.map(step => {
+    const icon=step.querySelector('.pipeline-icon').getBoundingClientRect();
+    const arrow=step.querySelector('.pipeline-arrow')?.getBoundingClientRect();
+    return {icon:{x:icon.x+icon.width/2,y:icon.y+icon.height/2},arrow:arrow?{x:arrow.x+arrow.width/2,y:arrow.y+arrow.height/2}:null};
+  }));
+  if (vertical) {
+    verify(Math.max(...positions.map(p=>p.icon.x))-Math.min(...positions.map(p=>p.icon.x)) < 1, 'Mobile icon centers aligned');
+    positions.slice(0,-1).forEach((p,i)=>verify(Math.abs(p.arrow.x-p.icon.x)<1 && p.arrow.y>p.icon.y && p.arrow.y<positions[i+1].icon.y,'Mobile arrow between stages'));
+  } else {
+    verify(Math.max(...positions.map(p=>p.icon.y))-Math.min(...positions.map(p=>p.icon.y)) < 1, 'Desktop icon centers aligned');
+    positions.slice(0,-1).forEach((p,i)=>verify(Math.abs(p.arrow.y-p.icon.y)<1 && Math.abs(p.arrow.x-(p.icon.x+positions[i+1].icon.x)/2)<1,'Desktop arrow centered between stages'));
+  }
+  return positions;
+}
+checks.pipeline_desktop = await pipelineGeometry(false);
+await page.evaluate(() => window.scrollTo(0,0));
+await page.screenshot({path:'output/playwright/updated-pipeline-desktop.png',fullPage:true});
+await page.setViewportSize({width:390,height:844});
+checks.pipeline_mobile = await pipelineGeometry(true);
+await page.locator('.pipeline-card').screenshot({path:'output/playwright/updated-pipeline-mobile.png'});
+await page.getByRole('button', {name:/Реестр документов/}).click();
+await page.getByRole('combobox', {name:'Тип документа'}).selectOption('all');
+await page.locator('.table-footer').scrollIntoViewIfNeeded();
+const navBox = await page.getByRole('navigation',{name:'Страницы документов'}).boundingBox();
+verify(navBox.x >= 0 && navBox.x+navBox.width <= 390, 'Mobile pagination fits viewport');
+await page.screenshot({path:'output/playwright/updated-pagination-mobile.png',fullPage:true});
+checks.mobile_pagination = true;
+await page.setViewportSize({width:1440,height:980});
+return checks;
+})(page);
+```

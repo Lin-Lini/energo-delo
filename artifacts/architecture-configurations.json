@@ -1,0 +1,71 @@
+{
+  "scope": "local configurations; startup included; no API/mail/network; isolated storage",
+  "machine": {
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "logical_cpus": 10
+  },
+  "warm_workers": {
+    "1": {
+      "runs_seconds": [
+        1.017,
+        0.892,
+        0.891
+      ],
+      "median_seconds": 0.892,
+      "documents": 76
+    },
+    "2": {
+      "runs_seconds": [
+        0.786,
+        0.647,
+        0.669
+      ],
+      "median_seconds": 0.669,
+      "documents": 76
+    },
+    "4": {
+      "runs_seconds": [
+        0.62,
+        0.817,
+        0.911
+      ],
+      "median_seconds": 0.817,
+      "documents": 76
+    }
+  },
+  "cold_workers": {
+    "1": {
+      "seconds": 18.742,
+      "documents": 2,
+      "iterations": 1
+    },
+    "2": {
+      "seconds": 15.56,
+      "documents": 2,
+      "iterations": 1
+    }
+  },
+  "registry_10000": {
+    "client_all_rows": {
+      "median_ms": 78.02,
+      "p95_ms": 103.52,
+      "response_bytes": 3978890,
+      "iterations": 10
+    },
+    "server_page_50": {
+      "median_ms": 9.67,
+      "p95_ms": 10.6,
+      "response_bytes": 19845,
+      "iterations": 10
+    }
+  },
+  "equal_extraction_signatures": true,
+  "limitations": [
+    "Warm worker timings use 76 documents, three repeats, cached OCR.",
+    "Cold OCR uses two scans, one draw per count; not a throughput SLA.",
+    "API experiments may run concurrently but have no local OCR workload.",
+    "Registry rows are synthetic metadata, not 10000 real OCR documents.",
+    "Single application instance; no horizontal-cluster benchmark."
+  ]
+}

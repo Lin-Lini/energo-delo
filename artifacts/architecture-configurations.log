@@ -1,0 +1,5 @@
+{"workers": 1, "warm": {"runs_seconds": [1.017, 0.892, 0.891], "median_seconds": 0.892, "documents": 76}}
+{"workers": 2, "warm": {"runs_seconds": [0.786, 0.647, 0.669], "median_seconds": 0.669, "documents": 76}}
+{"workers": 4, "warm": {"runs_seconds": [0.62, 0.817, 0.911], "median_seconds": 0.817, "documents": 76}}
+{"workers": 1, "cold": {"seconds": 18.742, "documents": 2, "iterations": 1}}
+{"workers": 2, "cold": {"seconds": 15.56, "documents": 2, "iterations": 1}}

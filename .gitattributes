@@ -1,0 +1,5 @@
+# Keep the exact SMTP message bytes, including CRLF and encoded attachments.
+*.eml -text -diff
+# Tool logs are kept verbatim; terminal progress can contain trailing spaces.
+artifacts/*.log whitespace=-blank-at-eol,-blank-at-eof
+artifacts/tests-agent-copilot.txt whitespace=-blank-at-eol

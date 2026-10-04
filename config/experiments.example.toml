@@ -1,0 +1,55 @@
+# Development experiments, separate from production model configuration.
+# No credentials here. The runner reads models.local.toml and its ignored secrets.
+version = 1
+seed = 20261004
+max_concurrency = 2
+baseline_results = "artifacts/results-final-local.json"
+cases = [
+  "ocr/orders_electronic/ocr_006.pdf",     # text court order
+  "ocr/writs_scan/ocr_015.pdf",            # eight-page scanned writ
+  "ocr/writs_electronic/ocr_017.pdf",      # electronic writ, complete local fields
+  "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml", # structured XML with total/principal distinction
+  "fssp/O_IP_ACT_RETURN/fssp_018.pdf",     # FSSP PDF with missing components
+]
+
+[[variants]]
+id = "hybrid-qwen-high"
+architecture = "missing_only"
+profile = "proxy-qwen"
+prompt = "qwen"
+reasoning = "high"
+
+[[variants]]
+id = "hybrid-generic-high"
+architecture = "missing_only"
+profile = "proxy-qwen"
+prompt = "generic"
+reasoning = "high"
+
+[[variants]]
+id = "hybrid-prose-high"
+architecture = "missing_only"
+profile = "proxy-qwen"
+prompt = "prose"
+reasoning = "high"
+
+[[variants]]
+id = "hybrid-fewshot-high"
+architecture = "missing_only"
+profile = "proxy-qwen"
+prompt = "fewshot"
+reasoning = "high"
+
+[[variants]]
+id = "hybrid-qwen-medium"
+architecture = "missing_only"
+profile = "proxy-qwen"
+prompt = "qwen"
+reasoning = "medium"
+
+[[variants]]
+id = "model-fields-qwen-high"
+architecture = "model_fields"
+profile = "proxy-qwen"
+prompt = "qwen"
+reasoning = "high"

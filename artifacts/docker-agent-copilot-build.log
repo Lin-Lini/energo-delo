@@ -1,0 +1,217 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.38kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 ...
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.8.22
+#3 DONE 1.3s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#4 ...
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 DONE 1.4s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#4 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 261B done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1
+#6 resolve ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1  1/15] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 0.0s done
+#7 DONE 0.0s
+
+#8 [frontend 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c
+#8 resolve docker.io/library/node:22-bookworm-slim@sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 424.37kB 0.0s done
+#9 DONE 0.0s
+
+#10 [stage-1  3/15] COPY --from=ghcr.io/astral-sh/uv:0.8.22 /uv /usr/local/bin/uv
+#10 CACHED
+
+#11 [stage-1  2/15] RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng libgomp1 && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [stage-1  4/15] WORKDIR /app
+#12 CACHED
+
+#13 [frontend 2/6] WORKDIR /ui
+#13 CACHED
+
+#14 [frontend 3/6] COPY frontend/package*.json ./
+#14 CACHED
+
+#15 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#15 CACHED
+
+#16 [stage-1  5/15] COPY pyproject.toml uv.lock ./
+#16 DONE 0.1s
+
+#17 [frontend 5/6] COPY frontend/ ./
+#17 DONE 0.1s
+
+#18 [frontend 6/6] RUN npm run build
+#18 0.531 
+#18 0.531 > energodelo-web@1.0.0 build
+#18 0.531 > tsc -b && vite build
+#18 0.531 
+#18 4.282 vite v6.4.3 building for production...
+#18 4.344 transforming...
+#18 ...
+
+#19 [stage-1  6/15] RUN uv sync --frozen --no-dev
+#19 0.535 Using CPython 3.12.15 interpreter at: /usr/local/bin/python3
+#19 0.537 Creating virtual environment at: .venv
+#19 1.692 Downloading cryptography (4.5MiB)
+#19 1.872 Downloading pymupdf (23.9MiB)
+#19 1.890 Downloading pillow (6.0MiB)
+#19 1.921 Downloading pymorphy3-dicts-ru (8.1MiB)
+#19 1.925 Downloading uvloop (4.2MiB)
+#19 2.099 Downloading pydantic-core (1.9MiB)
+#19 5.026  Downloading pydantic-core
+#19 6.833  Downloading uvloop
+#19 6.944  Downloading cryptography
+#19 7.809  Downloading pillow
+#19 ...
+
+#18 [frontend 6/6] RUN npm run build
+#18 7.961 ✓ 1590 modules transformed.
+#18 8.293 rendering chunks...
+#18 8.315 computing gzip size...
+#18 8.331 dist/index.html                                                   0.78 kB │ gzip:  0.48 kB
+#18 8.331 dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2   17.51 kB
+#18 8.331 dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2      19.18 kB
+#18 8.332 dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2       22.03 kB
+#18 8.332 dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2          37.92 kB
+#18 8.332 dist/assets/index-Dvp4Vnff.css                                   53.67 kB │ gzip: 12.39 kB
+#18 8.332 dist/assets/index-BKajGJSN.js                                   312.27 kB │ gzip: 92.92 kB
+#18 8.332 ✓ built in 4.02s
+#18 DONE 8.7s
+
+#19 [stage-1  6/15] RUN uv sync --frozen --no-dev
+#19 8.478  Downloading pymorphy3-dicts-ru
+#19 11.73  Downloading pymupdf
+#19 11.73 Prepared 69 packages in 11.14s
+#19 11.80 Installed 69 packages in 71ms
+#19 11.80  + a2a-sdk==1.2.1
+#19 11.80  + aiologic==0.17.1
+#19 11.80  + aiosmtpd==1.4.6
+#19 11.80  + annotated-doc==0.0.5
+#19 11.80  + annotated-types==0.8.0
+#19 11.80  + anyio==4.15.1
+#19 11.80  + atpublic==8.0.1
+#19 11.80  + attrs==26.1.0
+#19 11.80  + certifi==2026.7.22
+#19 11.80  + cffi==2.1.1
+#19 11.80  + charset-normalizer==3.5.2
+#19 11.80  + click==8.5.0
+#19 11.80  + cryptography==50.0.2
+#19 11.80  + culsans==0.11.0
+#19 11.80  + dawg2-python==0.9.0
+#19 11.80  + defusedxml==0.7.1
+#19 11.80  + et-xmlfile==2.0.0
+#19 11.81  + fastapi==0.142.2
+#19 11.81  + google-api-core==2.40.0
+#19 11.81  + google-auth==2.59.1
+#19 11.81  + googleapis-common-protos==1.75.5
+#19 11.81  + h11==0.16.0
+#19 11.81  + httpcore==1.0.9
+#19 11.81  + httpcore2==2.13.1
+#19 11.81  + httptools==0.8.0
+#19 11.81  + httpx==0.28.1
+#19 11.81  + httpx2==2.13.1
+#19 11.81  + idna==3.20
+#19 11.81  + json-rpc==1.15.0
+#19 11.81  + jsonschema==4.26.0
+#19 11.81  + jsonschema-specifications==2025.9.1
+#19 11.81  + mcp==2.3.0
+#19 11.81  + mcp-types==2.3.0
+#19 11.81  + openpyxl==3.1.5
+#19 11.81  + opentelemetry-api==1.45.0
+#19 11.81  + packaging==26.3
+#19 11.81  + pillow==12.3.0
+#19 11.81  + proto-plus==1.29.0
+#19 11.81  + protobuf==7.36.2
+#19 11.81  + pyasn1==0.6.4
+#19 11.81  + pyasn1-modules==0.4.2
+#19 11.81  + pycparser==3.0
+#19 11.81  + pydantic==2.13.5
+#19 11.81  + pydantic-core==2.46.5
+#19 11.81  + pydantic-settings==2.15.0
+#19 11.81  + pyjwt==2.15.1
+#19 11.81  + pymorphy3==2.0.6
+#19 11.81  + pymorphy3-dicts-ru==2.4.417150.4580142
+#19 11.81  + pymupdf==1.28.2
+#19 11.81  + pytesseract==0.3.13
+#19 11.81  + python-dotenv==1.2.4
+#19 11.81  + python-multipart==0.0.32
+#19 11.81  + pyyaml==6.0.3
+#19 11.81  + referencing==0.37.0
+#19 11.81  + requests==2.34.2
+#19 11.81  + rpds-py==2026.9.1
+#19 11.81  + setuptools==84.0.0
+#19 11.81  + sniffio==1.3.1
+#19 11.81  + sse-starlette==3.5.0
+#19 11.81  + starlette==1.7.0
+#19 11.81  + truststore==0.10.4
+#19 11.81  + typing-extensions==4.16.0
+#19 11.81  + typing-inspection==0.4.4
+#19 11.81  + urllib3==2.8.0
+#19 11.81  + uvicorn==0.54.0
+#19 11.81  + uvloop==0.23.0
+#19 11.81  + watchfiles==1.3.0
+#19 11.81  + websockets==17.2
+#19 11.81  + wrapt==2.5.0
+#19 DONE 11.9s
+
+#20 [stage-1  7/15] COPY backend/ backend/
+#20 DONE 0.1s
+
+#21 [stage-1  8/15] COPY config/models.example.toml config/secrets.example.toml config/
+#21 DONE 0.0s
+
+#22 [stage-1  9/15] COPY config/copilot.example.toml config/
+#22 DONE 0.0s
+
+#23 [stage-1 10/15] COPY scripts/ scripts/
+#23 DONE 0.0s
+
+#24 [stage-1 11/15] COPY data/raw/ data/raw/
+#24 DONE 0.7s
+
+#25 [stage-1 12/15] COPY data/legal_acts/ data/legal_acts/
+#25 DONE 0.1s
+
+#26 [stage-1 13/15] COPY data/legal_markers.txt data/legal_markers.txt
+#26 DONE 0.1s
+
+#27 [stage-1 14/15] COPY data/knowledge/ data/knowledge/
+#27 DONE 0.0s
+
+#28 [stage-1 15/15] COPY --from=frontend /ui/dist frontend/dist/
+#28 DONE 0.0s
+
+#29 exporting to image
+#29 exporting layers
+#29 exporting layers 7.0s done
+#29 exporting manifest sha256:58edd4ef81528d9f8e5dc0601630ed4fbaabda4a646ece118109708076787989 done
+#29 exporting config sha256:1868e23953d9b93cb51cc5bc50efabdef200e69cee60d5fc4d52d2ccdef84e56 done
+#29 exporting attestation manifest sha256:5a4e85b05b0c9f6f0cab5187455ed61e9f5b10b437e0c05ea1a90d9f34745c64 0.0s done
+#29 exporting manifest list sha256:72c7dff8a4cfd5391f80485570b469c96d83dfedcac53af0b336cdabe4feead9 done
+#29 naming to docker.io/library/energo-delo:local done
+#29 unpacking to docker.io/library/energo-delo:local
+#29 unpacking to docker.io/library/energo-delo:local 2.6s done
+#29 DONE 9.8s

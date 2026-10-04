@@ -1,0 +1,174 @@
+{
+  "scope": "development diagnostics, changed context/guards/budgets; not an accuracy benchmark",
+  "runs": [
+    {
+      "id": "058f466004ca4a099716c55f98051298",
+      "created_at": "2026-10-04T17:13:51.365586+00:00",
+      "document_ids": [
+        "6c215c08fe644394a1d61fe029ebc1e9"
+      ],
+      "mode": "fallback",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "ba060bd3c5cc19796f7e41eb0375d85404bb5e36a85823089c43a55e6d6bb05d",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 14
+        },
+        "latency_ms": 29093,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 4188,
+          "completion_tokens": 4242,
+          "total_tokens": 8430
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "model_or_grounding_error"
+      },
+      "context_limited": false,
+      "citations": 0
+    },
+    {
+      "id": "cc3b6aa10ee14107b55bbc0925d576f7",
+      "created_at": "2026-10-04T17:14:55.875231+00:00",
+      "document_ids": [
+        "2878f99f486647e1aa8b1b926e830f6c"
+      ],
+      "mode": "fallback",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "a692f5151fa0d9151ddb44c6fe49417e677da5d6a2fe748a9d2e2f13bc00dc70",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 18
+        },
+        "status": "failed",
+        "error": "model_or_grounding_error"
+      },
+      "context_limited": false,
+      "citations": 0
+    },
+    {
+      "id": "113c61d2e55444bd9c9cf42eedd8b276",
+      "created_at": "2026-10-04T17:18:36.680330+00:00",
+      "document_ids": [
+        "6c215c08fe644394a1d61fe029ebc1e9"
+      ],
+      "mode": "fallback",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 10824,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 1997,
+          "completion_tokens": 2242,
+          "total_tokens": 4239
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "unsupported_numeric_detail"
+      },
+      "context_limited": true,
+      "citations": 0
+    },
+    {
+      "id": "ddec9181876b4b679f8031fba7cb20d0",
+      "created_at": "2026-10-04T17:21:59.825547+00:00",
+      "document_ids": [
+        "6c215c08fe644394a1d61fe029ebc1e9"
+      ],
+      "mode": "fallback",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "status": "failed",
+        "error": "incomplete_response"
+      },
+      "context_limited": true,
+      "citations": 0
+    },
+    {
+      "id": "c882be0eb2ea449c8179b340292cc3a6",
+      "created_at": "2026-10-04T17:23:55.546915+00:00",
+      "document_ids": [
+        "6c215c08fe644394a1d61fe029ebc1e9"
+      ],
+      "mode": "fallback",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 25536,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 1997,
+          "completion_tokens": 4449,
+          "total_tokens": 6446
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "unsupported_numeric_detail"
+      },
+      "context_limited": true,
+      "citations": 0
+    },
+    {
+      "id": "374cd486be39491797208dace655d294",
+      "created_at": "2026-10-04T17:25:21.886955+00:00",
+      "document_ids": [
+        "6c215c08fe644394a1d61fe029ebc1e9"
+      ],
+      "mode": "model",
+      "model_run": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 22778,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 1997,
+          "completion_tokens": 3875,
+          "total_tokens": 5872
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "completed"
+      },
+      "context_limited": true,
+      "citations": 6
+    }
+  ]
+}

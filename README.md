@@ -1,93 +1,232 @@
-# template-gitlab-644fb040
+# ЭнергоДело
 
-Template for task: GitLab репозиторий
+Локальный прототип помощника для полуфинала хакатона «ИИ-ассистенты для энергетики». Он обрабатывает судебные приказы, исполнительные листы и постановления ФССП, собирает сведения по предоставленным таблицам и направляет акты с заданными фразами-маркерами в почтовый ящик юриста.
 
-## Getting started
+Главный рабочий сценарий: **загрузить документы → проверить значения рядом с источником → исправить спорное → выгрузить таблицу → проверить письмо с оригиналом акта**. Каждое машинное значение связано с цитатой и страницей PDF либо путем XML. Пропуски, противоречия и сомнительные результаты видны оператору.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Быстрый запуск
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Установите и запустите **Docker Desktop** (macOS/Windows) или Docker Engine с Compose на Linux. Нужен Docker Compose 2.24 или новее. Python, Node.js и Tesseract на компьютере устанавливать не требуется: они входят в образ. Интернет нужен для первой сборки.
 
-## Add your files
+В каталоге репозитория выполните одну команду:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.codenrock.com/codenrock/ii-assistenty/template-gitlab-644fb040.git
-git branch -M main
-git push -uf origin main
+```bash
+bash scripts/docker-start.sh  # macOS / Linux / WSL; PowerShell-вариант см. docs/docker.md
 ```
 
-## Integrate with your tools
+Откройте **[http://127.0.0.1:8765](http://127.0.0.1:8765)**. Скрипт создаёт локальные сервисные ключи и дождётся готовности API, OCR и отдельного сервиса маскирования; первый запуск включает сборку интерфейса и установку зависимостей. Приложение работает в фоне. Настройки по умолчанию — локальная обработка и демонстрационный почтовый ящик, API-ключи не нужны.
 
-- [ ] [Set up project integrations](https://git.codenrock.com/codenrock/ii-assistenty/template-gitlab-644fb040/-/settings/integrations)
+В интерфейсе загрузите собственные PDF/XML через «Добавить документы» или запустите учебный пакет кнопкой демо. В комплекте все 76 входных документов. Первое распознавание сканов занимает больше времени; повторная обработка использует кеш OCR.
 
-## Collaborate with your team
+```bash
+docker compose logs -f       # посмотреть логи; Ctrl+C закрывает просмотр
+docker compose down          # остановить приложение, сохранив данные
+docker compose up -d --wait   # снова запустить собранный образ
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+База, загрузки, почта и кеш сохраняются в `data/runtime/` и `data/cache/`, результаты — в `artifacts/`. Они доступны на компьютере и переживают пересоздание контейнера. Если порт занят, запустите `ENERGO_HTTP_PORT=8877 docker compose up -d --build --wait` и откройте `http://127.0.0.1:8877`. Не запускайте обычный сервер и контейнер одновременно с одной рабочей базой.
 
-## Test and Deploy
+Дополнительные настройки и команды: [docs/docker.md](docs/docker.md).
 
-Use the built-in continuous integration in GitLab.
+## Запуск без Docker
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Нужны macOS или Linux, Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js 22 с npm и [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) с языками `rus` и `eng`. Интернет нужен для первой установки зависимостей; основной сценарий после установки работает локально без API-ключей.
 
-***
+Для macOS с Homebrew:
 
-# Editing this README
+```bash
+brew install uv node@22 tesseract tesseract-lang
+export PATH="$(brew --prefix node@22)/bin:$PATH"
+uv python install 3.12
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Для Debian/Ubuntu установите OCR и языковые данные, а uv и Node.js 22 — для своего окружения:
 
-## Suggestions for a good README
+```bash
+sudo apt-get update
+sudo apt-get install tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+В каталоге репозитория:
 
-## Name
-Choose a self-explaining name for your project.
+```bash
+./scripts/run.sh
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Скрипт проверит OCR, установит Python-зависимости по `uv.lock`, выполнит `npm ci`, соберет интерфейс и запустит сервер. Откройте **[http://127.0.0.1:8765](http://127.0.0.1:8765)**. Остановка — `Ctrl+C`. Документация API: [http://127.0.0.1:8765/docs](http://127.0.0.1:8765/docs).
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+В интерфейсе загрузите собственные PDF/XML через «Добавить документы» или запустите учебный пакет кнопкой демо. В комплекте уже сохранены все 76 входных документов. Первое распознавание сканов занимает больше времени; повторная обработка использует кеш OCR.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Настройки по умолчанию достаточны для демонстрации. Для изменения создайте `.env` на основе примера, если своего файла еще нет:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+cp -n .env.example .env
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+После изменения `.env` перезапустите приложение. Для Docker примените `docker compose up -d --wait --force-recreate`. Файл `.env` необязателен и передаётся в контейнер при его создании; в образ он не включается. Секреты не должны попадать в Git.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Что реализовано
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+| Требование кейса | Реализация |
+| --- | --- |
+| PDF с текстом и сканы | Постраничный выбор текстового слоя или OCR Tesseract `rus+eng`; обработка многостраничных и смешанных PDF |
+| XML ФССП | Безопасный разбор `OIp`, пространств имен и непосредственных полей без подмены реквизитами вложенного производства |
+| Определение типа | Приказ, исполнительный лист, ФССП; отдельные классы для прочих судебных актов и неизвестного документа |
+| Поля образца | Обе предоставленные схемы, включая исходное имя колонки `отчетство`; идентификаторы хранятся строками |
+| XLSX и CSV | XLSX с таблицами, источниками и контролем качества; ZIP с соответствующими CSV в UTF-8 с BOM |
+| Пропуски | Пустые значения и отдельные статусы; ноль отличается от отсутствия данных |
+| Работа юриста | 10 маркеров, резолютивный контекст, цитата, страница; письмо с оригинальным PDF во вложении |
+| Проверка оператором | Просмотр источника, редактирование полей, подтверждение проверки и журнал изменений |
+| Устойчивость | Сохранение очереди в SQLite, продолжение после перезапуска, изоляция ошибок файлов, поиск дубликатов по SHA-256 |
+| Замена модели | Отдельный адаптер API с JSON-контрактом, проверкой цитат и сохранением локального результата при сбое |
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Интерфейс содержит реестр с поиском и фильтрами, карточку документа, исходящую почту, отчет качества и настройки. Предупреждение о качестве извлечения и основание направления юристу — разные признаки: пропущенная дата сама по себе не является одним из десяти юридических маркеров.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Почта: что происходит в демо
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+По умолчанию включены `ENERGO_MAIL_MODE=local` и `ENERGO_AUTO_MAIL=true`. При запуске поднимается локальный SMTP-приемник на `127.0.0.1:1025`. Отобранные акты автоматически отправляются ему через SMTP и сохраняются как EML. Письмо содержит причину, цитату, страницу, контрольную сумму и оригинальный документ во вложении.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Это проверяемая локальная доставка в демонстрационный ящик. Внешнему сотруднику письмо в этом режиме не отправляется. В интерфейсе откройте раздел почты и скачайте EML; принятые сообщения находятся в `data/runtime/mailbox/`, экземпляры исходящих — в `data/runtime/outbox/`.
 
-## License
-For open source projects, say how it is licensed.
+Для внешнего SMTP задайте в `.env`:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```dotenv
+ENERGO_MAIL_MODE=smtp
+ENERGO_MAIL_TO=responsible@example.org
+ENERGO_MAIL_FROM=assistant@example.org
+ENERGO_SMTP_HOST=smtp.example.org
+ENERGO_SMTP_PORT=587
+ENERGO_SMTP_STARTTLS=true
+ENERGO_SMTP_USER=assistant@example.org
+ENERGO_SMTP_PASSWORD=replace-with-your-secret
+ENERGO_AUTO_MAIL=true
+```
+
+Адреса выше — примеры: нужны согласованный адрес ответственного сотрудника и реквизиты вашего сервера. Реальная внешняя доставка в рамках поставляемой демонстрации не проверялась. Для ручного запуска отправки используйте `ENERGO_AUTO_MAIL=false` и кнопку в разделе почты.
+
+Повторный запрос отправки уже доставленного документа не создает дубль. Если соединение прервано и исход доставки неизвестен, запись получает статус `uncertain`: перед повторной отправкой нужно проверить почтовый ящик. Локальная база и журнал исходящих сохраняют историю.
+
+## Модели и перенос на Яндекс
+
+Рабочий профиль по умолчанию: **Tesseract OCR + морфология + правила извлечения и проверки**. Большая языковая модель в этом профиле не вызывается. Поэтому измеренное качество локального режима нельзя представлять как результат GPT, Qwen, Alice AI или Яндекса.
+
+Для ProxyAPI выбран **Qwen3.6 35B-A3B**, прямо указанный в условиях полуфинала. Альтернатива — **gpt-oss-120b**. Каталог и возможности проверены по [ProxyAPI](https://proxyapi.ru/models/browse?view=table); фактические результаты и ограничения приведены в [сравнении моделей](docs/model-comparison.md). Прирост качества на открытом корпусе не доказан. Более мощная модель сама по себе не даёт дополнительных баллов.
+
+Модели настраиваются **в TOML, без `.env`**. В Git находятся [пример профилей](config/models.example.toml) и [пустой пример секретов](config/secrets.example.toml). Рабочие `*.local.toml` исключены из Git и Docker-образа; Compose подключает конфигурацию только для чтения.
+
+```bash
+cp -n config/models.example.toml config/models.local.toml
+cp -n config/secrets.example.toml config/secrets.local.toml
+chmod 600 config/secrets.local.toml
+```
+
+В `config/models.local.toml` установите `active_profile = "proxy-qwen"`, в `config/secrets.local.toml` заполните `proxyapi = "ваш токен"`. Затем:
+
+```bash
+docker compose up -d --build --wait --wait-timeout 180
+docker compose exec energo-delo .venv/bin/python scripts/models.py validate
+docker compose exec energo-delo .venv/bin/python scripts/models.py check
+```
+
+`validate` не обращается в сеть. `check` делает короткий платный JSON-запрос без документов; он также доступен кнопкой в разделе «Среда обработки». Для смены модели достаточно выбрать `proxy-gpt-oss` либо `local` в `active_profile` и выполнить `docker compose restart`. После изменения конфигурации перезапуск обязателен. Уже обработанные документы автоматически не перерабатываются.
+
+Модель заполняет только отсутствующие поля таблиц `ocr/xml`, с цитатой и страницей. Неподтверждённые значения отклоняются. Однозначные расходы с независимой проверкой категории и источника могут приниматься автоматически; остальные модельные дополнения направляются в проверку спорных полей. Юридический маршрут не заставляет повторно подтверждать готовую таблицу. Авторизация, проект Яндекса, reasoning, JSON-режим и бюджеты задаются в профиле. При таймауте, отказе или незавершённом JSON локальное извлечение сохраняется. В результате документа хранится `model_run`: профиль, модель, время, usage и число принятых/отклонённых полей. Токены и полные ответы провайдера не сохраняются.
+
+Для финала в примере есть профиль `yandex-alice` с собственной языковой моделью Яндекса, model URI, project и отдельным ключом. Он требует заполнения каталога и проверки доступа в AI Studio. Alice AI ART предназначена для генерации изображений и не используется для извлечения реквизитов. Реальный вызов ProxyAPI проверен 04.10.2026; сравнение моделей сохраняется отдельно. Яндекс ещё требует реального сквозного прогона с выданными учётными данными. Наличие адаптера не является измерением качества модели.
+
+[Подробная инструкция для команды и жюри](docs/models.md) описывает переключение, проверку подключения и отдельный прогон корпуса. [План внедрения](docs/llm-integration-plan.md) и [ТЗ](docs/llm-specification.md) дополнены текущим статусом: конфигурация и транспорт реализованы; классификация через LLM, привязка сущностей, LLM-отбор маркеров и vision остаются следующими этапами. Основной сценарий использует текст после OCR; выбор Qwen не включает vision автоматически. При внешнем профиле этот текст передаётся указанному API.
+
+## Данные, результаты и оценка
+
+В репозитории сохранены:
+
+- `data/raw/courts_anonymized/` — 44 PDF на 101 странице, 21 XML, оригинальные шаблоны и эталонные таблицы.
+- `data/legal_acts/` — 11 актов на 43 страницах и соответствие фраз примерам.
+- `data/legal_markers.txt` — перечень десяти маркеров.
+- [artifacts/results.json](artifacts/results.json) — результаты всех 76 файлов со значениями, доказательствами и диагностикой.
+- [artifacts/evaluation.json](artifacts/evaluation.json) — текущие метрики, матрица классификации и все несовпадения.
+
+Повторить оценку:
+
+```bash
+uv run python scripts/evaluate.py --output artifacts/evaluation.json
+```
+
+Оценщик сначала обрабатывает входные документы, затем открывает эталонные таблицы. Он не отправляет почту и принудительно использует локальный модельный профиль. Дополнительные параметры: `--results путь.json`, `--runtime каталог`, `--cache-dir каталог`. Новый пустой каталог кеша позволяет отдельно замерить путь с полным OCR; скорость запуска с готовым кешем не является скоростью холодного распознавания.
+
+В отчете отдельно показаны точные совпадения, технически нормализованные совпадения, полнота непустых эталонных полей, точность заполненных значений, пропуски и лишние заполнения. Доли в JSON лежат в диапазоне 0–1. Методика: [docs/evaluation-method.md](docs/evaluation-method.md).
+
+В материалах найдены пустые эталонные ячейки при наличии явного значения, противоречия PDF/XML, некорректная дата и неоднозначный выбор основного должника. Таблицы ответов сохранены без исправления ради метрик; расхождения разобраны в [аудите судебных документов](docs/court-data-audit.md) и [аудите ФССП и маркеров](docs/xml-triage-audit.md). Дополнительный действительный маркер в акте не считается ошибкой только потому, что таблица перечисляет один пример.
+
+**Набор открыт и использовался при разработке.** Его результаты не являются независимым тестом на новых документах. Обезличивание изменило текстовые блоки и качество сканов, поэтому измерения нельзя переносить на исходные реальные документы без отдельной проверки.
+
+## Экспорт и повторяющиеся документы
+
+В XLSX сохраняются листы «Судебные документы», «ФССП», «Акты юристу», «Контроль качества» и «Источники». Основные два листа соответствуют колонкам исходных образцов. CSV выдаются одним ZIP-архивом. Неполные результаты остаются доступны с указанием причин; строки не следует автоматически считать проверенными только по наличию суммы.
+
+Парные PDF и XML ФССП — **два входных документа об одном постановлении**. Они сохраняются отдельными записями, потому что могут содержать разные значения. Экспорт является реестром извлечения по документам. Его нельзя суммировать как уникальный реестр дебиторской задолженности без отдельного согласования связей дел, должников, солидарности и повторных постановлений. Дедупликация по SHA-256 устраняет повторную загрузку одинаковых байтов, а не все смысловые дубли.
+
+## Проверки и устройство проекта
+
+Все проверки выполняются локально:
+
+```bash
+./scripts/check.sh
+```
+
+Скрипт запускает Ruff, pytest, сборку интерфейса и оценку корпуса. Отдельные команды:
+
+```bash
+uv run pytest -q
+uv run ruff check backend scripts
+cd frontend
+npm run build
+```
+
+Тесты покрывают схемы, извлечение, XML/XXE, отрицательные контексты маркеров, отсутствующие и нулевые значения, ошибочные ответы модели, экспорт, ручные исправления и локальную SMTP-доставку. Проверки браузера и снимки интерфейса дополняют автоматические тесты. CI/CD и удаленные раннеры не используются.
+
+| Каталог | Назначение |
+| --- | --- |
+| `backend/app/extraction/` | Парсеры судебных документов, ФССП и маркеров |
+| `backend/app/` | API, очередь, SQLite, OCR, модельный адаптер, валидация, экспорт и почта |
+| `backend/tests/` | Автоматические проверки |
+| `frontend/` | React 19, TypeScript, Vite |
+| `scripts/` | Запуск, проверка, оценка, подготовка OCR-кеша |
+| `data/runtime/` | Локальная рабочая база, загрузки, журнал и почта |
+| `data/cache/` | Кеш распознанного текста |
+| `artifacts/` | Измерения и полные результаты обработки |
+| `docs/` | План, архитектура, аудиты, методика и сценарий демонстрации |
+
+Backend: Python, [FastAPI](https://fastapi.tiangolo.com/), Pydantic, SQLite, PyMuPDF, Tesseract, defusedxml, openpyxl, httpx и aiosmtpd. Координатор распределяет очередь между отдельными процессами обработки; по умолчанию их два. Для одного локального экземпляра не нужны Redis или распределенные сервисы. Python- и JavaScript-зависимости фиксируются `uv.lock` и `package-lock.json`.
+
+Архитектура, требования, макеты экранов и критерии приемки: [docs/implementation-plan.md](docs/implementation-plan.md). Сценарий показа: [docs/demo-script.md](docs/demo-script.md). Бэкенд, OCR, модели и инфраструктура развиваются в ветке `feature/energo-delo-prototype`. [Порядок разработки и условия merge](CONTRIBUTING.md).
+
+## Ограничения и дальнейшая проверка
+
+Прототип рассчитан на локальную работу одного сотрудника. В нем нет промышленной многопользовательской авторизации, интеграции с учетной системой и гарантии обработки любых форм судов. Лимиты загрузки: 100 файлов в пакете, 30 МБ на файл, 200 МБ на пакет, 150 страниц в одном PDF. ZIP загружается после распаковки: через интерфейс принимаются PDF и XML.
+
+Некоторые сканы требуют ручной проверки, встречаются несколько карточек должников, противоречащие реквизиты и обрезанный текст. Числа уверенности являются эвристикой, а не калиброванной вероятностью. Синтетические идентификаторы не проверяются через государственные базы или по контрольным разрядам. Подпись и юридическая действительность документа не устанавливаются.
+
+Бизнес-эффект предлагается измерять на пилоте: `экономия времени = количество документов × (время ручного переноса − время обработки и проверки помощником)`. Отдельно учитываются доля ручных исправлений, стоимость OCR/API и трудозатраты на разбор ошибок. Значения должны быть измерены на реальном потоке; гарантированная экономия и максимальная оценка жюри не заявляются.
+
+Для запуска без Docker при ошибке проверьте `tesseract --list-langs`, доступность `node`/`npm`, совместимую версию Python и свободные порты 8765/1025. При конфликте SMTP-порта его можно изменить через `ENERGO_SMTP_PORT`. Перед новой демонстрацией можно выбрать отдельный `ENERGO_RUNTIME_DIR`, сохранив прежние данные и аудит. Для Docker диагностика приведена в [docs/docker.md](docs/docker.md); прикладные зависимости и SMTP работают внутри контейнера.
+
+## Итог проверки и интерфейс
+
+[Матрица соответствия кейсу](docs/case-compliance.md) отделяет выполненные требования полуфинала от неподтверждённых возможностей. [Аудит пользовательских сценариев](docs/user-scenario-audit.md) фиксирует конкурентные операции, восстановление после ошибок и границы проверки. [Отчёт о валидации](docs/verification-report.md) содержит фактические результаты, границы проверки и ссылки на снимки интерфейса. [Реестр](output/playwright/product-registry-top.png), [карточка документа](output/playwright/product-document.png), [качество Qwen](output/playwright/product-quality-qwen.png) и [почта](output/playwright/product-mailbox.png) сохранены локально. Готовые примеры: [XLSX](artifacts/energo-delo.xlsx), [CSV в ZIP](artifacts/energo-delo-csv.zip), [письма EML](artifacts/mail).
+
+Критическая перепроверка решения: [архитектура и соответствие ТЗ](docs/architecture-review.md), [безопасность](docs/security-review.md), [проект внедрения с модератором и LLMOps](docs/production-architecture.md). Последний документ описывает следующий этап и не расширяет обязательный объём полуфинала.
+
+Локальная пропускная способность: `ENERGO_WORKER_PROCESSES=2` (1–4) задаёт число отдельных процессов. Реестр использует серверную пагинацию и компактные сводки; таблица не скачивает тексты всех документов. Поддержан один экземпляр сервиса с SQLite. Горизонтальная схема требует общей БД, leases и отдельной очереди — её нельзя получить простым увеличением Uvicorn workers.
+
+Промпты вынесены в [версионированные JSON-шаблоны](backend/app/prompts). [Описание промптинга](docs/prompting.md) включает один редакторский запрос к Qwen, критический разбор её ответа и выбранную редакцию. [Реальное сравнение моделей](docs/model-comparison.md) сохраняет исходные ошибки и отдельный replay guards. [Журнал экспериментов](docs/experiment-journal.md) сравнивает архитектуры, настройки, техники промптинга и решения интерфейса с реальными результатами. [Проект графа и ограниченных агентов](docs/agent-architecture.md) объясняет роли OCR, специализированных LLM-узлов и обязательных проверок безопасности; целевой граф не выдан за уже внедрённый кластер.
+
+## Помощник и интеграции
+
+В карточке выберите «Разобрать с помощником» или откройте раздел «Помощник». Вопрос ограничен выбранными документами, ответ сопровождается источниками. Проверки, таблица и юридический маршрут продолжают работать локально. Настройки инструментария: [copilot.example.toml](config/copilot.example.toml); модель выбирается прежним TOML-профилем.
+
+В Docker исходный контекст до API проходит отдельный сервис `privacy`; при его отказе модель не вызывается. Карта восстановления остаётся внутри приложения. Это обратимая псевдонимизация с известными ограничениями, описанными в [privacy-agent.md](docs/privacy-agent.md).
+
+Подключены реальные локальные MCP памяток и Decimal-арифметики; продукт предоставляет собственный MCP stdio и A2A 1.0 фасад разбора документов. Ответы внешним клиентам маскируются. [Подключение и ограничения](docs/copilot-and-protocols.md), [MCP-конфиг для клиента](config/mcp-client.example.json). Доступ к исправлениям и отправке писем через эти фасады не предоставляется.
+
+Проверка работающего Docker: `uv run python scripts/verify_agent_interfaces.py`. Флаг `--allow-api` отдельно разрешает один платный вопрос к выбранной модели.

@@ -1,0 +1,453 @@
+{
+  "date": "2026-10-04",
+  "branch": "feature/energo-delo-prototype",
+  "scope": "local backend/AI scenario audit; no frontend source changes; open development corpus; no held-out generalization claim",
+  "automated_tests": {
+    "passed": 237,
+    "failed": 0,
+    "dependency_warnings": 5
+  },
+  "style": {
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "diff_check": true
+  },
+  "corpus": {
+    "dataset": {
+      "documents": 76,
+      "pdfs": 55,
+      "xmls": 21,
+      "pages": 144,
+      "processed_pdf_pages": 144,
+      "page_methods": {
+        "text": 91,
+        "ocr": 53
+      }
+    },
+    "failed_documents": 0,
+    "profile": "local",
+    "court_nonempty": {
+      "correct": 405,
+      "expected": 436
+    },
+    "xml_nonempty": {
+      "correct": 436,
+      "expected": 438
+    },
+    "classification": {
+      "correct": 76,
+      "expected": 76
+    },
+    "legal_routing": {
+      "true_positive": 11,
+      "true_negative": 44,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  },
+  "local_pipeline": {
+    "profile": "local",
+    "worker_processes": 2,
+    "elapsed_seconds": 4.19,
+    "scope": "fresh isolated registry; warm OCR cache; real local SMTP; optional paid API",
+    "overview": {
+      "total": 7,
+      "processed": 6,
+      "review": 1,
+      "lawyer": 1,
+      "pending_lawyer": 0,
+      "errors": 1,
+      "pages": 15,
+      "ocr_pages": 9,
+      "processing": false,
+      "by_type": {
+        "court_order": 1,
+        "execution_writ": 2,
+        "fssp": 2,
+        "legal_act": 1,
+        "unknown": 1
+      },
+      "model": {
+        "provider": "local",
+        "name": "Tesseract + правила и морфология",
+        "available": true,
+        "profile": "local",
+        "configured": true,
+        "check": null
+      },
+      "mail_mode": "local"
+    },
+    "model_runs": [],
+    "model_failures": 0,
+    "duplicate_preserves_count": true,
+    "revision_conflict": 409,
+    "human_review": true,
+    "xlsx_exact_columns": true,
+    "csv_members": 5,
+    "failed_document_present_in_export": true,
+    "mail_count": 1,
+    "attachment_sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+    "repeat_delivery": {
+      "sent": 0,
+      "skipped": 1,
+      "errors": []
+    },
+    "pdf_preview": 200
+  },
+  "qwen_extraction_pipeline": {
+    "profile": "proxy-qwen",
+    "worker_processes": 2,
+    "elapsed_seconds": 40.32,
+    "scope": "fresh isolated registry; warm OCR cache; real local SMTP; optional paid API",
+    "overview": {
+      "total": 7,
+      "processed": 6,
+      "review": 2,
+      "lawyer": 1,
+      "pending_lawyer": 0,
+      "errors": 1,
+      "pages": 15,
+      "ocr_pages": 9,
+      "processing": false,
+      "by_type": {
+        "court_order": 1,
+        "execution_writ": 2,
+        "fssp": 2,
+        "legal_act": 1,
+        "unknown": 1
+      },
+      "model": {
+        "provider": "openai-compatible",
+        "name": "qwen/qwen3.6-35b-a3b",
+        "available": null,
+        "profile": "proxy-qwen",
+        "configured": true,
+        "check": null
+      },
+      "mail_mode": "local"
+    },
+    "model_runs": [
+      {
+        "profile": "proxy-qwen",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "status": "completed",
+        "schema_version": "1.2",
+        "validator_version": "acceptance/1.4",
+        "prompt_version": "extraction/qwen/1.4",
+        "prompt_sha256": "eb618677fdabfb5cd6f1fbe50dd31f8b4afad9553b107bae21a850d1e0273423",
+        "context_sha256": "1b8c9fa2bc95c10b0c1a44dd75d09eb8cf1db115c80a5211248d82e3393d105f",
+        "context_chars": 6549,
+        "context_coverage": {
+          "complete": true,
+          "included_pages": [
+            1,
+            2
+          ],
+          "omitted_pages": [],
+          "partial_pages": []
+        },
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 15
+        },
+        "latency_ms": 21464,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 3733,
+          "completion_tokens": 4488,
+          "total_tokens": 8221
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "accepted": 2,
+        "rejected": 0,
+        "automatic_acceptances": 0,
+        "decisions": [
+          {
+            "field": "rub_deb",
+            "automatic": false,
+            "reason": "needs_semantic_review"
+          },
+          {
+            "field": "rub_poshlina",
+            "automatic": false,
+            "reason": "needs_semantic_review"
+          }
+        ]
+      },
+      {
+        "profile": "proxy-qwen",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "status": "completed",
+        "schema_version": "1.2",
+        "validator_version": "acceptance/1.4",
+        "prompt_version": "extraction/qwen/1.4",
+        "prompt_sha256": "8dc0ed0e9b908f8237ba3b7215be8b83305101e277ec2a7fc6039916ee4c825a",
+        "context_sha256": "1732c468ab3027540027c8e00aff55e7733a81fdc9d46191514200d7b0bf327c",
+        "context_chars": 4112,
+        "context_coverage": {
+          "complete": true,
+          "included_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "omitted_pages": [],
+          "partial_pages": []
+        },
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 14
+        },
+        "latency_ms": 24189,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 3007,
+          "completion_tokens": 3562,
+          "total_tokens": 6569
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "accepted": 0,
+        "rejected": 0,
+        "automatic_acceptances": 0,
+        "decisions": []
+      },
+      {
+        "profile": "proxy-qwen",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "status": "completed",
+        "schema_version": "1.2",
+        "validator_version": "acceptance/1.4",
+        "prompt_version": "extraction/qwen/1.4",
+        "prompt_sha256": "db561709451efbb63ee3fbbc3ad5c4d05fb1afe83b439aaa8f0a87eba467b30e",
+        "context_sha256": "82ad4c14cfd24c5c9a00d11c466ca7ab47a06edd3fd1ecd5263152f3f0c3394d",
+        "context_chars": 4383,
+        "context_coverage": {
+          "complete": true,
+          "included_pages": [
+            1
+          ],
+          "omitted_pages": [],
+          "partial_pages": []
+        },
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 17
+        },
+        "latency_ms": 15152,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 2816,
+          "completion_tokens": 1166,
+          "total_tokens": 3982
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "accepted": 0,
+        "rejected": 0,
+        "automatic_acceptances": 0,
+        "decisions": []
+      }
+    ],
+    "model_failures": 0,
+    "duplicate_preserves_count": true,
+    "revision_conflict": 409,
+    "human_review": true,
+    "xlsx_exact_columns": true,
+    "csv_members": 5,
+    "failed_document_present_in_export": true,
+    "mail_count": 1,
+    "attachment_sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+    "repeat_delivery": {
+      "sent": 0,
+      "skipped": 1,
+      "errors": []
+    },
+    "pdf_preview": 200
+  },
+  "qwen_copilot_probes_chronological": [
+    {
+      "probe": "interfaces-qwen.json",
+      "mode": "fallback",
+      "metadata": {
+        "prompt_version": "copilot/1.1",
+        "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 45446,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 2044,
+          "completion_tokens": 4197,
+          "total_tokens": 6241
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "unsupported_numeric_detail"
+      },
+      "citations": 0,
+      "context_limited": true
+    },
+    {
+      "probe": "interfaces-qwen-recheck.json",
+      "mode": "fallback",
+      "metadata": {
+        "prompt_version": "copilot/1.2",
+        "prompt_sha256": "75e921535e4d2a6d0811b063c7cba76c79974e5a3d0cb258d1af59547fbd6c43",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 14723,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 2053,
+          "completion_tokens": 2475,
+          "total_tokens": 4528
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "unsupported_citation"
+      },
+      "citations": 0,
+      "context_limited": true
+    },
+    {
+      "probe": "copilot-diagnostic.json",
+      "mode": "fallback",
+      "metadata": {
+        "prompt_version": "copilot/1.2",
+        "prompt_sha256": "75e921535e4d2a6d0811b063c7cba76c79974e5a3d0cb258d1af59547fbd6c43",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 44862,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 2100,
+          "completion_tokens": 3842,
+          "total_tokens": 5942
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "failed",
+        "error": "unsupported_numeric_detail",
+        "grounding": {
+          "unsupported_page_references": 0,
+          "unsupported_numeric_values": 4
+        }
+      },
+      "citations": 0,
+      "context_limited": true
+    },
+    {
+      "probe": "interfaces-qwen-final.json",
+      "mode": "model",
+      "metadata": {
+        "prompt_version": "copilot/1.3",
+        "prompt_sha256": "ad9beef760d6321f43c8c9ddf86ee8afbf138fc788a53ce1832fd6d423736450",
+        "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+        "profile": "proxy-qwen",
+        "privacy": {
+          "version": "privacy/1.0",
+          "boundary": "service",
+          "redactions": 8
+        },
+        "latency_ms": 28068,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 2148,
+          "completion_tokens": 4359,
+          "total_tokens": 6507
+        },
+        "reported_model": "qwen/qwen3.6-35b-a3b",
+        "status": "completed"
+      },
+      "citations": 8,
+      "context_limited": true
+    }
+  ],
+  "privacy_service": {
+    "boundary": "service",
+    "version": "privacy/1.0",
+    "synthetic_fragments": 4,
+    "replacements": 11,
+    "roundtrip_exact": true,
+    "selected_sensitive_patterns_hidden": true,
+    "unauthorized_rejected": true,
+    "pii_recall_measured": false
+  },
+  "cold_ocr": {
+    "file": "data/raw/courts_anonymized/ocr/writs_scan/ocr_015.pdf",
+    "force_ocr": false,
+    "pages": 8,
+    "ocr_pages": 8,
+    "empty_pages": 1,
+    "elapsed_seconds": 14.956,
+    "scope": "Fresh OCR cache; blank reverse pages are retained; no production accuracy claim"
+  },
+  "docker": {
+    "build": true,
+    "services_healthy": true,
+    "registry_persistence": {
+      "state": {
+        "documents": 77,
+        "outbox": 11,
+        "audit": 12,
+        "state_sha256": "a7ccb0c67f19cdcfd0bcfe79b62b2bae0848a7bc94453175c54ebcbed89bfc69"
+      },
+      "equals_initial_state": true,
+      "files_unchanged": 25,
+      "scope": "documents including corrections, original results, outbox, audit, uploaded originals, messages and service keys; copilot history excluded",
+      "health": {
+        "status": "ok",
+        "ocr_available": true,
+        "version": "0.1.0",
+        "worker_processes": 2
+      },
+      "original_checksums_match": 77
+    },
+    "source_check": {
+      "matches": true,
+      "sha256": {
+        "backend/app/main.py": "409fe6f882376a495b9ff8a8f506a98ba13f021e70d429fdf0aaa8adf6d104d5",
+        "backend/app/mail.py": "c0c6f8709050c79ad8a5d7377d24323df50aec3e17bcb073c624caf12d63b3c8",
+        "backend/app/store.py": "65b8c54ee10685182feb1b5ebc954ca8e59bd7cff1acc766d5bd30f15bc9a083",
+        "backend/app/copilot.py": "cbc6844454c53169509af08ecc5712ce5b99b21a84d490a34b95bb5548edb6f6",
+        "backend/app/prompts/copilot.v1.json": "2b0b31df3dfcde48f5e940cf78f56bb57ee8ca5cab59113eed12f07d22a637a9",
+        "scripts/verify_pipeline.py": "8ecc7f150a0a068d9d21520f6888ff80d19ad7f59d07d7f10a11399a47da7dca",
+        "scripts/verify_privacy_service.py": "c743189159146bbeefaf0d9168e80ecadcdc8c7ca51a63f1d15bc006622a111f"
+      }
+    }
+  },
+  "browser": {
+    "product_scenarios": "passed",
+    "offline_copilot_scenarios": "passed",
+    "javascript_errors": 0,
+    "desktop_and_mobile": true
+  },
+  "limitations": [
+    "No independent held-out corpus; no model training/fine-tuning.",
+    "Failed copilot probes retained; final success is one observation, not a model reliability estimate.",
+    "Citation and numeric checks do not prove full semantic correctness.",
+    "PII recall, external SMTP, production auth, tenant isolation, distributed queue and multi-node failover remain unverified or unimplemented.",
+    "SMTP delivery after a lost DATA reply is uncertain; exactly-once external delivery is not claimed."
+  ]
+}

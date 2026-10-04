@@ -1,0 +1,16 @@
+version = 1
+seed = 20261004
+max_concurrency = 2
+baseline_results = "artifacts/results-final-local.json"
+cases = [
+  "ocr/writs_scan/ocr_015.pdf",
+  "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+  "fssp/O_IP_ACT_RETURN/fssp_018.pdf",
+]
+
+[[variants]]
+id = "model-groups-qwen-medium"
+architecture = "model_groups"
+profile = "proxy-qwen"
+prompt = "qwen"
+reasoning = "medium"

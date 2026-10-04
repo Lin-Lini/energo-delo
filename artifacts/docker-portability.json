@@ -1,0 +1,13 @@
+{
+  "health": {
+    "status": "ok",
+    "ocr_available": true,
+    "version": "0.1.0"
+  },
+  "documents": 76,
+  "mail_count": 11,
+  "pdf_original": 200,
+  "pdf_preview": 200,
+  "eml": 200,
+  "export": 200
+}

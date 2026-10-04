@@ -1,0 +1,268 @@
+{
+  "mode": "Two full real API runs with the original prompt, plus a separate offline guard replay",
+  "recommended_working_profile": "proxy-qwen",
+  "reason": "Explicitly allowed model; user preference and measured reliability/performance. No claimed accuracy improvement.",
+  "profiles": {
+    "local-model-integration": {
+      "engine": "local-rules",
+      "profile": "local",
+      "input_results_sha256": "182227281eece90e134bd3fbd41728d9cb08c30903311899d1950f675b0ca975",
+      "documents": 76,
+      "model_calls": 0,
+      "model_failures": 0,
+      "failure_codes": {},
+      "accepted_before_hardening": 0,
+      "guard_replay_rejected": 0,
+      "api_success_latency_p50_ms": null,
+      "api_success_latency_p95_ms": null,
+      "reported_tokens_successful_requests": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "reported_tokens_available_all_requests": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "requests_without_reported_usage": 0,
+      "pipeline_seconds": 0.6263,
+      "raw_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.931034,
+          "unexpected_populated": 5,
+          "missing_expected": 6
+        },
+        "xml": {
+          "nonempty_correct": 436,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.995434,
+          "exact_accuracy": 0.979296,
+          "populated_precision": 0.990909,
+          "unexpected_populated": 4,
+          "missing_expected": 2
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.933747,
+          "populated_precision": 0.965909,
+          "unexpected_populated": 4,
+          "missing_expected": 2
+        }
+      },
+      "guard_replay_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.931034,
+          "unexpected_populated": 5,
+          "missing_expected": 6
+        },
+        "xml": {
+          "nonempty_correct": 436,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.995434,
+          "exact_accuracy": 0.979296,
+          "populated_precision": 0.990909,
+          "unexpected_populated": 4,
+          "missing_expected": 2
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.933747,
+          "populated_precision": 0.965909,
+          "unexpected_populated": 4,
+          "missing_expected": 2
+        }
+      }
+    },
+    "gpt-oss": {
+      "engine": "openai/gpt-oss-120b",
+      "profile": "proxy-gpt-oss",
+      "input_results_sha256": "3ebe59d07f27fdfec9274dbf22fa3a7891fbeb13b2c080eb040cab067c785c7b",
+      "documents": 76,
+      "model_calls": 47,
+      "model_failures": 10,
+      "failure_codes": {
+        "timeout": 6,
+        "invalid_json": 4
+      },
+      "accepted_before_hardening": 37,
+      "guard_replay_rejected": 26,
+      "api_success_latency_p50_ms": 31615,
+      "api_success_latency_p95_ms": 115632,
+      "reported_tokens_successful_requests": {
+        "prompt_tokens": 77889,
+        "completion_tokens": 80068,
+        "total_tokens": 157957
+      },
+      "reported_tokens_available_all_requests": {
+        "prompt_tokens": 84813,
+        "completion_tokens": 84521,
+        "total_tokens": 169334
+      },
+      "requests_without_reported_usage": 6,
+      "pipeline_seconds": 2247.2671,
+      "raw_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.922551,
+          "unexpected_populated": 5,
+          "missing_expected": 2
+        },
+        "xml": {
+          "nonempty_correct": 437,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.997717,
+          "exact_accuracy": 0.960663,
+          "populated_precision": 0.968958,
+          "unexpected_populated": 14,
+          "missing_expected": 1
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.890269,
+          "populated_precision": 0.919913,
+          "unexpected_populated": 25,
+          "missing_expected": 1
+        }
+      },
+      "guard_replay_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.922551,
+          "unexpected_populated": 5,
+          "missing_expected": 2
+        },
+        "xml": {
+          "nonempty_correct": 436,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.995434,
+          "exact_accuracy": 0.975155,
+          "populated_precision": 0.986425,
+          "unexpected_populated": 6,
+          "missing_expected": 2
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.923395,
+          "populated_precision": 0.955056,
+          "unexpected_populated": 9,
+          "missing_expected": 2
+        }
+      }
+    },
+    "qwen": {
+      "engine": "qwen/qwen3.6-35b-a3b",
+      "profile": "proxy-qwen",
+      "input_results_sha256": "ca2e4cef6bc36caba5f544570cca86b751e4ca14c39a7b348d1f0276f280c370",
+      "documents": 76,
+      "model_calls": 47,
+      "model_failures": 0,
+      "failure_codes": {},
+      "accepted_before_hardening": 51,
+      "guard_replay_rejected": 41,
+      "api_success_latency_p50_ms": 24558,
+      "api_success_latency_p95_ms": 59126,
+      "reported_tokens_successful_requests": {
+        "prompt_tokens": 108310,
+        "completion_tokens": 153788,
+        "total_tokens": 262098
+      },
+      "reported_tokens_available_all_requests": {
+        "prompt_tokens": 108310,
+        "completion_tokens": 153788,
+        "total_tokens": 262098
+      },
+      "requests_without_reported_usage": 0,
+      "pipeline_seconds": 1438.6991,
+      "raw_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.922551,
+          "unexpected_populated": 5,
+          "missing_expected": 2
+        },
+        "xml": {
+          "nonempty_correct": 436,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.995434,
+          "exact_accuracy": 0.944099,
+          "populated_precision": 0.949891,
+          "unexpected_populated": 21,
+          "missing_expected": 0
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.881988,
+          "populated_precision": 0.910064,
+          "unexpected_populated": 29,
+          "missing_expected": 0
+        }
+      },
+      "guard_replay_groups": {
+        "ocr": {
+          "nonempty_correct": 405,
+          "nonempty_expected": 436,
+          "nonempty_accuracy": 0.928899,
+          "exact_accuracy": 0.925466,
+          "populated_precision": 0.922551,
+          "unexpected_populated": 5,
+          "missing_expected": 2
+        },
+        "xml": {
+          "nonempty_correct": 436,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.995434,
+          "exact_accuracy": 0.979296,
+          "populated_precision": 0.990909,
+          "unexpected_populated": 4,
+          "missing_expected": 2
+        },
+        "fssp_pdf_paired": {
+          "nonempty_correct": 425,
+          "nonempty_expected": 438,
+          "nonempty_accuracy": 0.97032,
+          "exact_accuracy": 0.923395,
+          "populated_precision": 0.955056,
+          "unexpected_populated": 9,
+          "missing_expected": 2
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Open development corpus; no training, but rules and guards tuned after inspecting its examples.",
+    "Full API runs predate contract 1.2; current prompt was tested separately on three declared Qwen regressions.",
+    "Offline replay is not new inference and cannot recover candidates that were null/rejected originally.",
+    "Missing-only enrichment cannot fix existing rule errors; source occurrence does not prove entity role.",
+    "API runs ran concurrently, with warm/mixed OCR cache. Success-only latency excludes failed requests.",
+    "Token counters exclude calls whose usage was unavailable; no ruble cost or billing assertion.",
+    "FSSP PDF diagnostics use paired XML labels, not independent PDF annotations."
+  ]
+}
