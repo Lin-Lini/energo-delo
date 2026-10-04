@@ -1,0 +1,36 @@
+# Copy to app.local.toml. Local configuration and password files are ignored by Git.
+version = 1
+
+[server]
+http_port = 8765
+worker_processes = 2
+max_file_bytes = 31457280
+runtime_dir = "data/runtime"
+cache_dir = "data/cache"
+
+[mail]
+# "local" stores demo mail; "smtp" delivers to a real responsible employee.
+mode = "local"
+recipient = "lawyer@demo.local"
+sender = "assistant@demo.local"
+auto_send = true
+host = "127.0.0.1"
+port = 1025
+starttls = false
+tls = false
+username = ""
+password_file = ""
+timeout_seconds = 15
+
+# For external SMTP replace the values in [mail], do not add another [mail] section:
+# mode = "smtp"
+# recipient = "responsible@example.org"
+# sender = "assistant@example.org"
+# host = "smtp.example.org"
+# port = 587
+# starttls = true
+# tls = false
+# username = "assistant@example.org"
+# password_file = "smtp-password.local.txt"  # relative to this TOML file
+# For port 465 use starttls = false and tls = true.
+# No plaintext external delivery; TLS certificates and hostname are verified.

@@ -12,9 +12,10 @@ from app.privacy import mask_texts
 
 app = FastAPI(title="ЭнергоДело: privacy", docs_url=None, redoc_url=None)
 app.add_middleware(JsonBodyLimit, paths=("/v1/mask",), max_bytes=8 * 1024 * 1024, concurrent=2)
-key_file = Path(os.environ.get("ENERGO_PRIVACY_KEY_FILE", "data/runtime/keys/privacy.token"))
+container = Path("/.dockerenv").exists()
+key_file = Path("/run/privacy.token") if container else Path("data/runtime/keys/privacy.token")
 SERVICE_KEY = key_file.read_text().strip() if key_file.exists() else ""
-if os.environ.get("ENERGO_PRIVACY_DROP_UID") == "1":
+if container:
     os.setgroups([])
     os.setgid(10001)
     os.setuid(10001)

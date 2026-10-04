@@ -20,7 +20,7 @@ from app.domain import Evidence, ExtractionResult
 from app.export import export_csv_zip, export_xlsx
 from app.integrations.a2a import attach_a2a
 from app.json_limits import JsonBodyLimit
-from app.mail import MailService
+from app.mail import MailConfigurationError, MailService, check_smtp, validate_mail_config
 from app.model_client import ModelClient
 from app.pdf_reader import render_page
 from app.pipeline import Worker
@@ -39,6 +39,7 @@ class Correction(BaseModel):
 
 class SendRequest(BaseModel):
     document_ids: list[str] | None = None
+    include_demo: bool = False
 
 
 def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
@@ -146,6 +147,11 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     @app.get("/api/settings")
     def public_settings():
+        mail_error = None
+        try:
+            validate_mail_config(config)
+        except MailConfigurationError as exc:
+            mail_error = str(exc)
         return {
             "model_provider": config.model_provider,
             "model_name": config.model_name,
@@ -156,6 +162,8 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             "model_timeout_seconds": config.model_timeout,
             "mail_mode": config.mail_mode,
             "mail_to": config.mail_to,
+            "mail_from": config.mail_from,
+            "mail_configuration_error": mail_error,
             "auto_mail": config.auto_mail,
             "max_file_mb": config.max_file_bytes // (1024 * 1024),
             "ocr": "Tesseract rus+eng / 300 dpi",
@@ -378,7 +386,11 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     @app.post("/api/outbox/send")
     def send(payload: SendRequest):
-        return mail.send(payload.document_ids)
+        return mail.send(payload.document_ids, include_demo=payload.include_demo)
+
+    @app.post("/api/mail/check")
+    def mail_check():
+        return check_smtp(config)
 
     @app.get("/api/outbox/{mail_id}/file")
     def mail_file(mail_id: str):

@@ -14,6 +14,7 @@ RUN uv sync --frozen --no-dev
 COPY backend/ backend/
 COPY config/models.example.toml config/secrets.example.toml config/
 COPY config/copilot.example.toml config/
+COPY config/app.example.toml config/
 COPY scripts/ scripts/
 COPY data/raw/ data/raw/
 COPY data/legal_acts/ data/legal_acts/

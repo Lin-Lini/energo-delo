@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-04",
+  "scope": "SMTP implementation and TOML configuration; real external recipient not tested",
+  "configuration": {
+    "application": "config/app.example.toml",
+    "local": "config/app.local.toml",
+    "models": "config/models.example.toml",
+    "smtp_password": "separate ignored *.local.txt file",
+    "environment_settings_used": false,
+    "strict_toml_schema": true
+  },
+  "transport_tests": {
+    "starttls_authenticated": true,
+    "implicit_tls_authenticated": true,
+    "tls_verification_enabled": true,
+    "untrusted_certificate_rejected_before_auth": true,
+    "bad_password_rejected": true,
+    "original_attachment_equal": true,
+    "duplicate_blocked": true,
+    "demo_to_external_requires_selected_documents": true,
+    "prior_demo_eml_and_audit_preserved": true,
+    "preflight_sends_no_message": true,
+    "api_does_not_expose_password": true
+  },
+  "full_case": {
+    "materials": {
+      "files": 86,
+      "sha256": "all_match",
+      "templates": "exact_columns",
+      "marker_phrases": 10
+    },
+    "profile": "local",
+    "documents": 76,
+    "pdf_pages": 144,
+    "types": {
+      "court_order": 11,
+      "execution_writ": 12,
+      "fssp": 42,
+      "legal_act": 11
+    },
+    "processing_errors": 0,
+    "xlsx_exact_columns": true,
+    "csv_bom": true,
+    "received_local_smtp": 11,
+    "attachments_equal_originals": 11,
+    "duplicate_import_added": 0,
+    "duplicate_delivery_sent": 0,
+    "scope": "full supplied corpus; isolated registry; real local SMTP; no external email or model calls; field correctness measured separately"
+  },
+  "agent_interfaces": {
+    "a2a": {
+      "protocol": "1.0",
+      "unauthorized_rejected": true,
+      "message_received": true,
+      "output_pseudonymized": true
+    },
+    "mcp": {
+      "transport": "stdio",
+      "tools": [
+        "ask_copilot",
+        "explain_field",
+        "get_document",
+        "get_workflow_trace",
+        "search_documents"
+      ],
+      "resources": 1,
+      "prompts": 1,
+      "output_pseudonymized": true
+    },
+    "document_unchanged": true
+  },
+  "docker_toml": {
+    "toml_only": true,
+    "alternative_http_port": 8877,
+    "only_configured_port_bound": true,
+    "auto_send_false_applied": true,
+    "profile_preserved": "proxy-qwen-122b",
+    "smtp_preflight_ok": true,
+    "documents_preserved": 77
+  },
+  "working_registry": {
+    "documents": 77,
+    "outbox": 11,
+    "audit": 12,
+    "content_and_corrections_unchanged": true,
+    "checked_original_and_mail_and_key_files": 25
+  },
+  "checks": {
+    "pytest": {
+      "passed": 266,
+      "failed": 0,
+      "known_pymupdf_deprecation_warnings": 5
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "docker_build": "passed"
+  },
+  "remaining": [
+    "Real employee inbox delivery requires SMTP credentials and recipient verification.",
+    "SMTP acceptance is not inbox receipt; bounce handling is not implemented.",
+    "Automatic scheduled retry/backoff is planned, not implemented.",
+    "OIDC/RBAC and shared database/leases are prerequisites for a multi-user/multi-instance pilot."
+  ],
+  "reproduce": [
+    "uv run pytest -q",
+    "uv run python scripts/verify_case.py --output tmp/mail-case",
+    "uv run python scripts/verify_agent_interfaces.py --output tmp/mail-agent-interfaces.json",
+    "bash scripts/docker-start.sh",
+    "bash scripts/docker-compose.sh exec -T energo-delo /app/.venv/bin/python scripts/check_smtp.py"
+  ]
+}

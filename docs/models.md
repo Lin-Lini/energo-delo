@@ -19,7 +19,7 @@
 | `config/models.local.toml` | Выбранный профиль и настройки команды | Нет |
 | `config/secrets.local.toml` | Реальные токены | Нет |
 
-Запуск без рабочих файлов читает `models.example.toml` и работает локально. Если существует `models.local.toml`, используется он. `.env` продолжает настраивать SMTP и порт, но не выбирает модель. Программный `Settings(...)` используется в локальных тестах; запуск приложения читает профили через `Settings.from_model_config()`.
+Запуск без рабочих файлов читает `models.example.toml` и работает локально. Если существует `models.local.toml`, используется он. Приложение, SMTP и порт настраиваются в `config/app.local.toml`; `.env` не используется. Программный `Settings(...)` используется в локальных тестах; запуск приложения читает профили через `Settings.from_model_config()`.
 
 ```bash
 cp -n config/models.example.toml config/models.local.toml
