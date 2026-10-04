@@ -80,8 +80,10 @@ type Evaluation = {
 const MISMATCHES_PER_PAGE = 12;
 const PROFILES = [
   { value: "baseline", label: "Локальная обработка" },
-  { value: "proxy-qwen", label: "Qwen через API" },
-  { value: "proxy-gpt-oss", label: "GPT-OSS через API" },
+  { value: "proxy-qwen", label: "Qwen3.6 35B-A3B" },
+  { value: "proxy-qwen-122b", label: "Qwen3.5 122B-A10B" },
+  { value: "proxy-qwen-397b", label: "Qwen3.5 397B-A17B" },
+  { value: "proxy-gpt-oss", label: "GPT-OSS 120B" },
 ];
 
 function percentage(value?: number) {

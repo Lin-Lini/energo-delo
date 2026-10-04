@@ -114,7 +114,7 @@ describe("DocumentViewer", () => {
     const detail = makeDetail({ document_type: "legal_act" });
     detail.result!.markers = [
       {
-        marker_id: "3",
+        marker_id: 3,
         phrase: "производство по делу прекратить",
         quote: "Производство по делу прекратить.",
         page: 1,

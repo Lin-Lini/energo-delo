@@ -1,6 +1,12 @@
 export type PageName = "registry" | "mail" | "quality" | "settings" | "copilot";
 export type DocumentType =
-  "court_order" | "writ" | "fssp" | "legal_act" | "unknown" | string;
+  | "court_order"
+  | "execution_writ"
+  | "writ"
+  | "fssp"
+  | "legal_act"
+  | "unknown"
+  | string;
 export type DocumentStatus =
   "queued" | "processing" | "ready" | "review" | "error";
 
@@ -45,7 +51,7 @@ export interface DocumentDetail extends DocumentSummary {
       severity: string;
     }[];
     markers: {
-      marker_id: string;
+      marker_id: number;
       phrase: string;
       quote: string;
       page?: number;
@@ -57,7 +63,7 @@ export interface DocumentDetail extends DocumentSummary {
       number: number;
       text: string;
       method: string;
-      confidence: number;
+      confidence: number | null;
     }[];
     engine: string;
   } | null;
