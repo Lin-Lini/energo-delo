@@ -390,11 +390,17 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         return FileResponse(row["path"], media_type="message/rfc822", filename=f"{mail_id}.eml")
 
     @app.get("/api/evaluation")
-    def evaluation(profile: Literal["baseline", "proxy-gpt-oss", "proxy-qwen"] = "baseline"):
+    def evaluation(
+        profile: Literal[
+            "baseline", "proxy-gpt-oss", "proxy-qwen", "proxy-qwen-122b", "proxy-qwen-397b"
+        ] = "baseline",
+    ):
         filename = {
             "baseline": "evaluation.json",
             "proxy-gpt-oss": "evaluation-gpt-oss.json",
             "proxy-qwen": "evaluation-qwen.json",
+            "proxy-qwen-122b": "evaluation-qwen-122b.json",
+            "proxy-qwen-397b": "evaluation-qwen-397b.json",
         }[profile]
         path = ROOT / "artifacts" / filename
         return json.loads(path.read_text()) if path.exists() else {"available": False}

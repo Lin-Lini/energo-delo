@@ -22,7 +22,7 @@ reasoning_effort = "high"
 response_format = "json_object"
 retries = 1
 
-# Working team choice, explicitly named in the case. Current pipeline sends OCR TEXT;
+# Semifinal reference model, explicitly named in the case. Current pipeline sends OCR TEXT;
 # selecting this profile does not automatically enable vision.
 [profiles.proxy-qwen]
 prompt_variant = "qwen"
@@ -37,8 +37,36 @@ reasoning_effort = "high"
 response_format = "json_object"
 retries = 1
 
+# Larger Qwen profiles: team runtime uses 122B; 397B is an experimental alternative.
+# Keep proxy-qwen as the explicitly named semifinal reference model.
+[profiles.proxy-qwen-122b]
+prompt_variant = "qwen"
+provider = "openai-compatible"
+base_url = "https://api.proxyapi.ru/v1"
+model = "qwen/qwen3.5-122b-a10b"
+secret = "proxyapi"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 16000
+reasoning_effort = "high"
+response_format = "json_object"
+retries = 1
+
+[profiles.proxy-qwen-397b]
+prompt_variant = "qwen"
+provider = "openai-compatible"
+base_url = "https://api.proxyapi.ru/v1"
+model = "qwen/qwen3.5-397b-a17b"
+secret = "proxyapi"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 16000
+reasoning_effort = "high"
+response_format = "json_object"
+retries = 1
+
 # Final: Yandex's OWN text model. Replace YOUR_FOLDER_ID in both places.
-# ART is an image generator and is not an extraction model.
+# Select the organizer-provided Yandex model and verify text/JSON capabilities.
 # Verify model availability and structured-output support in your AI Studio project.
 [profiles.yandex-alice]
 provider = "yandex"

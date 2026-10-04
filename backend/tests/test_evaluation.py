@@ -82,3 +82,69 @@ def test_failed_file_does_not_get_credit_for_empty_labels():
     assert report["exact_correct"] == report["normalized_correct"] == report["empty_correct"] == 0
     assert report["inference_missing"] == 1
     assert len(mismatches) == 3
+
+
+def test_parallel_evaluation_preserves_all_inputs_and_metrics(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    reports = []
+    for workers in (1, 2):
+        report_path = tmp_path / f"report-{workers}.json"
+        subprocess.run(
+            [
+                sys.executable,
+                str(MODULE),
+                "--workers",
+                str(workers),
+                "--output",
+                str(report_path),
+                "--results",
+                str(tmp_path / f"results-{workers}.json"),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=90,
+        )
+        report = json.loads(report_path.read_text())
+        assert report["inference"]["workers"] == workers
+        assert report["inference"]["succeeded"] == report["dataset"]["documents"] == 76
+        assert report["inference"]["failed"] == report["inference"]["model_calls"] == 0
+        reports.append(report)
+    assert reports[0]["groups"] == reports[1]["groups"]
+    assert reports[0]["classification"] == reports[1]["classification"]
+    assert reports[0]["triage"] == reports[1]["triage"]
+
+
+def test_full_runtime_pipeline_does_not_open_reference_tables(monkeypatch):
+    import builtins
+    from collections import Counter
+
+    from app.config import ROOT, Settings
+    from app.pipeline import process_file
+
+    original_open = builtins.open
+    labels = ROOT / "data/raw/courts_anonymized/labels"
+
+    def forbid_reference_read(file, *args, **kwargs):
+        if isinstance(file, (str, Path)) and Path(file).resolve().is_relative_to(labels):
+            raise AssertionError("Reference answers entered the runtime pipeline")
+        return original_open(file, *args, **kwargs)
+
+    original_path_open = Path.open
+
+    def forbid_path_read(path, *args, **kwargs):
+        if path.resolve().is_relative_to(labels):
+            raise AssertionError("Reference answers entered the runtime pipeline")
+        return original_path_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", forbid_reference_read)
+    monkeypatch.setattr(Path, "open", forbid_path_read)
+    paths = sorted(
+        p for p in (ROOT / "data/raw/courts_anonymized").rglob("*") if p.suffix in {".pdf", ".xml"}
+    )
+    paths += sorted((ROOT / "data/legal_acts").glob("*.pdf"))
+    cfg = Settings(model_provider="local")
+    types = Counter(process_file(path, "uploaded" + path.suffix, cfg).document_type for path in paths)
+    assert types == {"court_order": 11, "execution_writ": 12, "fssp": 42, "legal_act": 11}

@@ -6,13 +6,16 @@ import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
 import re
 import sys
 import time
 import unicodedata
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -282,6 +285,29 @@ def evaluate_triage(positive: dict[str, int], negatives: list[str], records: dic
     }
 
 
+def infer_document(item: tuple[str, Path], config: Settings) -> dict:
+    filename, path = item
+    started = time.perf_counter()
+    entry = {"file": filename}
+    try:
+        entry["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        entry["result"] = process_file(path, filename, config).model_dump(mode="json")
+    except Exception as error:
+        entry["error"] = f"{type(error).__name__}: {error}"
+    entry["elapsed_seconds"] = round(time.perf_counter() - started, 4)
+    return entry
+
+
+def infer_corpus(inputs: list[tuple[str, Path]], config: Settings, workers: int):
+    if workers == 1:
+        for item in inputs:
+            yield infer_document(item, config)
+        return
+    # PDF libraries run in separate processes, just as in the application worker.
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+        yield from pool.map(partial(infer_document, config=config), inputs, chunksize=1)
+
+
 def run_evaluation(
     output: Path,
     results_output: Path,
@@ -289,7 +315,10 @@ def run_evaluation(
     cache_dir: Path | None = None,
     model_config: Path | None = None,
     model_profile: str | None = None,
+    workers: int = 1,
 ) -> dict:
+    if workers not in {1, 2, 3, 4}:
+        raise ValueError("Для оценки допустимо от одного до четырёх процессов.")
     corpus = ROOT / "data/raw/courts_anonymized"
     legal = ROOT / "data/legal_acts"
     overrides = dict(
@@ -322,17 +351,12 @@ def run_evaluation(
     errors = []
     start = time.perf_counter()
     cached_before = len(list(config.cache_dir.glob("*.json"))) if config.cache_dir.exists() else 0
-    for index, (filename, path) in enumerate(inputs, 1):
-        started = time.perf_counter()
-        entry = {"file": filename, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-        try:
-            result = process_file(path, filename, config)
-            records[filename] = result.model_dump(mode="json")
-            entry["result"] = records[filename]
-        except Exception as error:
-            entry["error"] = f"{type(error).__name__}: {error}"
+    for index, entry in enumerate(infer_corpus(inputs, config, workers), 1):
+        filename = entry["file"]
+        if "result" in entry:
+            records[filename] = entry["result"]
+        else:
             errors.append({"file": filename, "error": entry["error"]})
-        entry["elapsed_seconds"] = round(time.perf_counter() - started, 4)
         inference.append(entry)
         print(f"[{index}/{len(inputs)}] {filename}", flush=True)
     inference_seconds = time.perf_counter() - start
@@ -389,6 +413,7 @@ def run_evaluation(
             "page_methods": dict(page_methods),
         },
         "inference": {
+            "workers": workers,
             "model_calls": sum(bool(r.get("model_run")) for r in records.values()),
             "model_failures": sum(
                 (r.get("model_run") or {}).get("status") == "failed" for r in records.values()
@@ -445,6 +470,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=None)
     parser.add_argument("--model-config", type=Path)
     parser.add_argument("--model-profile")
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=1)
     args = parser.parse_args()
     if args.model_profile and not args.model_config:
         parser.error("--model-profile требует --model-config")
@@ -460,6 +486,7 @@ def main() -> None:
         args.cache_dir,
         args.model_config,
         args.model_profile,
+        args.workers,
     )
     if report["inference"]["failed"] or report["inference"]["model_failures"]:
         raise SystemExit(1)

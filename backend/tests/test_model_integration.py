@@ -363,3 +363,22 @@ def test_catalog_and_fully_extracted_document(tmp_path, monkeypatch):
     monkeypatch.setattr(httpx.Client, "get", lambda *a, **k: httpx.Response(403, text="PRIVATE_TEST_TOKEN"))
     with pytest.raises(ModelError, match="http_403"):
         ModelClient(cfg).list_models()
+
+
+@pytest.mark.parametrize(
+    "profile,model",
+    [
+        ("proxy-qwen-122b", "qwen/qwen3.5-122b-a10b"),
+        ("proxy-qwen-397b", "qwen/qwen3.5-397b-a17b"),
+    ],
+)
+def test_larger_qwen_profiles_preserve_the_transport_and_privacy_contract(tmp_path, profile, model):
+    cfg = config(tmp_path, profile)
+    assert cfg.model_name == model
+    assert cfg.model_base_url == "https://api.proxyapi.ru/v1"
+    assert cfg.model_prompt_variant == "qwen"
+    assert cfg.model_max_chars == 90000 and cfg.model_max_tokens == 16000
+    assert "PRIVATE_TEST_TOKEN" not in cfg.model_dump_json()
+    app = create_app(cfg, run_worker=False)
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        assert client.get("/api/evaluation", params={"profile": profile}).status_code == 200
