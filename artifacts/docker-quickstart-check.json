@@ -1,0 +1,109 @@
+{
+  "image": "energo-delo:local",
+  "checked_on": "2026-10-04",
+  "health": {
+    "status": "ok",
+    "ocr_available": true,
+    "version": "0.1.0"
+  },
+  "settings": {
+    "model_provider": "local",
+    "model_name": "local-rules",
+    "mail_mode": "local",
+    "mail_to": "docker-smoke@demo.local",
+    "auto_mail": false,
+    "max_file_mb": 30,
+    "ocr": "Tesseract rus+eng / 300 dpi",
+    "local_only": true,
+    "max_pages": 150,
+    "model_configured": true
+  },
+  "ui_http_200": true,
+  "upload": {
+    "id": "302bd48f64fd42c895bc8e01e007265b",
+    "total": 4,
+    "added": 4,
+    "duplicates": 0
+  },
+  "fresh_overview": {
+    "total": 4,
+    "processed": 4,
+    "review": 2,
+    "lawyer": 1,
+    "errors": 0,
+    "pages": 10,
+    "ocr_pages": 1,
+    "by_type": {
+      "legal_act": 1,
+      "fssp": 1,
+      "execution_writ": 1,
+      "court_order": 1
+    },
+    "model": {
+      "provider": "local",
+      "name": "Tesseract + правила и морфология",
+      "available": true
+    },
+    "mail_mode": "local",
+    "processing": false
+  },
+  "auto_mail_disabled_verified": true,
+  "send": {
+    "sent": 1,
+    "skipped": 0,
+    "errors": []
+  },
+  "local_smtp_attachment_verified": true,
+  "repeat_send": {
+    "sent": 0,
+    "skipped": 1,
+    "errors": []
+  },
+  "xlsx_and_csv_verified": true,
+  "after_recreate": {
+    "total": 4,
+    "processed": 4,
+    "review": 2,
+    "lawyer": 1,
+    "errors": 0,
+    "pages": 10,
+    "ocr_pages": 1,
+    "by_type": {
+      "legal_act": 1,
+      "fssp": 1,
+      "execution_writ": 1,
+      "court_order": 1
+    },
+    "model": {
+      "provider": "local",
+      "name": "Tesseract + правила и морфология",
+      "available": true
+    },
+    "mail_mode": "local",
+    "processing": false
+  },
+  "persistence_original_and_preview_verified": true,
+  "passed": true,
+  "restored_default_overview": {
+    "total": 76,
+    "processed": 76,
+    "review": 27,
+    "lawyer": 11,
+    "errors": 0,
+    "pages": 144,
+    "ocr_pages": 53,
+    "by_type": {
+      "legal_act": 11,
+      "fssp": 42,
+      "execution_writ": 12,
+      "court_order": 11
+    },
+    "model": {
+      "provider": "local",
+      "name": "Tesseract + правила и морфология",
+      "available": true
+    },
+    "mail_mode": "local",
+    "processing": false
+  }
+}

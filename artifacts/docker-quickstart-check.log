@@ -1,0 +1,47 @@
+$ docker compose down
+ Container energo-delo-energo-delo-1 Stopping 
+ Container energo-delo-energo-delo-1 Stopped 
+ Container energo-delo-energo-delo-1 Removing 
+ Container energo-delo-energo-delo-1 Removed 
+ Network energo-delo_default Removing 
+ Network energo-delo_default Removed 
+$ docker compose -f compose.yaml -f /Users/lin-lin/Desktop/хакатоны/интерРАО/artifacts/tmp/docker-quickstart/override.json up -d --wait --wait-timeout 180
+ Network energo-delo_default Creating 
+ Network energo-delo_default Created 
+ Container energo-delo-energo-delo-1 Creating 
+ Container energo-delo-energo-delo-1 Created 
+ Container energo-delo-energo-delo-1 Starting 
+ Container energo-delo-energo-delo-1 Started 
+ Container energo-delo-energo-delo-1 Waiting 
+ Container energo-delo-energo-delo-1 Healthy 
+$ docker compose -f compose.yaml -f /Users/lin-lin/Desktop/хакатоны/интерРАО/artifacts/tmp/docker-quickstart/override.json down
+ Container energo-delo-energo-delo-1 Stopping 
+ Container energo-delo-energo-delo-1 Stopped 
+ Container energo-delo-energo-delo-1 Removing 
+ Container energo-delo-energo-delo-1 Removed 
+ Network energo-delo_default Removing 
+ Network energo-delo_default Removed 
+$ docker compose -f compose.yaml -f /Users/lin-lin/Desktop/хакатоны/интерРАО/artifacts/tmp/docker-quickstart/override.json up -d --wait --wait-timeout 180
+ Network energo-delo_default Creating 
+ Network energo-delo_default Created 
+ Container energo-delo-energo-delo-1 Creating 
+ Container energo-delo-energo-delo-1 Created 
+ Container energo-delo-energo-delo-1 Starting 
+ Container energo-delo-energo-delo-1 Started 
+ Container energo-delo-energo-delo-1 Waiting 
+ Container energo-delo-energo-delo-1 Healthy 
+ Container energo-delo-energo-delo-1 Stopping 
+ Container energo-delo-energo-delo-1 Stopped 
+ Container energo-delo-energo-delo-1 Removing 
+ Container energo-delo-energo-delo-1 Removed 
+ Network energo-delo_default Removing 
+ Network energo-delo_default Removed 
+$ docker compose up -d --wait --wait-timeout 180
+ Network energo-delo_default Creating 
+ Network energo-delo_default Created 
+ Container energo-delo-energo-delo-1 Creating 
+ Container energo-delo-energo-delo-1 Created 
+ Container energo-delo-energo-delo-1 Starting 
+ Container energo-delo-energo-delo-1 Started 
+ Container energo-delo-energo-delo-1 Waiting 
+ Container energo-delo-energo-delo-1 Healthy 

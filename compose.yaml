@@ -2,13 +2,19 @@ name: energo-delo
 services:
   energo-delo:
     build: .
+    image: energo-delo:local
+    init: true
     ports:
-      - "127.0.0.1:8765:8765"
+      - "127.0.0.1:${ENERGO_HTTP_PORT:-8765}:8765"
+    env_file:
+      - path: .env
+        required: false
     environment:
-      ENERGO_MODEL_PROVIDER: local
-      ENERGO_MAIL_MODE: local
+      ENERGO_RUNTIME_DIR: /app/data/runtime
+      ENERGO_CACHE_DIR: /app/data/cache
     volumes:
       - ./data/runtime:/app/data/runtime
       - ./data/cache:/app/data/cache
       - ./artifacts:/app/artifacts
-    restart: "no"
+    restart: unless-stopped
+    stop_grace_period: 30s

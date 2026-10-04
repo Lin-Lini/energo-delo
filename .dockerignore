@@ -7,3 +7,11 @@ data/runtime
 artifacts
 .env
 **/__pycache__
+.pytest_cache
+.ruff_cache
+.playwright-cli
+docs
+output
+tmp
+**/*.tsbuildinfo
+.DS_Store
