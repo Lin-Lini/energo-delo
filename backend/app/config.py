@@ -41,6 +41,10 @@ class Settings(BaseModel):
     smtp_tls: bool = False
     smtp_timeout: float = Field(default=15, gt=0, le=120)
     auto_mail: bool = True
+    mail_max_attempts: int = Field(default=3, ge=1, le=10)
+    mail_retry_delay_seconds: int = Field(default=60, ge=1, le=3600)
+    access_enabled: bool = False
+    access_users_file: Path | None = Field(default=None, repr=False, exclude=True)
     max_file_bytes: int = 30 * 1024 * 1024
     worker_processes: int = Field(default=2, ge=1, le=4)
     public_base_url: str = Field(
@@ -77,6 +81,10 @@ class Settings(BaseModel):
             "mail_to": application.mail.recipient,
             "mail_from": application.mail.sender,
             "auto_mail": application.mail.auto_send,
+            "mail_max_attempts": application.mail.max_attempts,
+            "mail_retry_delay_seconds": application.mail.retry_delay_seconds,
+            "access_enabled": application.access.enabled,
+            "access_users_file": application_path.parent / application.access.users_file,
             "smtp_host": application.mail.host,
             "smtp_port": application.mail.port,
             "smtp_starttls": application.mail.starttls,

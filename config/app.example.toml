@@ -21,6 +21,8 @@ tls = false
 username = ""
 password_file = ""
 timeout_seconds = 15
+max_attempts = 3
+retry_delay_seconds = 60
 
 # For external SMTP replace the values in [mail], do not add another [mail] section:
 # mode = "smtp"
@@ -34,3 +36,8 @@ timeout_seconds = 15
 # password_file = "smtp-password.local.txt"  # relative to this TOML file
 # For port 465 use starttls = false and tls = true.
 # No plaintext external delivery; TLS certificates and hostname are verified.
+
+[access]
+# API roles are opt-in. The demo UI currently has no login form.
+enabled = false
+users_file = "users.local.toml"

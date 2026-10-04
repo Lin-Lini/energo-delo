@@ -232,3 +232,5 @@ Backend: Python, [FastAPI](https://fastapi.tiangolo.com/), Pydantic, SQLite, PyM
 Подключены реальные локальные MCP памяток и Decimal-арифметики; продукт предоставляет собственный MCP stdio и A2A 1.0 фасад разбора документов. Ответы внешним клиентам маскируются. [Подключение и ограничения](docs/copilot-and-protocols.md), [MCP-конфиг для клиента](config/mcp-client.example.json). Доступ к исправлениям и отправке писем через эти фасады не предоставляется.
 
 Проверка работающего Docker: `uv run python scripts/verify_agent_interfaces.py`. Флаг `--allow-api` отдельно разрешает один платный вопрос к выбранной модели.
+
+Рабочие функции бэкенда: сохраняемая очередь доставки, задания юристу, связи документов и роли API описаны в [docs/product-workflow.md](docs/product-workflow.md).

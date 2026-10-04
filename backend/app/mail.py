@@ -16,6 +16,7 @@ from pathlib import Path
 from aiosmtpd.controller import Controller
 
 from app.config import Settings
+from app.mail_queue import MailQueue
 from app.store import Store, now
 
 
@@ -127,6 +128,8 @@ class MailService:
         self.config = config
         self.controller = None
         self.lock = threading.Lock()
+        self.retryable = False
+        self.queue = MailQueue(store, self, config)
 
     def start(self):
         if self.config.mail_mode == "local":
@@ -137,7 +140,11 @@ class MailService:
             )
             self.controller.start()
 
+    def start_dispatcher(self):
+        self.queue.start()
+
     def stop(self):
+        self.queue.stop()
         if self.controller:
             self.controller.stop()
 
@@ -166,6 +173,7 @@ class MailService:
                     summary["skipped"] += 1
                     continue
                 mail_id, path = delivery
+                self.retryable = False
                 try:
                     message = self.prepare(row, result, mail_id, recipient, subject, safe_name)
                     path.parent.mkdir(exist_ok=True)
@@ -181,6 +189,10 @@ class MailService:
                     status, error = self.deliver(message)
                 with self.store.connect() as db:
                     db.execute("UPDATE outbox SET status=?,error=? WHERE id=?", (status, error, mail_id))
+                    db.execute(
+                        "INSERT INTO mail_attempts(document_id,created_at,status,retryable,error) VALUES(?,?,?,?,?)",
+                        (row["id"], now(), status, int(self.retryable), error),
+                    )
                 if status in ("local", "sent"):
                     summary["sent"] += 1
                 else:
@@ -277,11 +289,18 @@ class MailService:
             smtplib.SMTPAuthenticationError,
             smtplib.SMTPDataError,
             smtplib.SMTPNotSupportedError,
-        ):
+        ) as exc:
+            code = getattr(exc, "smtp_code", 0)
+            self.retryable = 400 <= code < 500 and not isinstance(exc, smtplib.SMTPAuthenticationError)
+            if isinstance(exc, smtplib.SMTPRecipientsRefused):
+                self.retryable = bool(exc.recipients) and all(
+                    400 <= value[0] < 500 for value in exc.recipients.values()
+                )
             if accepted:
                 return delivered, None
             return "failed", "SMTP отклонил письмо или настройки. Проверьте параметры и повторите."
-        except (OSError, smtplib.SMTPException):
+        except (OSError, smtplib.SMTPException) as exc:
+            self.retryable = not transmitting and not isinstance(exc, ssl.SSLError)
             if accepted:
                 # A lost QUIT reply does not undo the server's successful DATA acknowledgement.
                 return delivered, None

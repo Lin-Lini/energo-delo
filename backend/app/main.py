@@ -9,11 +9,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app.access import AccessControl
 from app.config import ROOT, Settings, settings
 from app.copilot import CopilotError, CopilotRequest, CopilotService
 from app.domain import Evidence, ExtractionResult
@@ -27,6 +28,7 @@ from app.pipeline import Worker
 from app.runtime_keys import runtime_key
 from app.store import RevisionConflict, Store
 from app.validation import validate_result, validate_value
+from app.work_items import WorkService, work_router
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +37,11 @@ class Correction(BaseModel):
     revision: int = Field(ge=0, le=9223372036854775807)
     updates: dict[str, Any] = Field(default_factory=dict)
     reviewed: bool = False
+
+
+class MailResolution(BaseModel):
+    received: bool
+    note: str = Field(min_length=3, max_length=2000)
 
 
 class SendRequest(BaseModel):
@@ -50,12 +57,20 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     copilot = CopilotService(store, config)
     delegation_key = runtime_key(config.runtime_dir / "keys", "delegation")
     model_check: dict = {}
+    access = AccessControl(config.access_enabled, config.access_users_file)
+    work = WorkService(
+        store,
+        {name for name, account in access.accounts.items() if account.role in ("lawyer", "admin")}
+        if access.enabled
+        else None,
+    )
 
     @asynccontextmanager
     async def lifespan(app):
         if run_worker:
             mail.start()
             worker.start()
+            mail.start_dispatcher()
         yield
         if run_worker:
             worker.stop()
@@ -83,6 +98,10 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             origin_host = None
         if origin and origin_host not in {"localhost", "127.0.0.1", "[::1]", "::1"}:
             return JSONResponse({"detail": "Доступ разрешён из локального интерфейса."}, status_code=403)
+        if access.enabled and request.url.path == "/a2a":
+            return JSONResponse(
+                {"detail": "A2A требует отдельного назначения сервисных ролей."}, status_code=403
+            )
         if request.url.path == "/a2a" and not hmac.compare_digest(
             request.headers.get("authorization", "").encode(), ("Bearer " + delegation_key).encode()
         ):
@@ -91,6 +110,18 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
                 status_code=401,
                 headers={"WWW-Authenticate": "Bearer"},
             )
+        request.state.actor, request.state.role = "local", "admin"
+        if request.url.path.startswith("/api/") and request.url.path != "/api/health":
+            identity = access.identity(request.headers.get("authorization", ""))
+            if identity is None:
+                return JSONResponse(
+                    {"detail": "Требуется авторизация."},
+                    status_code=401,
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+            request.state.actor, request.state.role = identity
+            if not access.permitted(identity[1], request.method, request.url.path):
+                return JSONResponse({"detail": "Недостаточно прав."}, status_code=403)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -388,6 +419,16 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     def send(payload: SendRequest):
         return mail.send(payload.document_ids, include_demo=payload.include_demo)
 
+    @app.get("/api/mail/jobs")
+    def mail_jobs():
+        return mail.queue.jobs()
+
+    @app.post("/api/mail/jobs/{document_id}/resolve")
+    def mail_resolve(document_id: str, payload: MailResolution, request: Request):
+        if not mail.queue.resolve(document_id, payload.received, payload.note, request.state.actor):
+            raise HTTPException(409, "Попытка недоступна для разбора или находится в работе")
+        return {"resolved": True}
+
     @app.post("/api/mail/check")
     def mail_check():
         return check_smtp(config)
@@ -417,6 +458,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         path = ROOT / "artifacts" / filename
         return json.loads(path.read_text()) if path.exists() else {"available": False}
 
+    app.include_router(work_router(work))
     attach_a2a(app, copilot)
     frontend = ROOT / "frontend/dist"
     if frontend.exists():

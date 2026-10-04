@@ -29,6 +29,14 @@ class MailConfig(BaseModel):
     username: str = ""
     password_file: str = ""
     timeout_seconds: float = Field(default=15, gt=0, le=120)
+    max_attempts: int = Field(default=3, ge=1, le=10)
+    retry_delay_seconds: int = Field(default=60, ge=1, le=3600)
+
+
+class AccessConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool = False
+    users_file: str = "users.local.toml"
 
 
 class ApplicationConfig(BaseModel):
@@ -36,6 +44,7 @@ class ApplicationConfig(BaseModel):
     version: Literal[1]
     server: ServerConfig = Field(default_factory=ServerConfig)
     mail: MailConfig = Field(default_factory=MailConfig)
+    access: AccessConfig = Field(default_factory=AccessConfig)
 
 
 def load_application(path: Path | None = None) -> tuple[ApplicationConfig, Path]:

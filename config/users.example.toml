@@ -1,0 +1,13 @@
+# Copy to users.local.toml, chmod 600, and replace tokens with distinct random values.
+# Each API request uses Authorization: Bearer <token>. These are placeholders.
+[users.administrator]
+role = "admin"
+token = "REPLACE_WITH_RANDOM_ADMIN_TOKEN"
+
+[users.operator]
+role = "operator"
+token = "REPLACE_WITH_RANDOM_OPERATOR_TOKEN"
+
+[users.lawyer]
+role = "lawyer"
+token = "REPLACE_WITH_RANDOM_LAWYER_TOKEN"
