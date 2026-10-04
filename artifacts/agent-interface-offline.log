@@ -1,0 +1,27 @@
+HTTP Request: GET http://127.0.0.1:8765/api/documents/6c215c08fe644394a1d61fe029ebc1e9 "HTTP/1.1 200 OK"
+HTTP Request: POST http://privacy:8787/v1/mask "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:8765/api/copilot/ask "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:8765/api/documents/6c215c08fe644394a1d61fe029ebc1e9 "HTTP/1.1 200 OK"
+HTTP Request: POST http://privacy:8787/v1/mask "HTTP/1.1 200 OK"
+{
+  "a2a": {
+    "protocol": "1.0",
+    "unauthorized_rejected": true,
+    "message_received": true,
+    "output_pseudonymized": true
+  },
+  "mcp": {
+    "transport": "stdio",
+    "tools": [
+      "ask_copilot",
+      "explain_field",
+      "get_document",
+      "get_workflow_trace",
+      "search_documents"
+    ],
+    "resources": 1,
+    "prompts": 1,
+    "output_pseudonymized": true
+  },
+  "document_unchanged": true
+}

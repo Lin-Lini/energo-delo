@@ -1,0 +1,33 @@
+async (page) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.setViewportSize({width: 1440, height: 980});
+  await page.goto('http://127.0.0.1:8765');
+  await page.getByRole('button', {name: 'Помощник', exact: true}).click();
+  await page.getByRole('textbox', {name: 'Поиск документов для помощника'}).fill('ocr_006');
+  await page.getByRole('button', {name: /ocr_006.pdf/}).click();
+  await page.getByRole('checkbox', {name: 'Ответ модели'}).uncheck();
+  await page.getByRole('textbox', {name: 'Вопрос по документам'}).fill('Откуда сумма?');
+  const articles = await page.locator('.copilot-answer').count();
+  await page.getByRole('button', {name: 'Отправить', exact: true}).click();
+  await page.waitForFunction(n => document.querySelectorAll('.copilot-answer').length > n, articles);
+  await page.getByRole('button', {name: 'Отправить', exact: true}).waitFor();
+  const last = page.locator('.copilot-answer').last();
+  await last.locator('summary').filter({hasText: 'Источники'}).click();
+  await last.locator('.copilot-source').first().waitFor();
+  await page.screenshot({path:'output/playwright/product-copilot.png'});
+  await last.getByRole('button', {name: 'Открыть документ', exact:true}).click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByRole('dialog').getByRole('button', {name: 'Разобрать с помощником', exact: true}).waitFor();
+  await page.waitForFunction(() => [...document.querySelectorAll('[role=dialog] img')].some(img => img.complete && img.naturalWidth > 0));
+  await page.screenshot({path:'output/playwright/product-document-copilot.png'});
+  await page.getByRole('dialog').getByRole('button', {name: 'Разобрать с помощником', exact: true}).click();
+  await page.getByText('1/3', {exact:true}).waitFor();
+  await page.locator('.copilot-answer').last().locator('summary').filter({hasText: 'Источники'}).click();
+  await page.setViewportSize({width:390, height:844});
+  const mobileFits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  if (!mobileFits) throw new Error('Copilot overflows mobile viewport');
+  await page.screenshot({path:'output/playwright/product-copilot-mobile.png', fullPage:true});
+  await page.setViewportSize({width:1440,height:980});
+  return {offlineAnswer: true, sources: true, openDocument: true, documentContext: true, mobileFits, errors};
+}

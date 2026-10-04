@@ -18,6 +18,7 @@ import {
   LayoutDashboard,
   LoaderCircle,
   Mail,
+  MessageSquare,
   Play,
   Plus,
   RefreshCw,
@@ -31,6 +32,7 @@ import {
 } from "lucide-react";
 import { download, request } from "./api";
 import DocumentViewer from "./DocumentViewer";
+import CopilotView from "./CopilotView";
 import UploadDialog from "./UploadDialog";
 import QualityView from "./QualityView";
 import MailView from "./MailView";
@@ -54,6 +56,7 @@ import type {
 } from "./types";
 
 const PAGE_INFO: Record<PageName, { label: string; title: string }> = {
+  copilot: { label: "Работа с документами", title: "Помощник" },
   registry: {
     label: "Рабочее пространство",
     title: "Реестр документов",
@@ -82,6 +85,9 @@ export default function App() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [copilotDocumentId, setCopilotDocumentId] = useState<string | null>(
+    null,
+  );
   const [uploadOpen, setUploadOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -319,6 +325,13 @@ export default function App() {
             <LayoutDashboard size={19} />
             <span>Реестр документов</span>
             {overview && overview.total > 0 && <b>{overview.total}</b>}
+          </button>
+          <button
+            className={view === "copilot" ? "active" : ""}
+            onClick={() => setView("copilot")}
+          >
+            <MessageSquare size={18} />
+            Помощник
           </button>
           <button
             className={view === "mail" ? "active" : ""}
@@ -936,6 +949,13 @@ export default function App() {
           )}
           {view === "quality" && <QualityView onOpen={setSelectedId} />}
           {view === "settings" && <SettingsView overview={overview} />}
+          {view === "copilot" && (
+            <CopilotView
+              initialDocumentId={copilotDocumentId}
+              onOpen={setSelectedId}
+              onMail={() => setView("mail")}
+            />
+          )}
         </main>
       </div>
       {selectedId && (
@@ -944,6 +964,11 @@ export default function App() {
           onClose={closeDocument}
           onChange={documentChanged}
           notify={notify}
+          onCopilot={() => {
+            setCopilotDocumentId(selectedId);
+            setSelectedId(null);
+            setView("copilot");
+          }}
         />
       )}
       {uploadOpen && (

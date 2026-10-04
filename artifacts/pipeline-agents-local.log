@@ -1,0 +1,2 @@
+Document 145546a2267c4af4b6f1ff0e4080d5b1 failed: ParseError
+{"profile": "local", "documents": 7, "model_runs": 0, "model_failures": 0, "mail_count": 1, "all_assertions": "passed"}

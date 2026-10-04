@@ -1,0 +1,22 @@
+version = 1
+enabled = true
+# Uses the selected models TOML profile. Only an explicit request invokes LLM.
+max_documents = 3
+max_context_chars = 18000
+max_output_tokens = 8192
+timeout_seconds = 90
+max_concurrent_requests = 2
+# External MCP/A2A callers get offline assistance by default, without API billing.
+allow_delegated_model_calls = false
+
+[connectors.guidance]
+enabled = true
+builtin = "guidance"
+allowed_tools = ["search_guidance"]
+timeout_seconds = 5
+
+[connectors.finance]
+enabled = true
+builtin = "finance"
+allowed_tools = ["check_amounts"]
+timeout_seconds = 5

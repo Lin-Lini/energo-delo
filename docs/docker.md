@@ -7,7 +7,7 @@
 Из каталога проекта:
 
 ```bash
-docker compose up -d --build --wait --wait-timeout 180
+bash scripts/docker-start.sh
 ```
 
 Откройте http://127.0.0.1:8765. Документация API: http://127.0.0.1:8765/docs. Первая сборка требует сети и занимает несколько минут; последующие используют кеш слоёв. `--wait` проверяет готовность API и наличие OCR. Не нужно отдельно устанавливать Python, Node.js или Tesseract, создавать `.env` либо заводить API-ключи.
@@ -58,3 +58,19 @@ ENERGO_HTTP_PORT=8877 docker compose up -d --build --wait
 ## Проверка поставки
 
 04.10.2026 выполнена сборка и запуск основной командой, затем отдельный прогон с пустой базой и OCR-кешем. Обработаны скан приказа, электронный исполнительный лист, XML ФССП и акт для юриста; подтверждены локальная SMTP-доставка с исходным вложением, отсутствие повторной отправки, XLSX/CSV, оригинал PDF и PNG-предпросмотр. После `down` и повторного запуска все четыре документа и письмо сохранились. Настройки из `.env` (`auto_mail=false`, адрес демонстрационного ящика) и другой HTTP-порт также проверены. Основной контейнер снова запущен с прежними 76 документами. [Протокол](../artifacts/docker-quickstart-check.json), [лог команд](../artifacts/docker-quickstart-check.log).
+
+## Изолированное маскирование
+
+`scripts/docker-start.sh` собирает один образ, создаёт ключи через одноразовый контейнер от UID пользователя и запускает оба сервиса. Ожидаются `energo-delo` и `privacy` в состоянии healthy. Ключи хранятся в `data/runtime/keys/`, исключены из Git. `privacy` не публикует порт и подключён только к внутренней сети; приложение передаёт ему контекст перед API модели. Подробности и ограничения — [privacy-agent.md](privacy-agent.md).
+
+Ручной вариант, если Python 3 уже установлен на компьютере:
+
+```bash
+python3 scripts/init_runtime_keys.py
+docker build -t energo-delo:local .
+docker compose up -d --no-build --wait --wait-timeout 180
+```
+
+Отдельный `docker build` также избегает наблюдавшейся ошибки Buildx shared session при одновременной сборке двух одинаковых сервисов в каталоге с кириллицей. Неудачный лог сохранён, дублирующая сборка удалена из Compose.
+
+На Windows PowerShell без Bash можно выполнить три команды: `docker build -t energo-delo:local .`, затем `docker compose run --rm --no-deps -T --entrypoint /app/.venv/bin/python energo-delo scripts/init_runtime_keys.py`, затем `docker compose up -d --no-build --wait --wait-timeout 180`. Поставка проверена на macOS; поведение прав файлов Windows отдельно не проверялось.

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "energo-delo": {
+      "command": "docker",
+      "args": ["compose", "--project-directory", "/ABSOLUTE/PATH/TO/energo-delo", "exec", "-T", "energo-delo", "/app/.venv/bin/python", "-m", "app.integrations.product_server"],
+      "env": {"PYTHONPATH": "/app/backend"}
+    }
+  }
+}

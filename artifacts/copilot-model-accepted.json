@@ -1,0 +1,30 @@
+{
+  "id": "374cd486be39491797208dace655d294",
+  "created_at": "2026-10-04T17:25:21.886955+00:00",
+  "document_ids": [
+    "6c215c08fe644394a1d61fe029ebc1e9"
+  ],
+  "mode": "model",
+  "model_run": {
+    "prompt_version": "copilot/1.1",
+    "prompt_sha256": "f66581ce07e001a7e8aced48a0878729ba953032b52a791baedb3af90e9f1629",
+    "context_sha256": "fa8119e04cd37f8a4a49b70cad855f58986e6b38b930999a52f71ea527d520f5",
+    "profile": "proxy-qwen",
+    "privacy": {
+      "version": "privacy/1.0",
+      "boundary": "service",
+      "redactions": 8
+    },
+    "latency_ms": 22778,
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 1997,
+      "completion_tokens": 3875,
+      "total_tokens": 5872
+    },
+    "reported_model": "qwen/qwen3.6-35b-a3b",
+    "status": "completed"
+  },
+  "context_limited": true,
+  "citations": 6
+}

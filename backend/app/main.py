@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import json
 import re
 import shutil
@@ -13,12 +14,16 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.config import ROOT, Settings, settings
+from app.copilot import CopilotError, CopilotRequest, CopilotService
 from app.domain import Evidence, ExtractionResult
 from app.export import export_csv_zip, export_xlsx
+from app.integrations.a2a import attach_a2a
+from app.json_limits import JsonBodyLimit
 from app.mail import MailService
 from app.model_client import ModelClient
 from app.pdf_reader import render_page
 from app.pipeline import Worker
+from app.runtime_keys import runtime_key
 from app.store import RevisionConflict, Store
 from app.validation import validate_result, validate_value
 
@@ -38,6 +43,8 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     mail = MailService(store, config)
     worker = Worker(store, config, mail)
     model_client = ModelClient(config)
+    copilot = CopilotService(store, config)
+    delegation_key = runtime_key(config.runtime_dir / "keys", "delegation")
     model_check: dict = {}
 
     @asynccontextmanager
@@ -51,7 +58,9 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             mail.stop()
 
     app = FastAPI(title="ЭнергоДело", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
     app.state.store, app.state.mail = store, mail
+    app.state.copilot = copilot
 
     @app.middleware("http")
     async def local_only(request, call_next):
@@ -70,10 +79,18 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             origin_host = None
         if origin and origin_host not in {"localhost", "127.0.0.1", "[::1]", "::1"}:
             return JSONResponse({"detail": "Доступ разрешён из локального интерфейса."}, status_code=403)
+        if request.url.path == "/a2a" and not hmac.compare_digest(
+            request.headers.get("authorization", "").encode(), ("Bearer " + delegation_key).encode()
+        ):
+            return JSONResponse(
+                {"detail": "Для A2A требуется сервисный ключ."},
+                status_code=401,
+                headers={"WWW-Authenticate": "Bearer"},
+            )
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if request.url.path.startswith("/api/"):
+        if request.url.path.startswith(("/api/", "/a2a", "/.well-known/")):
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -91,6 +108,21 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             "version": "0.1.0",
             "worker_processes": config.worker_processes,
         }
+
+    @app.get("/api/copilot/capabilities")
+    def copilot_capabilities():
+        return copilot.capabilities()
+
+    @app.get("/api/copilot/history")
+    def copilot_history():
+        return copilot.recent()
+
+    @app.post("/api/copilot/ask")
+    def ask_copilot(payload: CopilotRequest):
+        try:
+            return copilot.ask(payload)
+        except CopilotError as error:
+            raise HTTPException(error.status, error.message) from None
 
     @app.get("/api/overview")
     def overview():
@@ -343,6 +375,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         path = ROOT / "artifacts" / filename
         return json.loads(path.read_text()) if path.exists() else {"available": False}
 
+    attach_a2a(app, copilot)
     frontend = ROOT / "frontend/dist"
     if frontend.exists():
         app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")

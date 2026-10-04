@@ -4,6 +4,7 @@ import App from "./App";
 import "@fontsource-variable/golos-text";
 import "./styles.css";
 import "./product.css";
+import "./copilot.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -1,0 +1,19 @@
+{
+  "read_only_filesystem": true,
+  "published_ports": {},
+  "networks_internal": {
+    "energo-delo_privacy": true
+  },
+  "mounts": [
+    {
+      "target": "/run/privacy.token",
+      "writable": false
+    }
+  ],
+  "process": [
+    "Uid:\t10001\t10001\t10001\t10001",
+    "CapEff:\t0000000000000000"
+  ],
+  "memory_bytes": 201326592,
+  "cpu_nano": 500000000
+}

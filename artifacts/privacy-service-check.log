@@ -1,0 +1,10 @@
+{
+  "boundary": "service",
+  "version": "privacy/1.0",
+  "synthetic_fragments": 4,
+  "replacements": 11,
+  "roundtrip_exact": true,
+  "selected_sensitive_patterns_hidden": true,
+  "unauthorized_rejected": true,
+  "pii_recall_measured": false
+}

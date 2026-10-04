@@ -52,6 +52,7 @@ class ExtractionResult(BaseModel):
     pages: list[PageText] = Field(default_factory=list)
     engine: str = "local"
     model_run: dict[str, Any] | None = None
+    workflow_trace: list[dict[str, Any]] = Field(default_factory=list)
 
 
 OCR_COLUMNS = [

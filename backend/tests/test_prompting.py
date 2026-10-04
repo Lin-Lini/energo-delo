@@ -49,7 +49,7 @@ def test_prompt_hash_is_stable_and_context_hash_changes_with_document():
     b = build_extraction_prompt([PageText(number=1, text="Текст Б")], ["инн"], schema, 1000, FIELD_MEANINGS)
     assert a.metadata["prompt_sha256"] == b.metadata["prompt_sha256"]
     assert a.metadata["context_sha256"] != b.metadata["context_sha256"]
-    assert a.metadata["prompt_version"] == "extraction/1.3"
+    assert a.metadata["prompt_version"] == "extraction/1.4"
 
 
 def test_qwen_variant_preserves_contract_and_prioritizes_trust_boundary():
@@ -63,7 +63,7 @@ def test_qwen_variant_preserves_contract_and_prioritizes_trust_boundary():
     assert b["response_schema"] == a["response_schema"]
     assert b["field_definitions"] == a["field_definitions"]
     assert list(b).index("trust_boundary") < list(b).index("task")
-    assert qwen.metadata["prompt_version"] == "extraction/qwen/1.3"
+    assert qwen.metadata["prompt_version"] == "extraction/qwen/1.4"
 
 
 def test_model_cannot_cite_source_fragment_not_sent_in_context(tmp_path, monkeypatch):

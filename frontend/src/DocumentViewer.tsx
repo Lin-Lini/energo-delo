@@ -10,6 +10,7 @@ import {
   Fingerprint,
   History,
   LoaderCircle,
+  MessageSquare,
   Pencil,
   Quote,
   RefreshCw,
@@ -35,6 +36,7 @@ type Props = {
   onClose: () => void;
   onChange: () => void;
   notify: (message: string, error?: boolean) => void;
+  onCopilot: () => void;
 };
 
 export default function DocumentViewer({
@@ -42,6 +44,7 @@ export default function DocumentViewer({
   onClose,
   onChange,
   notify,
+  onCopilot,
 }: Props) {
   const [document, setDocument] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
@@ -205,6 +208,21 @@ export default function DocumentViewer({
               )}
             </div>
           </div>
+          <button
+            className="button secondary viewer-copilot-button"
+            aria-label="Разобрать с помощником"
+            title="Разобрать с помощником"
+            onClick={onCopilot}
+            disabled={
+              !result ||
+              document?.status === "processing" ||
+              document?.status === "queued" ||
+              document?.status === "error"
+            }
+          >
+            <MessageSquare size={16} />
+            <span>Разобрать с помощником</span>
+          </button>
           <button
             className="icon-button"
             aria-label="Закрыть карточку"

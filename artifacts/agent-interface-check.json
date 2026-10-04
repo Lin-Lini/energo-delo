@@ -1,0 +1,22 @@
+{
+  "a2a": {
+    "protocol": "1.0",
+    "unauthorized_rejected": true,
+    "message_received": true,
+    "output_pseudonymized": true
+  },
+  "mcp": {
+    "transport": "stdio",
+    "tools": [
+      "ask_copilot",
+      "explain_field",
+      "get_document",
+      "get_workflow_trace",
+      "search_documents"
+    ],
+    "resources": 1,
+    "prompts": 1,
+    "output_pseudonymized": true
+  },
+  "document_unchanged": true
+}

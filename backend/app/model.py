@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.config import Settings
 from app.domain import Evidence, ExtractedField, ExtractionResult, Issue
 from app.model_client import ModelClient, ModelError
+from app.privacy import personal_hints
+from app.privacy_client import PrivacyUnavailable, protect
 from app.prompting import build_extraction_prompt
 from app.review_policy import automatic_acceptance
 from app.validation import validate_value
@@ -164,14 +166,37 @@ class ModelAdapter:
         if not missing:
             return result
         schema = extraction_schema(missing)
+        try:
+            privacy = protect([p.text for p in result.pages], self.config, personal_hints(result.fields))
+        except PrivacyUnavailable:
+            result.model_run = {
+                "status": "failed",
+                "profile": self.config.model_profile,
+                "schema_version": "1.2",
+                "error": "privacy_unavailable",
+            }
+            result.issues.append(
+                Issue(
+                    code="privacy_unavailable",
+                    message="Маскирование недоступно; запрос модели не выполнялся, локальный результат сохранён.",
+                )
+            )
+            return result
+        masked_pages = [
+            p.model_copy(update={"text": text}) for p, text in zip(result.pages, privacy.texts, strict=True)
+        ]
         prompt = self.prompt_builder(
-            result.pages,
+            masked_pages,
             missing,
             schema,
             self.config.model_max_chars,
             FIELD_MEANINGS,
             self.config.model_prompt_variant,
         )
+        prompt.source_fragments = {
+            number: [privacy.restore(fragment) for fragment in fragments]
+            for number, fragments in prompt.source_fragments.items()
+        }
         if not prompt.metadata["context_coverage"]["complete"]:
             result.issues.append(
                 Issue(
@@ -187,6 +212,11 @@ class ModelAdapter:
             "schema_version": "1.2",
             "validator_version": "acceptance/1.4",
             **prompt.metadata,
+            "privacy": {
+                "version": privacy.version,
+                "boundary": privacy.boundary,
+                "redactions": len(privacy.mapping),
+            },
         }
         try:
             raw, metadata = ModelClient(self.config).complete(prompt.messages, schema)
@@ -196,6 +226,16 @@ class ModelAdapter:
             decisions = []
             for key, candidate in parsed.fields.items():
                 if candidate is None:
+                    continue
+                try:
+                    candidate = candidate.model_copy(
+                        update={
+                            "value": privacy.restore_value(candidate.value),
+                            "quote": privacy.restore(candidate.quote),
+                        }
+                    )
+                except ValueError:
+                    rejected += 1
                     continue
                 page = next((p for p in result.pages if p.number == candidate.page), None)
                 identifier_supported = key not in IDENTIFIER_FIELDS or (

@@ -1,0 +1,298 @@
+....F.........FFF..........F............................................ [ 36%]
+........................................................................ [ 73%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+________________ test_local_copilot_no_model_no_document_write _________________
+
+populated = (Settings(runtime_dir=PosixPath('/private/var/folders/z9/n90s1km53gs14p0dgmbvn8bh0000gn/T/pytest-of-lin-lin/pytest-317...терРАО/data/runtime/keys/privacy.token')), <app.store.Store object at 0x10f486bd0>, '6fc39d47fefe4d05a51c50c0dcd5af71')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f4848f0>
+
+    def test_local_copilot_no_model_no_document_write(populated, monkeypatch):
+        cfg, store, doc_id = populated
+        monkeypatch.setattr(ModelClient, "complete", lambda *_: pytest.fail("Unexpected model call"))
+        service = CopilotService(store, cfg, CopilotConfig())
+        before = store.get(doc_id)
+        result = service.ask(CopilotRequest(question="Откуда сумма?", document_ids=[doc_id]))
+>       assert result["mode"] == "local" and "Основной долг" in result["answer"]
+E       AssertionError: assert ('local' == 'local'
+E         
+E           local and 'Основной долг' in 'source.pdf: проверьте спорные поля: дз_осн.')
+
+backend/tests/test_copilot_agents.py:50: AssertionError
+_____________ test_copilot_masks_model_request_and_restores_answer _____________
+
+populated = (Settings(runtime_dir=PosixPath('/private/var/folders/z9/n90s1km53gs14p0dgmbvn8bh0000gn/T/pytest-of-lin-lin/pytest-317...терРАО/data/runtime/keys/privacy.token')), <app.store.Store object at 0x10ea0e4b0>, '15d9a7f3bfd94f08ad03be89a45d7115')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f487080>
+
+    def test_copilot_masks_model_request_and_restores_answer(populated, monkeypatch):
+        cfg, store, doc_id = populated
+        cfg = cfg.model_copy(
+            update={"model_provider": "openai-compatible", "model_name": "mock", "model_api_key": "private-key"}
+        )
+    
+        def complete(self, messages, schema):
+            text = messages[1]["content"]
+            assert all(v not in text for v in ["Иванов Иван Иванович", "123456789012", "private-key"])
+            source = next(s for s in json.loads(text)["sources"] if s.get("field") == "инн")
+            return json.dumps(
+                {
+                    "answer": "Проверьте реквизит: " + source["text"],
+                    "citations": [{"source_id": source["id"], "quote": source["text"]}],
+                }
+            ), {"attempts": 1}
+    
+        monkeypatch.setattr(ModelClient, "complete", complete)
+        result = CopilotService(store, cfg, CopilotConfig()).ask(
+            CopilotRequest(question="Что проверить?", document_ids=[doc_id], use_model=True)
+        )
+>       assert result["mode"] == "model" and "123456789012" in result["answer"]
+E       AssertionError: assert ('local' == 'model'
+E         
+E         - model
+E         + local)
+
+backend/tests/test_copilot_agents.py:118: AssertionError
+____________________ test_changed_revision_discards_answer _____________________
+
+populated = (Settings(runtime_dir=PosixPath('/private/var/folders/z9/n90s1km53gs14p0dgmbvn8bh0000gn/T/pytest-of-lin-lin/pytest-317...терРАО/data/runtime/keys/privacy.token')), <app.store.Store object at 0x10f484cb0>, '57be254ceeec4859a3888e77a0a3384f')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f486690>
+
+    def test_changed_revision_discards_answer(populated, monkeypatch):
+        cfg, store, doc_id = populated
+        cfg = cfg.model_copy(update={"model_provider": "openai-compatible", "model_name": "mock"})
+    
+        def complete(self, messages, schema):
+            with store.connect() as db:
+                db.execute("UPDATE documents SET revision=revision+1 WHERE id=?", (doc_id,))
+            source = json.loads(messages[1]["content"])["sources"][0]
+            return json.dumps(
+                {
+                    "answer": "Проверьте источник.",
+                    "citations": [{"source_id": source["id"], "quote": source["text"]}],
+                }
+            ), {}
+    
+        monkeypatch.setattr(ModelClient, "complete", complete)
+>       with pytest.raises(CopilotError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CopilotError
+
+backend/tests/test_copilot_agents.py:139: Failed
+_____________ test_privacy_roundtrip_preserves_dates_ids_and_money _____________
+
+    def test_privacy_roundtrip_preserves_dates_ids_and_money():
+        text = "Иванов Иван Иванович. ИНН 012345678901. Дата рождения 01.02.1990. Долг 1 250,50 руб."
+>       masked = mask_texts([text])
+                 ^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_copilot_agents.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+texts = ['Иванов Иван Иванович. ИНН 012345678901. Дата рождения 01.02.1990. Долг 1 250,50 руб.']
+hints = None
+
+    def mask_texts(texts: list[str], hints: list[str] | None = None) -> MaskedContext:
+        combined = "\n".join(texts)
+        if "[[PII_" in combined:
+            raise ValueError("Reserved privacy placeholder in source")
+        found = set()
+        for value in hints or []:
+            if len(value.strip()) >= 3 and not value.strip().isdigit():
+                found.add(value.strip())
+            elif re.fullmatch(r"\d{10,12}", value.strip()):
+                found.add(value.strip())
+        for _, pattern in PATTERNS:
+            found.update(match.group().strip(" :№-") for match in re.finditer(pattern, combined))
+        for match in re.finditer(
+            r"(?i)(?:родил\w*|дата\s+рождения)\s*[:—-]?\s*(\d{2}[./-]\d{2}[./-]\d{4}|\d{4}-\d{2}-\d{2})", combined
+        ):
+            found.add(match.group(1))
+        # Label-based addresses are deliberately conservative; OCR variants can remain.
+        for match in re.finditer(r"(?i)(?:адрес(?:\s+должника)?|прожива\w*)\s*[:—-]\s*([^\n;]{8,180})", combined):
+            found.add(match.group(1).strip())
+        mapping = {}
+        masked = list(texts)
+        for raw in sorted(found, key=lambda s: (-len(s), s)):
+            token = f"[[PII_{len(mapping) + 1:04d}]]"
+            pattern = re.compile(r"(?<!\w)" + re.escape(raw) + r"(?!\w)")
+            if not any(pattern.search(text) for text in masked):
+                continue
+            item = {"raw": raw}
+            try:
+                parsed = (
+                    date.fromisoformat(raw)
+                    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw)
+>                   else date(*map(int, raw.replace("/", ".").replace("-", ".").split(".")[::-1]))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                )
+E               OverflowError: signed integer is greater than maximum
+
+backend/app/privacy.py:96: OverflowError
+______________ test_privacy_service_auth_and_reversible_response _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x112ba3aa0>
+
+    def test_privacy_service_auth_and_reversible_response(monkeypatch):
+        from app import privacy_service
+    
+        monkeypatch.setattr(privacy_service, "SERVICE_KEY", "test-key")
+        with TestClient(privacy_service.app) as client:
+            assert client.post("/v1/mask", json={"texts": ["ИНН 123456789012"]}).status_code == 401
+>           response = client.post(
+                "/v1/mask", headers={"Authorization": "Bearer test-key"}, json={"texts": ["ИНН 123456789012"]}
+            )
+
+backend/tests/test_copilot_agents.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:463: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:340: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:265: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1215: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+backend/app/json_limits.py:45: in __call__
+    await self.app(scope, replay, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2786: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1310: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:282: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:165: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:151: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:727: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:362: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2706: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1100: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:240: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+backend/app/privacy_service.py:41: in mask
+    result = mask_texts(payload.texts, payload.hints)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+texts = ['ИНН 123456789012'], hints = []
+
+    def mask_texts(texts: list[str], hints: list[str] | None = None) -> MaskedContext:
+        combined = "\n".join(texts)
+        if "[[PII_" in combined:
+            raise ValueError("Reserved privacy placeholder in source")
+        found = set()
+        for value in hints or []:
+            if len(value.strip()) >= 3 and not value.strip().isdigit():
+                found.add(value.strip())
+            elif re.fullmatch(r"\d{10,12}", value.strip()):
+                found.add(value.strip())
+        for _, pattern in PATTERNS:
+            found.update(match.group().strip(" :№-") for match in re.finditer(pattern, combined))
+        for match in re.finditer(
+            r"(?i)(?:родил\w*|дата\s+рождения)\s*[:—-]?\s*(\d{2}[./-]\d{2}[./-]\d{4}|\d{4}-\d{2}-\d{2})", combined
+        ):
+            found.add(match.group(1))
+        # Label-based addresses are deliberately conservative; OCR variants can remain.
+        for match in re.finditer(r"(?i)(?:адрес(?:\s+должника)?|прожива\w*)\s*[:—-]\s*([^\n;]{8,180})", combined):
+            found.add(match.group(1).strip())
+        mapping = {}
+        masked = list(texts)
+        for raw in sorted(found, key=lambda s: (-len(s), s)):
+            token = f"[[PII_{len(mapping) + 1:04d}]]"
+            pattern = re.compile(r"(?<!\w)" + re.escape(raw) + r"(?!\w)")
+            if not any(pattern.search(text) for text in masked):
+                continue
+            item = {"raw": raw}
+            try:
+                parsed = (
+                    date.fromisoformat(raw)
+                    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw)
+>                   else date(*map(int, raw.replace("/", ".").replace("-", ".").split(".")[::-1]))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                )
+E               OverflowError: signed integer is greater than maximum
+
+backend/app/privacy.py:96: OverflowError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_copilot_agents.py::test_local_copilot_no_model_no_document_write
+FAILED backend/tests/test_copilot_agents.py::test_copilot_masks_model_request_and_restores_answer
+FAILED backend/tests/test_copilot_agents.py::test_changed_revision_discards_answer
+FAILED backend/tests/test_copilot_agents.py::test_privacy_roundtrip_preserves_dates_ids_and_money
+FAILED backend/tests/test_copilot_agents.py::test_privacy_service_auth_and_reversible_response
+5 failed, 190 passed, 5 warnings in 13.36s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

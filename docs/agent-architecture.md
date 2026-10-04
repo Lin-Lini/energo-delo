@@ -8,6 +8,10 @@
 
 Документация [LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents) различает predetermined workflow и агента, который сам выбирает путь/инструменты. [Anthropic](https://www.anthropic.com/engineering/building-effective-agents) рассматривает chaining, routing, parallelization, orchestrator-workers и evaluator-optimizer как разные варианты. Для нашего сценария выбирается управляемый workflow; открытая агентность понадобится только при доказанной задаче динамического поиска/восстановления.
 
+## Работающий граф прототипа
+
+В `backend/app/workflow.py` реализован явный `DocumentWorkflow` с трассой обязательных стадий. Privacy вынесен в Docker-сервис; помощник получает только выбранный контекст и разрешённые MCP-инструменты. Добавлены настоящие MCP stdio и A2A 1.0 фасады; полное описание работающих контрактов — [copilot-and-protocols.md](copilot-and-protocols.md), границ данных — [privacy-agent.md](privacy-agent.md). Это не делает предложенные ниже распределённые checkpoint, корпоративные роли и vision recovery уже реализованными.
+
 ## Предлагаемый граф пилота
 
 ```mermaid

@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     auto_mail: bool = True
     max_file_bytes: int = 30 * 1024 * 1024
     worker_processes: int = Field(default=2, ge=1, le=4)
+    public_base_url: str = Field(
+        default="http://127.0.0.1:8765", pattern=r"^http://(127\.0\.0\.1|\[::1\]):[0-9]{1,5}$"
+    )
+    privacy_url: str = ""
+    privacy_key_file: Path = ROOT / "data/runtime/keys/privacy.token"
 
     @classmethod
     def from_model_config(cls, path: Path | None = None, profile: str | None = None, **overrides):

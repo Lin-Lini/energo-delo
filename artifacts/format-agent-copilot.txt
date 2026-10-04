@@ -1,0 +1,6 @@
+src/CopilotView.tsx 108ms (unchanged)
+src/copilot.css 49ms (unchanged)
+src/DocumentViewer.tsx 67ms
+src/App.tsx 68ms (unchanged)
+src/main.tsx 4ms (unchanged)
+src/types.ts 8ms (unchanged)
