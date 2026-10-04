@@ -4,30 +4,37 @@ import {
   ArrowDownToLine,
   ArrowUpRight,
   FileText,
-  Inbox,
   LoaderCircle,
   Mail,
   Scale,
   Send,
 } from "lucide-react";
 import { download } from "./api";
-import { Empty, FileIcon, messageOf, prettyDate } from "./ui";
+import { Empty, FileIcon, PageHeader, messageOf, prettyDate } from "./ui";
 import type { MailItem } from "./types";
 
-function mailStatus(status: string) {
-  return (
-    (
-      {
-        local: "Сохранено в локальном ящике",
-        sent: "Отправлено через SMTP",
-        failed: "Ошибка отправки",
-        error: "Ошибка отправки",
-        uncertain: "Доставка не подтверждена",
-        sending: "Отправляется",
-      } as Record<string, string>
-    )[status] || status
-  );
-}
+const MAIL_STATUSES: Record<string, string> = {
+  local: "Сохранено в локальном ящике",
+  sent: "Отправлено",
+  failed: "Ошибка отправки",
+  error: "Ошибка отправки",
+  uncertain: "Доставка не подтверждена",
+  sending: "Отправляется",
+};
+
+const mailStatus = (status: string) => MAIL_STATUSES[status] || status;
+const isFailed = (status: string) =>
+  ["error", "failed", "uncertain"].includes(status);
+
+type Props = {
+  mail: MailItem[];
+  pendingCount: number;
+  busy: boolean;
+  local: boolean;
+  onSend: () => void;
+  onOpen: (id: string) => void;
+  notify: (message: string, error?: boolean) => void;
+};
 
 export default function MailView({
   mail,
@@ -37,43 +44,44 @@ export default function MailView({
   onSend,
   onOpen,
   notify,
-}: {
-  mail: MailItem[];
-  pendingCount: number;
-  busy: boolean;
-  local: boolean;
-  onSend: () => void;
-  onOpen: (id: string) => void;
-  notify: (message: string, error?: boolean) => void;
-}) {
-  const [selectedMail, setSelectedMail] = useState<string | null>(null);
-  const current = mail.find((item) => item.id === selectedMail) || mail[0];
+}: Props) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const current = mail.find((item) => item.id === selectedId) || mail[0];
+
+  async function downloadEml(item: MailItem) {
+    try {
+      await download(
+        `/outbox/${encodeURIComponent(item.id)}/file`,
+        "ЭнергоДело.eml",
+      );
+    } catch (error) {
+      notify(messageOf(error), true);
+    }
+  }
+
   return (
-    <div className="mail-view">
-      <div className="notice info">
-        <Inbox size={21} />
-        <div>
-          <strong>
-            {local ? "Локальный демонстрационный ящик" : "Отправка через SMTP"}
-          </strong>
-          <p>
-            {local
-              ? "Письма сохраняются на устройстве в формате EML с оригиналом акта во вложении. Их можно открыть в почтовом клиенте; отправки в интернет нет."
-              : "Письма направляются ответственному сотруднику через настроенный почтовый сервер."}
-          </p>
-        </div>
-        <span className="mode-badge">{local ? "DEMO" : "SMTP"}</span>
-      </div>
+    <>
+      <PageHeader
+        title="Почта юристу"
+        description={
+          local
+            ? "Демо-режим: письма сохраняются локально в формате EML"
+            : "Письма уходят ответственному сотруднику через SMTP"
+        }
+      />
+
       {pendingCount > 0 && (
-        <section className="pending-mail">
+        <section className="card pending-mail">
+          <span className="stat-icon tone-violet">
+            <Scale size={18} />
+          </span>
           <div>
-            <Scale size={20} />
-            <span>
-              <strong>Готовы к направлению юристу</strong>
-              <p>{pendingCount} документов с фразами-маркерами</p>
-            </span>
+            <strong>Ждут отправки: {pendingCount}</strong>
+            <p>
+              Документы с фразами-маркерами, письма по ним ещё не сформированы
+            </p>
           </div>
-          <button className="button secondary" disabled={busy} onClick={onSend}>
+          <button className="button primary" disabled={busy} onClick={onSend}>
             {busy ? (
               <LoaderCircle size={16} className="spin" />
             ) : (
@@ -83,74 +91,59 @@ export default function MailView({
           </button>
         </section>
       )}
-      <section className="mail-panel">
-        <div className="panel-title">
-          <h2>
-            Исходящие письма <span className="count-chip">{mail.length}</span>
-          </h2>
-          <span className="muted">Оригиналы документов во вложениях</span>
-        </div>
+
+      <section className="card mail">
         {mail.length === 0 ? (
-          <Empty icon={Mail} title="Здесь будут письма юристу">
+          <Empty icon={Mail} title="Писем пока нет">
             <p>
-              Помощник отберёт акты по фразам-маркерам.
-              <br />
-              Сформируйте письма, чтобы проверить получателя и вложения.
+              Когда в документах найдутся фразы-маркеры, здесь появятся письма
+              юристу с оригиналом во вложении.
             </p>
           </Empty>
         ) : (
           <div className="mail-layout">
-            <div className="mail-list">
+            <div className="mail-list" aria-label="Исходящие письма">
+              <div className="mail-list-title">
+                Исходящие <span className="segmented-count">{mail.length}</span>
+              </div>
               {mail.map((item) => (
                 <button
                   key={item.id}
-                  className={current?.id === item.id ? "active" : ""}
-                  onClick={() => setSelectedMail(item.id)}
+                  className="mail-item"
+                  aria-current={current?.id === item.id ? "true" : undefined}
+                  onClick={() => setSelectedId(item.id)}
                 >
-                  <span className="mail-list-top">
-                    <span className="mail-recipient">{item.to}</span>
+                  <span className="mail-item-top">
+                    <span className="mail-item-to">{item.to}</span>
                     <time>{prettyDate(item.created_at)}</time>
                   </span>
                   <strong>{item.subject}</strong>
-                  <span className="mail-list-file">
+                  <span className="mail-item-file">
                     <FileText size={13} />
                     {item.filename}
                   </span>
-                  <span
-                    className={`mail-status ${["error", "failed", "uncertain"].includes(item.status) ? "failed" : ""}`}
-                  >
-                    {mailStatus(item.status)}
-                  </span>
+                  {isFailed(item.status) && (
+                    <span className="badge badge-error">
+                      {mailStatus(item.status)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
+
             {current && (
               <article className="mail-preview">
-                <div className="mail-preview-top">
-                  <span className="eyebrow">
-                    {current.status === "local"
-                      ? "Локальное письмо"
-                      : mailStatus(current.status)}
-                  </span>
+                <div className="mail-preview-head">
+                  <h2>{current.subject}</h2>
                   <button
-                    className="button secondary small-button"
-                    onClick={async () => {
-                      try {
-                        await download(
-                          `/outbox/${encodeURIComponent(current.id)}/file`,
-                          "ЭнергоДело.eml",
-                        );
-                      } catch (error) {
-                        notify(messageOf(error), true);
-                      }
-                    }}
+                    className="button secondary small"
+                    onClick={() => void downloadEml(current)}
                   >
                     <ArrowDownToLine size={14} />
                     Скачать EML
                   </button>
                 </div>
-                <h3>{current.subject}</h3>
-                <dl>
+                <dl className="details-list">
                   <div>
                     <dt>Кому</dt>
                     <dd>{current.to}</dd>
@@ -164,43 +157,41 @@ export default function MailView({
                     <dd>{mailStatus(current.status)}</dd>
                   </div>
                 </dl>
-                <div className="mail-body-explanation">
-                  <Scale size={21} />
-                  <p>
-                    В документе обнаружены фразы, требующие дополнительной
-                    работы юриста. Основания отбора и цитаты доступны в карточке
-                    документа и тексте EML.
-                  </p>
-                  <button
-                    className="text-button"
-                    onClick={() => onOpen(current.document_id)}
-                  >
-                    Открыть основания отбора
-                    <ArrowUpRight size={14} />
-                  </button>
-                </div>
                 {current.error && (
                   <div className="inline-error">
                     <AlertCircle size={16} />
                     {current.error}
                   </div>
                 )}
-                <div className="attachment-heading">
-                  ВЛОЖЕНИЯ · {current.attachments?.length || 1}
-                </div>
+                <button
+                  className="mail-reason"
+                  onClick={() => onOpen(current.document_id)}
+                >
+                  <Scale size={18} />
+                  <span className="card-link-text">
+                    <strong>Почему документ направлен юристу</strong>
+                    <small>
+                      Найденные фразы и цитаты — в карточке документа
+                    </small>
+                  </span>
+                  <ArrowUpRight size={16} />
+                </button>
+                <h3 className="mail-attachments-title">
+                  Вложения · {current.attachments?.length || 1}
+                </h3>
                 {(current.attachments?.length
                   ? current.attachments
                   : [current.filename]
                 ).map((name) => (
                   <button
-                    className="attachment-card"
+                    className="attachment"
                     key={name}
                     onClick={() => onOpen(current.document_id)}
                   >
                     <FileIcon filename={name} />
-                    <span>
+                    <span className="card-link-text">
                       <strong>{name}</strong>
-                      <small>Оригинал судебного документа</small>
+                      <small>Оригинал документа</small>
                     </span>
                     <ArrowUpRight size={16} />
                   </button>
@@ -210,6 +201,6 @@ export default function MailView({
           </div>
         )}
       </section>
-    </div>
+    </>
   );
 }

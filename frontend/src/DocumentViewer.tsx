@@ -6,7 +6,6 @@ import {
   CheckCheck,
   ChevronLeft,
   ChevronRight,
-  FileSearch,
   Fingerprint,
   History,
   LoaderCircle,
@@ -24,12 +23,34 @@ import {
   Loading,
   StatusBadge,
   fieldLabel,
+  isXml,
   messageOf,
   prettyDate,
+  shortFilename,
   typeLabel,
   useDialog,
 } from "./ui";
 import type { DocumentDetail, Field } from "./types";
+
+type Tab = "fields" | "markers" | "audit";
+type FieldFilter = "all" | "attention" | "missing";
+
+/** Служебные колонки, которые сотрудник не редактирует. */
+const READONLY_FIELDS = [
+  "Файл",
+  "FileName",
+  "тип документа",
+  "DocType",
+  "DocType2",
+];
+
+const AUDIT_ACTIONS: Record<string, string> = {
+  review: "Проверено сотрудником",
+  edit: "Исправлены значения полей",
+  processed: "Обработка завершена",
+};
+
+const isMissing = (field: Field) => field.value === null || field.value === "";
 
 type Props = {
   id: string;
@@ -49,7 +70,9 @@ export default function DocumentViewer({
   const [document, setDocument] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
   const [page, setPage] = useState(1);
-  const [tab, setTab] = useState<"fields" | "markers" | "audit">("fields");
+  const [tab, setTab] = useState<Tab>("fields");
+  // На телефоне документ и данные показываются по очереди.
+  const [mobilePane, setMobilePane] = useState<"source" | "data">("data");
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);
@@ -57,41 +80,44 @@ export default function DocumentViewer({
   const [retrying, setRetrying] = useState(false);
   const [showText, setShowText] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const [fieldFilter, setFieldFilter] = useState<
-    "all" | "attention" | "missing"
-  >("all");
+  const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
   const panel = useRef<HTMLDivElement>(null);
   useDialog(panel, onClose);
 
   const refresh = useCallback(async () => {
     try {
-      const detail = await request<DocumentDetail>(
-        `/documents/${encodeURIComponent(id)}`,
+      setDocument(
+        await request<DocumentDetail>(`/documents/${encodeURIComponent(id)}`),
       );
-      setDocument(detail);
       setError("");
     } catch (e) {
       setError(messageOf(e));
     }
   }, [id]);
+
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Пока документ в очереди или обрабатывается, опрашиваем его состояние.
   useEffect(() => {
     if (document?.status !== "queued" && document?.status !== "processing")
       return;
     const interval = window.setInterval(() => void refresh(), 2000);
     return () => window.clearInterval(interval);
   }, [document?.status, refresh]);
+
   useEffect(() => setImageError(false), [page]);
+
   useEffect(() => {
     if (document?.document_type === "legal_act") setTab("markers");
   }, [document?.document_type]);
+
+  // Если есть спорные поля, сразу показываем их.
   useEffect(() => {
+    const fields = Object.values(document?.result?.fields || {});
     setFieldFilter(
-      Object.values(document?.result?.fields || {}).some(
-        (field) => field.status === "uncertain",
-      )
+      fields.some((field) => field.status === "uncertain")
         ? "attention"
         : "all",
     );
@@ -118,9 +144,7 @@ export default function DocumentViewer({
       await refresh();
       onChange();
       notify(
-        reviewed
-          ? "Проверка документа сохранена"
-          : "Изменения сохранены в реестре",
+        reviewed ? "Документ отмечен как проверенный" : "Изменения сохранены",
       );
     } catch (e) {
       notify(messageOf(e), true);
@@ -138,8 +162,8 @@ export default function DocumentViewer({
       await refresh();
       onChange();
       notify("Документ поставлен в очередь на повторную обработку");
-    } catch (error) {
-      notify(messageOf(error), true);
+    } catch (e) {
+      notify(messageOf(e), true);
     } finally {
       setRetrying(false);
     }
@@ -150,37 +174,42 @@ export default function DocumentViewer({
     if (field.evidence?.page) setPage(field.evidence.page);
   }
 
+  function showSourcePage(sourcePage?: number) {
+    if (sourcePage) setPage(sourcePage);
+    setMobilePane("source");
+  }
+
   const result = document?.result;
   const fields = Object.entries(result?.fields || {});
   const attentionCount = fields.filter(
     ([, field]) => field.status === "uncertain",
   ).length;
-  const missingCount = fields.filter(
-    ([, field]) => field.value === null || field.value === "",
-  ).length;
-  const visibleFields = fields.filter(
-    ([, field]) =>
-      fieldFilter === "all" ||
-      (fieldFilter === "attention"
-        ? field.status === "uncertain"
-        : field.value === null || field.value === ""),
+  const missingCount = fields.filter(([, field]) => isMissing(field)).length;
+  const visibleFields = fields.filter(([, field]) =>
+    fieldFilter === "attention"
+      ? field.status === "uncertain"
+      : fieldFilter === "missing"
+        ? isMissing(field)
+        : true,
   );
   const currentPage = result?.pages.find((item) => item.number === page);
   const activeField = selectedField ? result?.fields[selectedField] : null;
-  const xml = document?.filename.toLowerCase().endsWith(".xml");
-  const text = showText || xml || imageError;
+  const xml = document ? isXml(document.filename) : false;
+  const showAsText = showText || xml || imageError;
   const pageCount = document?.pages_count || result?.pages.length || 1;
   const hasEdits = Object.keys(edits).length > 0;
+  const inProgress =
+    document?.status === "processing" || document?.status === "queued";
 
   return (
     <div
-      className="modal-backdrop viewer-backdrop"
+      className="modal-backdrop"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
-        className="document-viewer"
+        className="viewer"
         role="dialog"
         aria-modal="true"
         aria-labelledby="viewer-title"
@@ -188,77 +217,95 @@ export default function DocumentViewer({
         tabIndex={-1}
       >
         <header className="viewer-header">
-          <div className="viewer-title-group">
-            <span className="eyebrow">Документ</span>
-            <h2 id="viewer-title">
-              {document?.filename || "Загрузка документа…"}
+          <div className="viewer-title">
+            <h2 id="viewer-title" title={document?.filename}>
+              {document ? shortFilename(document.filename) : "Загрузка…"}
             </h2>
-            <div className="viewer-meta">
-              {document && (
-                <>
-                  <span>{typeLabel(document.document_type)}</span>
-                  <span className="dot-separator">·</span>
-                  <StatusBadge status={document.status} />
-                  {document.reviewed && (
-                    <span className="reviewed-label">
-                      <CheckCheck size={14} /> Проверен сотрудником
-                    </span>
-                  )}
-                </>
-              )}
-            </div>
+            {document && (
+              <div className="viewer-meta">
+                <span>{typeLabel(document.document_type)}</span>
+                <StatusBadge status={document.status} />
+                {document.reviewed && (
+                  <span className="badge badge-ready">
+                    <CheckCheck size={12} /> Проверен
+                  </span>
+                )}
+              </div>
+            )}
           </div>
-          <button
-            className="button secondary viewer-copilot-button"
-            aria-label="Разобрать с помощником"
-            title="Разобрать с помощником"
-            onClick={onCopilot}
-            disabled={
-              !result ||
-              document?.status === "processing" ||
-              document?.status === "queued" ||
-              document?.status === "error"
-            }
-          >
-            <MessageSquare size={16} />
-            <span>Разобрать с помощником</span>
-          </button>
-          <button
-            className="icon-button"
-            aria-label="Закрыть карточку"
-            onClick={onClose}
-          >
-            <X size={22} />
-          </button>
-        </header>
-        {error ? (
-          <div className="detail-error">
-            <AlertCircle size={25} />
-            <h3>{error}</h3>
-            <button className="button secondary" onClick={() => void refresh()}>
-              Повторить
+          <div className="viewer-actions">
+            <button
+              className="button secondary"
+              onClick={onCopilot}
+              disabled={!result || inProgress || document?.status === "error"}
+              title="Задать вопрос по документу"
+            >
+              <MessageSquare size={16} />
+              <span className="hide-on-mobile">Спросить помощника</span>
             </button>
+            <button
+              className="icon-button"
+              aria-label="Закрыть карточку"
+              onClick={onClose}
+            >
+              <X size={20} />
+            </button>
+          </div>
+        </header>
+
+        {error ? (
+          <div className="viewer-error">
+            <Empty icon={AlertCircle} title="Не удалось открыть документ">
+              <p>{error}</p>
+              <button
+                className="button secondary"
+                onClick={() => void refresh()}
+              >
+                Повторить
+              </button>
+            </Empty>
           </div>
         ) : !document ? (
           <Loading />
         ) : (
           <>
-            <div className="viewer-content">
+            <div className="segmented viewer-switch" role="tablist">
+              <button
+                role="tab"
+                aria-selected={mobilePane === "data"}
+                onClick={() => setMobilePane("data")}
+              >
+                Данные
+              </button>
+              <button
+                role="tab"
+                aria-selected={mobilePane === "source"}
+                onClick={() => setMobilePane("source")}
+              >
+                Документ
+              </button>
+            </div>
+
+            <div className={`viewer-body show-${mobilePane}`}>
               <section
-                className="document-source"
-                aria-label="Источник документа"
+                className="viewer-source"
+                aria-label="Оригинал документа"
               >
                 <div className="source-toolbar">
-                  <span>
-                    <FileSearch size={16} /> Первоисточник
+                  <span className="source-method">
+                    {xml
+                      ? "Данные XML"
+                      : currentPage?.method?.includes("ocr")
+                        ? "Распознано OCR"
+                        : "Текстовый слой PDF"}
                   </span>
                   <div className="source-actions">
                     {!xml && (
                       <button
-                        className="text-button"
+                        className="button ghost small"
                         onClick={() => setShowText(!showText)}
                       >
-                        {showText ? "Показать PDF" : "Показать текст"}
+                        {showText ? "Показать скан" : "Показать текст"}
                       </button>
                     )}
                     <a
@@ -272,410 +319,268 @@ export default function DocumentViewer({
                     </a>
                   </div>
                 </div>
-                <div className={`source-canvas ${text ? "text-canvas" : ""}`}>
-                  {text ? (
+
+                <div className={`source-canvas ${showAsText ? "as-text" : ""}`}>
+                  {showAsText ? (
                     <pre className="source-text">
                       {currentPage?.text || "Текст страницы пока не извлечён."}
                     </pre>
                   ) : (
                     <img
-                      className="document-page"
+                      className="source-page"
                       src={`/api/documents/${encodeURIComponent(id)}/pages/${page}`}
                       alt={`Страница ${page} документа ${document.filename}`}
                       onError={() => setImageError(true)}
                     />
                   )}
                 </div>
-                {activeField?.evidence?.quote && (
+
+                {activeField?.evidence?.quote && selectedField && (
                   <div className="source-quote">
-                    <Quote size={16} />
+                    <Quote size={15} />
                     <div>
-                      <strong>
-                        {selectedField ? fieldLabel(selectedField) : ""}
-                      </strong>
+                      <strong>{fieldLabel(selectedField)}</strong>
                       <p>{activeField.evidence.quote}</p>
                     </div>
                   </div>
                 )}
-                <div className="source-pagination">
-                  <span className="source-method">
-                    {currentPage?.method?.includes("ocr")
-                      ? "Распознано с помощью OCR"
-                      : xml
-                        ? "Структурированные данные XML"
-                        : "Текст документа"}
+
+                <div className="source-pages">
+                  <button
+                    className="icon-button bordered"
+                    aria-label="Предыдущая страница"
+                    disabled={page <= 1}
+                    onClick={() => setPage((value) => value - 1)}
+                  >
+                    <ChevronLeft size={17} />
+                  </button>
+                  <span>
+                    Стр. {page} из {pageCount}
                   </span>
-                  <div>
-                    <button
-                      className="icon-button"
-                      aria-label="Предыдущая страница"
-                      disabled={page <= 1}
-                      onClick={() => setPage((value) => value - 1)}
-                    >
-                      <ChevronLeft size={17} />
-                    </button>
-                    <span>
-                      {page} <span className="muted">из</span> {pageCount}
-                    </span>
-                    <button
-                      className="icon-button"
-                      aria-label="Следующая страница"
-                      disabled={page >= pageCount}
-                      onClick={() => setPage((value) => value + 1)}
-                    >
-                      <ChevronRight size={17} />
-                    </button>
-                  </div>
+                  <button
+                    className="icon-button bordered"
+                    aria-label="Следующая страница"
+                    disabled={page >= pageCount}
+                    onClick={() => setPage((value) => value + 1)}
+                  >
+                    <ChevronRight size={17} />
+                  </button>
                 </div>
               </section>
-              <section
-                className="document-data"
-                aria-label="Извлечённые данные"
-              >
-                <div
-                  className="detail-tabs"
-                  role="tablist"
-                  aria-label="Раздел карточки"
-                >
+
+              <section className="viewer-data" aria-label="Извлечённые данные">
+                <div className="viewer-tabs" role="tablist" aria-label="Раздел">
                   <button
                     role="tab"
                     aria-selected={tab === "fields"}
-                    className={tab === "fields" ? "active" : ""}
                     onClick={() => setTab("fields")}
                   >
-                    Поля <span>{fields.length}</span>
+                    Поля{" "}
+                    <span className="segmented-count">{fields.length}</span>
                   </button>
                   <button
                     role="tab"
                     aria-selected={tab === "markers"}
-                    className={tab === "markers" ? "active" : ""}
                     onClick={() => setTab("markers")}
                   >
-                    Юрист <span>{result?.markers.length || 0}</span>
+                    Юристу{" "}
+                    <span className="segmented-count">
+                      {result?.markers.length || 0}
+                    </span>
                   </button>
                   <button
                     role="tab"
                     aria-selected={tab === "audit"}
-                    className={tab === "audit" ? "active" : ""}
                     onClick={() => setTab("audit")}
                   >
                     История
                   </button>
                 </div>
-                <div className="detail-scroll" role="tabpanel">
+
+                <div className="viewer-scroll" role="tabpanel">
                   {document.error && (
-                    <div className="notice danger">
+                    <div className="notice notice-danger">
                       <AlertCircle size={18} />
                       <div>
                         <strong>Не удалось обработать документ</strong>
                         <p>{document.error}</p>
-                        <button
-                          className="button secondary small-button"
-                          style={{ marginTop: 12 }}
-                          disabled={retrying || document.status !== "error"}
-                          onClick={() => void retryProcessing()}
-                        >
-                          <RefreshCw
-                            size={14}
-                            className={retrying ? "spin" : ""}
-                          />
-                          {retrying
-                            ? "Ставим в очередь…"
-                            : "Повторить обработку"}
-                        </button>
                       </div>
+                      <button
+                        className="button secondary small"
+                        disabled={retrying || document.status !== "error"}
+                        onClick={() => void retryProcessing()}
+                      >
+                        <RefreshCw
+                          size={14}
+                          className={retrying ? "spin" : ""}
+                        />
+                        {retrying ? "Ставим в очередь…" : "Повторить"}
+                      </button>
                     </div>
                   )}
-                  {tab === "fields" && (
-                    <>
-                      <div className="detail-section-title">
-                        <h3>Извлечённые сведения</h3>
+
+                  {tab === "fields" &&
+                    (fields.length === 0 ? (
+                      <Empty
+                        title={
+                          inProgress
+                            ? "Документ обрабатывается"
+                            : "Нет полей таблицы"
+                        }
+                      >
                         <p>
-                          Выберите поле, чтобы увидеть подтверждение в
-                          источнике.
+                          {inProgress
+                            ? "Данные появятся после завершения обработки."
+                            : "Для судебного акта смотрите вкладку «Юристу»."}
                         </p>
-                      </div>
-                      {(result?.issues.length || 0) > 0 && (
-                        <details className="issues-panel">
-                          <summary>
-                            <AlertCircle size={15} /> Замечания к документу{" "}
-                            <span>{result?.issues.length}</span>
-                          </summary>
-                          <ul>
-                            {result?.issues.map((issue, index) => (
-                              <li key={`${issue.code}-${index}`}>
-                                <strong>
-                                  {issue.field ? `${issue.field}: ` : ""}
-                                </strong>
-                                {issue.message}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                      {fields.length === 0 ? (
-                        <Empty
-                          title={
-                            document.status === "processing" ||
-                            document.status === "queued"
-                              ? "Документ обрабатывается"
-                              : "Нет табличных полей"
-                          }
+                      </Empty>
+                    ) : (
+                      <>
+                        {(result?.issues.length || 0) > 0 && (
+                          <details className="issues">
+                            <summary>
+                              <AlertCircle size={15} />
+                              Замечания
+                              <span className="segmented-count">
+                                {result?.issues.length}
+                              </span>
+                            </summary>
+                            <ul>
+                              {result?.issues.map((issue, index) => (
+                                <li key={`${issue.code}-${index}`}>
+                                  {issue.field && (
+                                    <strong>{fieldLabel(issue.field)}: </strong>
+                                  )}
+                                  {issue.message}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+
+                        <div
+                          className="chips"
+                          role="group"
+                          aria-label="Показать поля"
                         >
-                          <p>
-                            {document.status === "processing" ||
-                            document.status === "queued"
-                              ? "Данные появятся после завершения обработки."
-                              : "Для судебного акта проверьте фразы-маркеры во вкладке «Юрист»."}
-                          </p>
-                        </Empty>
-                      ) : (
-                        <div className="fields-list">
-                          <div
-                            className="field-filters"
-                            role="group"
-                            aria-label="Показать поля"
+                          <button
+                            aria-pressed={fieldFilter === "all"}
+                            onClick={() => setFieldFilter("all")}
+                          >
+                            Все · {fields.length}
+                          </button>
+                          <button
+                            aria-pressed={fieldFilter === "attention"}
+                            onClick={() => setFieldFilter("attention")}
+                          >
+                            Спорные · {attentionCount}
+                          </button>
+                          <button
+                            aria-pressed={fieldFilter === "missing"}
+                            onClick={() => setFieldFilter("missing")}
+                          >
+                            Не найдены · {missingCount}
+                          </button>
+                        </div>
+
+                        {visibleFields.length === 0 ? (
+                          <Empty
+                            title={
+                              fieldFilter === "attention"
+                                ? "Спорных значений нет"
+                                : "Пропусков нет"
+                            }
                           >
                             <button
-                              aria-pressed={fieldFilter === "all"}
+                              className="button secondary small"
                               onClick={() => setFieldFilter("all")}
                             >
-                              Все ({fields.length})
+                              Показать все поля
                             </button>
-                            <button
-                              aria-pressed={fieldFilter === "attention"}
-                              onClick={() => setFieldFilter("attention")}
-                            >
-                              Спорные ({attentionCount})
-                            </button>
-                            <button
-                              aria-pressed={fieldFilter === "missing"}
-                              onClick={() => setFieldFilter("missing")}
-                            >
-                              Не найдены ({missingCount})
-                            </button>
-                          </div>
-                          {visibleFields.length === 0 && (
-                            <Empty
-                              title={
-                                fieldFilter === "attention"
-                                  ? "Нет спорных значений"
-                                  : "Нет пропусков"
-                              }
-                            >
-                              <button
-                                className="button small"
-                                onClick={() => setFieldFilter("all")}
-                              >
-                                Показать все поля
-                              </button>
-                            </Empty>
-                          )}
-                          {visibleFields.map(([name, field]) => {
-                            const missing =
-                              field.value === null || field.value === "";
-                            const dirty = Object.hasOwn(edits, name);
-                            return (
-                              <div
+                          </Empty>
+                        ) : (
+                          <div className="field-list">
+                            {visibleFields.map(([name, field]) => (
+                              <FieldCard
                                 key={name}
-                                className={`field-card ${selectedField === name ? "selected" : ""} ${missing ? "missing" : ""}`}
-                              >
-                                <div className="field-heading">
-                                  <label
-                                    htmlFor={`field-${name}`}
-                                    title={`Колонка таблицы: ${name}`}
-                                  >
-                                    {fieldLabel(name)}
-                                  </label>
-                                  <button
-                                    disabled={[
-                                      "Файл",
-                                      "FileName",
-                                      "тип документа",
-                                      "DocType",
-                                      "DocType2",
-                                    ].includes(name)}
-                                    className="icon-button small"
-                                    title={`Изменить: ${name}`}
-                                    aria-label={`Изменить: ${name}`}
-                                    onClick={() => {
-                                      setEditing(
-                                        editing === name ? null : name,
-                                      );
-                                      selectField(name, field);
-                                    }}
-                                  >
-                                    <Pencil size={13} />
-                                  </button>
-                                </div>
-                                {editing === name ? (
-                                  <input
-                                    id={`field-${name}`}
-                                    className="field-input"
-                                    autoFocus
-                                    value={
-                                      edits[name] ?? String(field.value ?? "")
-                                    }
-                                    onChange={(event) =>
-                                      setEdits((prev) => ({
-                                        ...prev,
-                                        [name]: event.target.value,
-                                      }))
-                                    }
-                                    placeholder="Введите значение или оставьте пустым"
-                                  />
-                                ) : (
-                                  <button
-                                    className="field-value"
-                                    onClick={() => selectField(name, field)}
-                                  >
-                                    <span
-                                      className={
-                                        missing && !dirty ? "missing-value" : ""
-                                      }
-                                    >
-                                      {dirty
-                                        ? edits[name] || "Не заполнено"
-                                        : missing
-                                          ? "Не найдено в документе"
-                                          : String(field.value)}
-                                    </span>
-                                    {field.evidence?.page && (
-                                      <span className="page-ref">
-                                        стр. {field.evidence.page}
-                                        <ChevronRight size={12} />
-                                      </span>
-                                    )}
-                                  </button>
-                                )}
-                                <div className="field-caption">
-                                  {dirty ? (
-                                    <span className="edited-indicator">
-                                      Есть несохранённые изменения
-                                    </span>
-                                  ) : missing ? (
-                                    <>
-                                      <span className="confidence-dot low" /> Не
-                                      найдено
-                                    </>
-                                  ) : (
-                                    <>
-                                      <span
-                                        className={`confidence-dot ${field.status === "uncertain" ? "low" : ""}`}
-                                      />
-                                      {field.status === "corrected" ||
-                                      field.status === "manual"
-                                        ? "Уточнено сотрудником"
-                                        : field.status === "uncertain"
-                                          ? "Проверьте источник"
-                                          : field.evidence?.method?.includes(
-                                                "verified_rule",
-                                              )
-                                            ? "Проверено автоматически"
-                                            : "Из источника"}
-                                      {field.evidence?.method && (
-                                        <span className="method-label">
-                                          {[
-                                            "regex",
-                                            "rule",
-                                            "text+rule",
-                                          ].includes(field.evidence.method)
-                                            ? "по тексту"
-                                            : field.evidence.method === "xml"
-                                              ? "XML"
-                                              : field.evidence.method.includes(
-                                                    "ocr",
-                                                  )
-                                                ? "OCR"
-                                                : "По источнику"}
-                                        </span>
-                                      )}
-                                    </>
-                                  )}
-                                </div>
-                                {selectedField === name &&
-                                  field.evidence?.quote && (
-                                    <p className="field-evidence">
-                                      <Quote size={12} />
-                                      {field.evidence.quote}
-                                    </p>
-                                  )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </>
-                  )}
-                  {tab === "markers" && (
-                    <>
-                      <div className="detail-section-title">
-                        <h3>Основания для юридической работы</h3>
-                        <p>
-                          Совпадения с перечнем фраз из материалов кейса. Юрист
-                          принимает итоговое решение.
+                                name={name}
+                                field={field}
+                                selected={selectedField === name}
+                                editing={editing === name}
+                                draft={edits[name]}
+                                onSelect={() => selectField(name, field)}
+                                onToggleEdit={() => {
+                                  setEditing(editing === name ? null : name);
+                                  selectField(name, field);
+                                }}
+                                onDraftChange={(value) =>
+                                  setEdits((previous) => ({
+                                    ...previous,
+                                    [name]: value,
+                                  }))
+                                }
+                                onShowSource={() =>
+                                  showSourcePage(field.evidence?.page)
+                                }
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ))}
+
+                  {tab === "markers" &&
+                    (result?.markers.length ? (
+                      <>
+                        <p className="section-hint">
+                          Фразы из перечня маркеров, найденные в тексте. Решение
+                          принимает юрист.
                         </p>
-                      </div>
-                      {result?.markers.length ? (
-                        <div className="markers-list">
+                        <div className="marker-list">
                           {result.markers.map((marker, index) => (
                             <button
                               className="marker-card"
                               key={`${marker.marker_id}-${index}`}
                               onClick={() => {
-                                if (marker.page) setPage(marker.page);
                                 setSelectedField(null);
+                                showSourcePage(marker.page);
                               }}
                             >
                               <span className="marker-heading">
-                                <Scale size={17} />
-                                <span>Маркер {marker.marker_id}</span>
+                                <Scale size={15} />
+                                Маркер {marker.marker_id}
                                 {marker.page && (
                                   <span className="page-ref">
                                     стр. {marker.page}
                                   </span>
                                 )}
                               </span>
-                              <h4>{marker.phrase}</h4>
+                              <strong>{marker.phrase}</strong>
                               <blockquote>{marker.quote}</blockquote>
                               {marker.context === "operative" && (
-                                <p>Совпадение в резолютивной части</p>
+                                <span className="marker-note">
+                                  В резолютивной части
+                                </span>
                               )}
-                              <span className="marker-confidence">
-                                Совпадение маркера
-                              </span>
                             </button>
                           ))}
                         </div>
-                      ) : (
-                        <Empty icon={Scale} title="Фразы-маркеры не обнаружены">
-                          <p>
-                            В распознанном тексте нет совпадений с перечнем для
-                            автоматического направления юристу.
-                          </p>
-                        </Empty>
-                      )}
-                    </>
-                  )}
+                      </>
+                    ) : (
+                      <Empty icon={Scale} title="Фразы-маркеры не найдены">
+                        <p>Документ не нужно направлять юристу.</p>
+                      </Empty>
+                    ))}
+
                   {tab === "audit" && (
                     <>
-                      <div className="detail-section-title">
-                        <h3>История обработки</h3>
-                        <p>События и изменения этого документа.</p>
-                      </div>
-                      <div className="audit-list">
+                      <ol className="audit-list">
                         {document.audit.map((entry, index) => (
-                          <div className="audit-entry" key={index}>
+                          <li className="audit-entry" key={index}>
                             <History size={15} />
                             <div>
                               <strong>
-                                {(
-                                  {
-                                    review: "Проверено сотрудником",
-                                    edit: "Исправлены значения полей",
-                                    processed: "Обработка завершена",
-                                  } as Record<string, string>
-                                )[entry.action || ""] ||
+                                {AUDIT_ACTIONS[entry.action || ""] ||
                                   String(
                                     entry.action || entry.event || "Обновление",
                                   )}
@@ -692,10 +597,10 @@ export default function DocumentViewer({
                                 confirmed={entry.action === "review"}
                               />
                             </div>
-                          </div>
+                          </li>
                         ))}
-                      </div>
-                      <div className="document-fingerprint">
+                      </ol>
+                      <div className="fingerprint">
                         <Fingerprint size={17} />
                         <div>
                           <strong>SHA-256 оригинала</strong>
@@ -703,54 +608,161 @@ export default function DocumentViewer({
                         </div>
                       </div>
                       {result?.engine && (
-                        <p className="engine-label">Движок: {result.engine}</p>
+                        <p className="section-hint">
+                          Обработчик: {result.engine}
+                        </p>
                       )}
                     </>
                   )}
                 </div>
-                <footer className="detail-footer">
-                  <div>
-                    {hasEdits ? (
-                      <span className="unsaved-label">
-                        Несохранённые изменения
-                      </span>
+
+                <footer className="viewer-footer">
+                  {hasEdits && (
+                    <span className="unsaved">
+                      Есть несохранённые изменения
+                    </span>
+                  )}
+                  <button
+                    className="button secondary"
+                    disabled={!hasEdits || saving}
+                    onClick={() => void save(false)}
+                  >
+                    {saving ? (
+                      <LoaderCircle size={16} className="spin" />
                     ) : (
-                      <span className="muted"></span>
+                      <Save size={16} />
                     )}
-                  </div>
-                  <div>
-                    <button
-                      className="button secondary"
-                      disabled={!hasEdits || saving}
-                      onClick={() => void save(false)}
-                    >
-                      {saving ? (
-                        <LoaderCircle size={16} className="spin" />
-                      ) : (
-                        <Save size={16} />
-                      )}
-                      Сохранить
-                    </button>
-                    <button
-                      className="button primary"
-                      disabled={
-                        saving ||
-                        !result ||
-                        document.status === "processing" ||
-                        document.status === "queued"
-                      }
-                      onClick={() => void save(true)}
-                    >
-                      <CheckCheck size={16} />
-                      Проверено
-                    </button>
-                  </div>
+                    Сохранить
+                  </button>
+                  <button
+                    className="button primary"
+                    disabled={saving || !result || inProgress}
+                    onClick={() => void save(true)}
+                  >
+                    <CheckCheck size={16} />
+                    Проверено
+                  </button>
                 </footer>
               </section>
             </div>
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function fieldStatusText(field: Field) {
+  if (field.status === "corrected" || field.status === "manual")
+    return "Уточнено сотрудником";
+  if (field.status === "uncertain") return "Проверьте по источнику";
+  if (field.evidence?.method?.includes("verified_rule"))
+    return "Проверено автоматически";
+  return "Найдено в документе";
+}
+
+function methodText(method: string) {
+  if (["regex", "rule", "text+rule"].includes(method)) return "текст";
+  if (method === "xml") return "XML";
+  if (method.includes("ocr")) return "OCR";
+  return "источник";
+}
+
+function FieldCard({
+  name,
+  field,
+  selected,
+  editing,
+  draft,
+  onSelect,
+  onToggleEdit,
+  onDraftChange,
+  onShowSource,
+}: {
+  name: string;
+  field: Field;
+  selected: boolean;
+  editing: boolean;
+  draft?: string;
+  onSelect: () => void;
+  onToggleEdit: () => void;
+  onDraftChange: (value: string) => void;
+  onShowSource: () => void;
+}) {
+  const missing = isMissing(field);
+  const dirty = draft !== undefined;
+  const tone = dirty
+    ? "edited"
+    : missing
+      ? "missing"
+      : field.status === "uncertain"
+        ? "uncertain"
+        : "ok";
+
+  return (
+    <div className={`field-card tone-${tone} ${selected ? "selected" : ""}`}>
+      <div className="field-card-head">
+        <label htmlFor={`field-${name}`} title={`Колонка таблицы: ${name}`}>
+          {fieldLabel(name)}
+        </label>
+        <button
+          disabled={READONLY_FIELDS.includes(name)}
+          className="icon-button small"
+          title={`Изменить: ${name}`}
+          aria-label={`Изменить: ${name}`}
+          onClick={onToggleEdit}
+        >
+          <Pencil size={13} />
+        </button>
+      </div>
+
+      {editing ? (
+        <input
+          id={`field-${name}`}
+          className="input"
+          autoFocus
+          value={draft ?? String(field.value ?? "")}
+          onChange={(event) => onDraftChange(event.target.value)}
+          placeholder="Значение или пусто"
+        />
+      ) : (
+        <button className="field-value" onClick={onSelect}>
+          {dirty
+            ? draft || "Не заполнено"
+            : missing
+              ? "Не найдено в документе"
+              : String(field.value)}
+        </button>
+      )}
+
+      <div className="field-card-foot">
+        <span className="field-status">
+          <i className="status-dot" aria-hidden="true" />
+          {dirty
+            ? "Не сохранено"
+            : missing
+              ? "Нет значения"
+              : fieldStatusText(field)}
+          {!dirty && !missing && field.evidence?.method && (
+            <span className="field-method">
+              {methodText(field.evidence.method)}
+            </span>
+          )}
+        </span>
+        {field.evidence?.page && (
+          <button className="page-ref" onClick={onShowSource}>
+            стр. {field.evidence.page}
+            <ChevronRight size={12} />
+          </button>
+        )}
+      </div>
+
+      {selected && field.evidence?.quote && (
+        <p className="field-quote">
+          <Quote size={12} />
+          {field.evidence.quote}
+        </p>
+      )}
     </div>
   );
 }
@@ -781,9 +793,7 @@ function AuditChanges({
 
   if (!changes.length) {
     return confirmed ? (
-      <p className="audit-no-changes">
-        Значения полей подтверждены без изменений.
-      </p>
+      <p className="audit-note">Значения подтверждены без изменений.</p>
     ) : null;
   }
 
@@ -804,23 +814,10 @@ function AuditChanges({
           <div key={column}>
             <dt>{fieldLabel(column)}</dt>
             <dd>
-              <div className="audit-values">
-                <span className="audit-before">
-                  <span className="audit-value-label">Было</span>
-                  {auditValue(before.value)}
-                </span>
-                <ArrowRight size={13} aria-label="Изменено на" />
-                <span className="audit-after">
-                  <span className="audit-value-label">Стало</span>
-                  {auditValue(change.after)}
-                </span>
-              </div>
-              {quote && (
-                <blockquote className="audit-source">
-                  <Quote size={12} />
-                  <span>{quote}</span>
-                </blockquote>
-              )}
+              <span className="audit-before">{auditValue(before.value)}</span>
+              <ArrowRight size={13} aria-label="изменено на" />
+              <span className="audit-after">{auditValue(change.after)}</span>
+              {quote && <blockquote>{quote}</blockquote>}
             </dd>
           </div>
         );

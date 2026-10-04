@@ -1,0 +1,267 @@
+/* Почта юристу: список исходящих и просмотр письма. */
+
+.pending-mail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.pending-mail > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.pending-mail strong {
+  font-size: 15px;
+}
+
+.pending-mail p {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.mail {
+  overflow: hidden;
+}
+
+.mail-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  min-height: 520px;
+}
+
+.mail-list {
+  max-height: 760px;
+  border-right: 1px solid var(--border);
+  overflow: auto;
+}
+
+.mail-list-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  transition: background-color 0.12s;
+}
+
+.mail-item:hover {
+  background: var(--surface-2);
+}
+
+.mail-item[aria-current="true"] {
+  background: var(--primary-soft);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.mail-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.mail-item-to,
+.mail-item-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-item-top time {
+  flex: none;
+}
+
+.mail-item strong {
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.mail-item-file {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.mail-item-file svg {
+  flex: none;
+}
+
+.mail-item .badge {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.mail-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.mail-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mail-preview-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.details-list {
+  margin: 0;
+}
+
+.details-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-list > div:last-child {
+  border-bottom: 0;
+}
+
+.details-list dt {
+  flex: none;
+  color: var(--text-3);
+}
+
+.details-list dd {
+  margin: 0;
+  font-weight: 550;
+  text-align: right;
+  word-break: break-word;
+}
+
+.details-list-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  column-gap: 32px;
+}
+
+.details-list-columns > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.mail-reason,
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.mail-reason {
+  border-color: transparent;
+  background: var(--violet-soft);
+  color: var(--violet-text);
+}
+
+.mail-reason:hover {
+  border-color: var(--violet);
+}
+
+.attachment:hover {
+  border-color: var(--primary);
+}
+
+.card-link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mail-reason strong,
+.attachment strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+}
+
+.mail-reason small,
+.attachment small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.mail-reason small {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.mail-attachments-title {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .pending-mail {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .pending-mail .button {
+    width: 100%;
+  }
+
+  .mail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .mail-list {
+    max-height: 320px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mail-preview {
+    padding: 16px;
+  }
+
+  .mail-preview-head {
+    flex-direction: column;
+  }
+}

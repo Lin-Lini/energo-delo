@@ -1,8 +1,24 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Cpu, Mail, RefreshCw } from "lucide-react";
+import { AlertCircle, Cpu, Mail, RefreshCw, Workflow } from "lucide-react";
 import { request } from "./api";
-import { messageOf } from "./ui";
+import { PageHeader, messageOf } from "./ui";
 import type { Overview } from "./types";
+
+type ModelCheck = { available: boolean; message: string };
+
+function modelStatus(overview: Overview | null, check: ModelCheck | null) {
+  if (overview?.model.provider === "local")
+    return { label: "Локальная", ok: !!overview.model.available };
+  if (check)
+    return {
+      label: check.available ? "Подключена" : "Ошибка подключения",
+      ok: check.available,
+    };
+  return {
+    label: overview?.model.configured ? "Не проверена" : "Не настроена",
+    ok: false,
+  };
+}
 
 export default function SettingsView({
   overview,
@@ -12,58 +28,56 @@ export default function SettingsView({
   const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
   const [checking, setChecking] = useState(false);
-  const [check, setCheck] = useState<{
-    available: boolean;
-    message: string;
-  } | null>(null);
+  const [check, setCheck] = useState<ModelCheck | null>(null);
+
   useEffect(() => {
     request<Record<string, unknown>>("/settings")
       .then(setSettings)
       .catch((e) => setError(messageOf(e)));
   }, []);
-  const local = overview?.model.provider === "local";
-  const checked = check || overview?.model.check;
-  const available = local ? overview?.model.available : checked?.available;
-  const status = local
-    ? "Локальный"
-    : checked
-      ? checked.available
-        ? "Проверена"
-        : "Ошибка"
-      : overview?.model.configured
-        ? "Не проверена"
-        : "Не настроена";
+
   async function checkConnection() {
     setChecking(true);
     setError("");
     try {
-      setCheck(await request("/models/check", { method: "POST" }));
+      setCheck(await request<ModelCheck>("/models/check", { method: "POST" }));
     } catch (e) {
       setError(messageOf(e));
     } finally {
       setChecking(false);
     }
   }
+
+  const local = overview?.model.provider === "local";
+  const lastCheck = check || overview?.model.check || null;
+  const status = modelStatus(overview, lastCheck);
+
   return (
-    <div className="settings-view">
+    <>
+      <PageHeader
+        title="Настройки"
+        description="Модель, почта и параметры обработки. Меняются в конфигурации сервера."
+      />
       {error && (
-        <div className="inline-error">
+        <div className="inline-error" role="alert">
           <AlertCircle size={17} />
           {error}
         </div>
       )}
       <div className="settings-grid">
-        <section className="settings-card">
-          <div className="settings-card-heading">
-            <Cpu size={20} />
-            <h3>Модель</h3>
+        <section className="card settings-card">
+          <div className="settings-card-head">
+            <span className="stat-icon tone-primary">
+              <Cpu size={18} />
+            </span>
+            <h2>Модель</h2>
             <span
-              className={`status-badge ${available ? "status-ready" : "status-review"}`}
+              className={`badge ${status.ok ? "badge-ready" : "badge-review"}`}
             >
-              {status}
+              {status.label}
             </span>
           </div>
-          <dl>
+          <dl className="details-list">
             <div>
               <dt>Профиль</dt>
               <dd>{overview?.model.profile || "—"}</dd>
@@ -85,29 +99,32 @@ export default function SettingsView({
             <div className="settings-actions">
               <button
                 className="button secondary"
-                onClick={checkConnection}
+                onClick={() => void checkConnection()}
                 disabled={checking || !overview?.model.configured}
                 title="Короткий платный запрос без документов"
               >
                 <RefreshCw size={15} className={checking ? "spin" : ""} />
                 {checking ? "Проверяем…" : "Проверить подключение"}
               </button>
-              {checked && <span role="status">{checked.message}</span>}
+              {lastCheck && <span role="status">{lastCheck.message}</span>}
             </div>
           )}
         </section>
-        <section className="settings-card">
-          <div className="settings-card-heading">
-            <Mail size={20} />
-            <h3>Почта</h3>
+
+        <section className="card settings-card">
+          <div className="settings-card-head">
+            <span className="stat-icon tone-violet">
+              <Mail size={18} />
+            </span>
+            <h2>Почта</h2>
           </div>
-          <dl>
+          <dl className="details-list">
             <div>
               <dt>Доставка</dt>
               <dd>
                 {overview?.mail_mode === "smtp"
                   ? "SMTP"
-                  : "Демонстрационный ящик"}
+                  : "Локальный ящик (демо)"}
               </dd>
             </div>
             <div>
@@ -115,48 +132,54 @@ export default function SettingsView({
               <dd>{String(settings.mail_to || "—")}</dd>
             </div>
             <div>
-              <dt>Отправка актов</dt>
+              <dt>Отправка писем</dt>
               <dd>{settings.auto_mail ? "Автоматически" : "Вручную"}</dd>
             </div>
           </dl>
         </section>
+
+        <section className="card settings-card settings-card-wide">
+          <div className="settings-card-head">
+            <span className="stat-icon tone-success">
+              <Workflow size={18} />
+            </span>
+            <h2>Обработка</h2>
+          </div>
+          <dl className="details-list details-list-columns">
+            <div>
+              <dt>Параллельных процессов</dt>
+              <dd>{String(settings.worker_processes || "—")}</dd>
+            </div>
+            <div>
+              <dt>Размер файла</dt>
+              <dd>до {String(settings.max_file_mb || "—")} МБ</dd>
+            </div>
+            <div>
+              <dt>Страниц в PDF</dt>
+              <dd>до {String(settings.max_pages || "—")}</dd>
+            </div>
+            <div>
+              <dt>Распознавание</dt>
+              <dd>Текстовый слой, OCR, XML</dd>
+            </div>
+          </dl>
+          <details className="disclosure">
+            <summary>Все параметры сервера</summary>
+            <p className="section-hint">
+              Профили моделей — в config/models.local.toml. После изменения
+              перезапустите сервер.
+            </p>
+            <div className="config-grid">
+              {Object.entries(settings).map(([key, value]) => (
+                <div key={key}>
+                  <span>{key}</span>
+                  <code>{String(value ?? "—")}</code>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
       </div>
-      <section className="settings-card">
-        <h3>Обработка</h3>
-        <dl>
-          <div>
-            <dt>Параллельных процессов</dt>
-            <dd>{String(settings.worker_processes || "—")}</dd>
-          </div>
-          <div>
-            <dt>Размер файла</dt>
-            <dd>{String(settings.max_file_mb || "—")} МБ</dd>
-          </div>
-          <div>
-            <dt>Страниц в PDF</dt>
-            <dd>до {String(settings.max_pages || "—")}</dd>
-          </div>
-          <div>
-            <dt>Распознавание</dt>
-            <dd>Текст / OCR / XML</dd>
-          </div>
-        </dl>
-        <details className="technical-settings">
-          <summary>Конфигурация сервера</summary>
-          <p>
-            Профили: config/models.local.toml. Изменения применяются после
-            перезапуска.
-          </p>
-          <div className="config-grid">
-            {Object.entries(settings).map(([key, value]) => (
-              <div key={key}>
-                <span>{key}</span>
-                <code>{String(value ?? "—")}</code>
-              </div>
-            ))}
-          </div>
-        </details>
-      </section>
-    </div>
+    </>
   );
 }

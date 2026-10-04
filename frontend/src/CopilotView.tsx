@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
   Check,
+  ChevronDown,
   FileSearch,
   LoaderCircle,
   MessageSquare,
+  Search,
   X,
 } from "lucide-react";
 import { request } from "./api";
-import { messageOf } from "./ui";
+import { PageHeader, messageOf, shortFilename } from "./ui";
 import type { DocumentSummary } from "./types";
 
 type Source = {
@@ -45,11 +47,26 @@ type Props = {
   onOpen: (id: string) => void;
   onMail: () => void;
 };
+
+const MAX_DOCUMENTS = 3;
 const QUESTIONS = [
   "Что проверить в документе?",
   "Откуда взялись суммы взыскания?",
   "Почему акт направлен юристу?",
 ];
+const SOURCE_KINDS: Record<string, string> = {
+  registry: "Запись реестра",
+  guidance: "Памятка",
+  calculation: "Расчёт по реестру",
+};
+const ANSWER_MODES: Record<string, string> = {
+  model: "Ответ модели с источниками",
+  fallback: "Ответ модели не прошёл проверку, показан локальный обзор",
+};
+
+const sameDocuments = (answer: Answer, ids: string[]) =>
+  answer.document_ids.length === ids.length &&
+  answer.document_ids.every((id) => ids.includes(id));
 
 export default function CopilotView({
   initialDocumentId,
@@ -67,64 +84,77 @@ export default function CopilotView({
   const [useModel, setUseModel] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const answerPanel = useRef<HTMLDivElement>(null);
-  const visibleAnswers = ids.length
-    ? answers.filter(
-        (a) =>
-          a.document_ids.length === ids.length &&
-          a.document_ids.every((id) => ids.includes(id)),
-      )
-    : [];
-  useEffect(() => {
-    const panel = answerPanel.current;
-    if (panel) panel.scrollTop = panel.scrollHeight;
-  }, [answers, ids]);
-  const epoch = useRef(0);
+  // На узком экране список документов сворачивается.
+  const [pickerOpen, setPickerOpen] = useState(!initialDocumentId);
+  const answerList = useRef<HTMLDivElement>(null);
+  const searchEpoch = useRef(0);
   const controller = useRef<AbortController | null>(null);
+
+  const visibleAnswers = ids.length
+    ? answers.filter((answer) => sameDocuments(answer, ids))
+    : [];
+
+  useEffect(() => {
+    const list = answerList.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [answers, ids]);
 
   useEffect(() => {
     let active = true;
     request<Capabilities>("/copilot/capabilities")
-      .then((c) => {
-        if (active) {
-          setCapabilities(c);
-          setUseModel(c.model_available);
-        }
+      .then((result) => {
+        if (!active) return;
+        setCapabilities(result);
+        setUseModel(result.model_available);
       })
       .catch((e) => active && setError(messageOf(e)));
     request<Answer[]>("/copilot/history")
-      .then((r) => active && setAnswers(r.reverse()))
+      .then((history) => active && setAnswers(history.reverse()))
       .catch(() => {});
     return () => {
       active = false;
       controller.current?.abort();
     };
   }, []);
+
   useEffect(() => {
-    const current = ++epoch.current;
+    const current = ++searchEpoch.current;
     const timer = window.setTimeout(() => {
       request<{ items: DocumentSummary[] }>(
         `/documents?page=1&page_size=50&query=${encodeURIComponent(query)}`,
       )
-        .then(async (r) => {
+        .then(async (result) => {
+          // Документ, открытый из карточки, держим в списке, даже если он не попал в выдачу.
           const extra =
             initialDocumentId &&
-            !r.items.some((d) => d.id === initialDocumentId)
+            !result.items.some((doc) => doc.id === initialDocumentId)
               ? [
                   await request<DocumentSummary>(
                     `/documents/${initialDocumentId}`,
                   ),
                 ]
               : [];
-          if (current === epoch.current) setDocuments([...extra, ...r.items]);
+          if (current === searchEpoch.current)
+            setDocuments([...extra, ...result.items]);
         })
-        .catch((e) => current === epoch.current && setError(messageOf(e)));
+        .catch(
+          (e) => current === searchEpoch.current && setError(messageOf(e)),
+        );
     }, 200);
     return () => window.clearTimeout(timer);
   }, [query, initialDocumentId]);
+
   useEffect(() => {
     if (initialDocumentId) setIds([initialDocumentId]);
   }, [initialDocumentId]);
+
+  function toggleDocument(id: string) {
+    setIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
+  }
 
   async function ask(text = question) {
     if (busy || !ids.length || text.trim().length < 3) return;
@@ -142,7 +172,7 @@ export default function CopilotView({
           use_model: useModel,
         }),
       });
-      setAnswers((old) => [...old, result]);
+      setAnswers((previous) => [...previous, result]);
       setQuestion("");
     } catch (e) {
       if (!abort.signal.aborted) setError(messageOf(e));
@@ -151,234 +181,291 @@ export default function CopilotView({
     }
   }
 
+  const selectedNames = documents
+    .filter((doc) => ids.includes(doc.id))
+    .map((doc) => shortFilename(doc.filename));
+  const canAsk = !busy && ids.length > 0 && !!capabilities?.enabled;
+
   return (
-    <section className="copilot-layout">
-      <aside className="copilot-context">
-        <header>
-          <FileSearch size={18} />
-          <h2>Документы в контексте</h2>
-          <span>{ids.length}/3</span>
-        </header>
-        <input
-          className="copilot-search"
-          aria-label="Поиск документов для помощника"
-          placeholder="Найти документ"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <div className="copilot-documents">
-          {documents.map((doc) => (
-            <button
-              key={doc.id}
-              className={ids.includes(doc.id) ? "selected" : ""}
-              disabled={
-                busy ||
-                (!ids.includes(doc.id) && ids.length >= 3) ||
-                ["queued", "processing", "error"].includes(doc.status)
-              }
-              onClick={() =>
-                setIds((old) =>
-                  old.includes(doc.id)
-                    ? old.filter((id) => id !== doc.id)
-                    : [...old, doc.id],
-                )
-              }
-            >
-              <span className="copilot-check">
-                {ids.includes(doc.id) && <Check size={13} />}
-              </span>
-              <span>
-                {doc.filename.split("/").pop()}
-                <small>
-                  {doc.status === "review"
-                    ? "Есть спорные сведения"
-                    : doc.status === "error"
-                      ? "Ошибка обработки"
-                      : "Обработан"}
-                </small>
-              </span>
-            </button>
-          ))}
-        </div>
-        <footer>
-          <span className="status-dot" /> Только выбранные документы
-        </footer>
-      </aside>
-      <div className="copilot-main">
-        {!visibleAnswers.length && (
-          <div className="copilot-welcome">
-            <MessageSquare size={26} />
-            <h2>Разберём документ</h2>
-            <p>Суммы, источники и следующий шаг.</p>
-            <div className="copilot-prompts">
-              {QUESTIONS.map((text) => (
-                <button
-                  key={text}
-                  disabled={!ids.length || busy}
-                  onClick={() => void ask(text)}
-                >
-                  {text}
-                  <ArrowUp size={14} />
-                </button>
-              ))}
+    <>
+      <PageHeader
+        title="Помощник"
+        description="Вопросы по выбранным документам: ответы со ссылками на страницы"
+      />
+      <section className="copilot">
+        <aside className={`card copilot-picker ${pickerOpen ? "open" : ""}`}>
+          <button
+            className="copilot-picker-head"
+            onClick={() => setPickerOpen(!pickerOpen)}
+            aria-expanded={pickerOpen}
+          >
+            <FileSearch size={17} />
+            <span>
+              <strong>Документы</strong>
+              <small>
+                {selectedNames.length
+                  ? selectedNames.join(", ")
+                  : `Выберите до ${MAX_DOCUMENTS}`}
+              </small>
+            </span>
+            <span className="segmented-count">
+              {ids.length}/{MAX_DOCUMENTS}
+            </span>
+            <ChevronDown size={16} className="copilot-picker-chevron" />
+          </button>
+          <div className="copilot-picker-body">
+            <label className="search-field">
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Поиск документов для помощника"
+                placeholder="Найти документ"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+            <div className="copilot-documents">
+              {documents.map((doc) => {
+                const checked = ids.includes(doc.id);
+                return (
+                  <button
+                    key={doc.id}
+                    className={checked ? "selected" : ""}
+                    aria-pressed={checked}
+                    disabled={
+                      busy ||
+                      (!checked && ids.length >= MAX_DOCUMENTS) ||
+                      ["queued", "processing", "error"].includes(doc.status)
+                    }
+                    onClick={() => toggleDocument(doc.id)}
+                  >
+                    <span className="checkmark">
+                      {checked && <Check size={12} strokeWidth={3} />}
+                    </span>
+                    <span className="copilot-document-name">
+                      {shortFilename(doc.filename)}
+                      <small>
+                        {doc.status === "review"
+                          ? "Есть спорные поля"
+                          : doc.status === "error"
+                            ? "Ошибка обработки"
+                            : doc.status === "ready"
+                              ? "Обработан"
+                              : "Обрабатывается"}
+                      </small>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
-        <div className="copilot-answers" ref={answerPanel}>
-          {visibleAnswers.map((answer) => (
-            <article key={answer.id} className="copilot-answer">
-              <div className="copilot-question">{answer.question}</div>
-              <header>
-                <MessageSquare size={16} />
-                <strong>
-                  {answer.mode === "model"
-                    ? "Ответ помощника"
-                    : "Обзор документа"}
-                </strong>
-                <span>
-                  {answer.mode === "fallback"
-                    ? "Ответ модели не принят · локальная проверка"
-                    : answer.mode === "model"
-                      ? "С источниками"
-                      : "Без обращения к модели"}
+        </aside>
+
+        <div className="card copilot-chat">
+          <div className="copilot-answers" ref={answerList}>
+            {visibleAnswers.length === 0 ? (
+              <div className="copilot-intro">
+                <span className="empty-icon">
+                  <MessageSquare size={24} strokeWidth={1.7} />
                 </span>
-              </header>
-              <p className="copilot-answer-text">{answer.answer}</p>
-              {answer.context_limited && (
-                <p className="copilot-notice">
-                  В контекст вошла часть документа.
+                <h3>{ids.length ? "Задайте вопрос" : "Выберите документ"}</h3>
+                <p>
+                  {ids.length
+                    ? "Или начните с готового вопроса:"
+                    : `Отметьте до ${MAX_DOCUMENTS} документов, и помощник ответит только по ним.`}
                 </p>
-              )}
-              <div className="copilot-actions">
-                {answer.actions.map((action, i) => (
-                  <button
-                    key={i}
-                    onClick={() =>
-                      action.type === "open_mail"
-                        ? onMail()
-                        : onOpen(action.document_id)
-                    }
-                  >
-                    {action.label}
-                  </button>
-                ))}
-              </div>
-              <details>
-                <summary>
-                  Источники ({answer.citations.length || answer.sources.length})
-                </summary>
-                {(answer.citations.length
-                  ? answer.citations.map((c) => ({
-                      ...answer.sources.find((s) => s.id === c.source_id)!,
-                      text: c.quote,
-                    }))
-                  : answer.sources
-                ).map((source, i) => (
-                  <div key={`${source.id}-${i}`} className="copilot-source">
-                    <button
-                      disabled={!source.document_id}
-                      onClick={() =>
-                        source.document_id && onOpen(source.document_id)
-                      }
-                    >
-                      {source.filename}
-                      {source.page ? ` · стр. ${source.page}` : ""}
-                      <small>
-                        {source.kind === "registry"
-                          ? "Запись реестра"
-                          : source.kind === "guidance"
-                            ? "Памятка продукта"
-                            : source.kind === "calculation"
-                              ? "Расчёт по реестру"
-                              : "Документ"}
-                      </small>
-                    </button>
-                    <blockquote>{source.text}</blockquote>
+                {ids.length > 0 && (
+                  <div className="chips">
+                    {QUESTIONS.map((text) => (
+                      <button
+                        key={text}
+                        disabled={!canAsk}
+                        onClick={() => void ask(text)}
+                      >
+                        {text}
+                      </button>
+                    ))}
                   </div>
-                ))}
-              </details>
-              <details>
-                <summary>Ход обработки</summary>
-                <ol className="copilot-trace">
-                  {answer.trace.map((stage, i) => (
-                    <li key={i}>
-                      <span>{stage.node.replace("copilot.", "")}</span>
-                      <span>
-                        {stage.status === "completed"
-                          ? "Готово"
-                          : stage.status === "skipped"
-                            ? "Пропущено"
-                            : "Ошибка"}{" "}
-                        · {Math.round(stage.duration_ms)} мс
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            </article>
-          ))}
-        </div>
-        <form
-          className="copilot-compose"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void ask();
-          }}
-        >
-          {error && (
-            <div className="copilot-error" role="alert">
-              {error}
-              <button
-                type="button"
-                aria-label="Закрыть ошибку помощника"
-                onClick={() => setError("")}
-              >
-                <X size={14} />
-              </button>
+                )}
+              </div>
+            ) : (
+              visibleAnswers.map((answer) => (
+                <AnswerCard
+                  key={answer.id}
+                  answer={answer}
+                  onOpen={onOpen}
+                  onMail={onMail}
+                />
+              ))
+            )}
+            {busy && (
+              <div className="copilot-pending" role="status">
+                <LoaderCircle size={16} className="spin" />
+                Готовим ответ…
+              </div>
+            )}
+          </div>
+
+          <form
+            className="copilot-compose"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void ask();
+            }}
+          >
+            {error && (
+              <div className="inline-error" role="alert">
+                {error}
+                <button
+                  type="button"
+                  className="icon-button small"
+                  aria-label="Закрыть ошибку"
+                  onClick={() => setError("")}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            )}
+            <div className="compose-box">
+              <textarea
+                aria-label="Вопрос по документам"
+                rows={2}
+                maxLength={1200}
+                placeholder={
+                  ids.length
+                    ? "Спросите о суммах, датах или основаниях…"
+                    : "Сначала выберите документ"
+                }
+                disabled={busy || !ids.length}
+                value={question}
+                onChange={(event) => setQuestion(event.target.value)}
+                onKeyDown={(event) => {
+                  // Enter отправляет вопрос, Shift+Enter — перенос строки.
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    void ask();
+                  }
+                }}
+              />
+              <div className="compose-footer">
+                <label className="checkbox">
+                  <input
+                    type="checkbox"
+                    checked={useModel}
+                    disabled={busy || !capabilities?.model_available}
+                    onChange={(event) => setUseModel(event.target.checked)}
+                  />
+                  Использовать модель
+                </label>
+                <button
+                  className="button primary small"
+                  disabled={!canAsk || question.trim().length < 3}
+                  aria-label="Отправить вопрос"
+                >
+                  {busy ? (
+                    <LoaderCircle className="spin" size={16} />
+                  ) : (
+                    <ArrowUp size={16} />
+                  )}
+                  <span className="hide-on-mobile">Отправить</span>
+                </button>
+              </div>
             </div>
-          )}
-          <textarea
-            aria-label="Вопрос по документам"
-            rows={3}
-            maxLength={1200}
-            placeholder={
-              ids.length
-                ? "Задать вопрос по выбранным документам…"
-                : "Выберите документ слева"
-            }
-            disabled={busy}
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-          />
-          <footer>
-            <label>
-              <input
-                type="checkbox"
-                checked={useModel}
-                disabled={busy || !capabilities?.model_available}
-                onChange={(e) => setUseModel(e.target.checked)}
-              />{" "}
-              Ответ модели
-            </label>
-            <button
-              className="btn primary"
-              disabled={
-                busy ||
-                !ids.length ||
-                question.trim().length < 3 ||
-                !capabilities?.enabled
-              }
-            >
-              {busy ? (
-                <LoaderCircle className="spin" size={16} />
-              ) : (
-                <ArrowUp size={16} />
-              )}{" "}
-              {busy ? "Подготавливаем ответ" : "Отправить"}
-            </button>
-          </footer>
-        </form>
+          </form>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AnswerCard({
+  answer,
+  onOpen,
+  onMail,
+}: {
+  answer: Answer;
+  onOpen: (id: string) => void;
+  onMail: () => void;
+}) {
+  // Если модель привела цитаты, показываем их; иначе — все использованные источники.
+  const sources = answer.citations.length
+    ? answer.citations.map((citation) => ({
+        ...answer.sources.find((source) => source.id === citation.source_id)!,
+        text: citation.quote,
+      }))
+    : answer.sources;
+
+  return (
+    <article className="copilot-turn">
+      <p className="copilot-question">{answer.question}</p>
+      <div className="copilot-answer">
+        <span className="copilot-answer-mode">
+          {ANSWER_MODES[answer.mode] || "Обзор по данным реестра"}
+        </span>
+        <p className="copilot-answer-text">{answer.answer}</p>
+        {answer.context_limited && (
+          <p className="section-hint">
+            Документ длинный: в ответ вошла только его часть.
+          </p>
+        )}
+        {answer.actions.length > 0 && (
+          <div className="chips">
+            {answer.actions.map((action, index) => (
+              <button
+                key={index}
+                onClick={() =>
+                  action.type === "open_mail"
+                    ? onMail()
+                    : onOpen(action.document_id)
+                }
+              >
+                {action.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {sources.length > 0 && (
+          <details className="disclosure">
+            <summary>Источники · {sources.length}</summary>
+            {sources.map((source, index) => (
+              <div key={`${source.id}-${index}`} className="copilot-source">
+                <button
+                  className="link-button"
+                  disabled={!source.document_id}
+                  onClick={() =>
+                    source.document_id && onOpen(source.document_id)
+                  }
+                >
+                  {source.filename}
+                  {source.page ? `, стр. ${source.page}` : ""}
+                </button>
+                <small>{SOURCE_KINDS[source.kind] || "Документ"}</small>
+                <blockquote>{source.text}</blockquote>
+              </div>
+            ))}
+          </details>
+        )}
+        {answer.trace.length > 0 && (
+          <details className="disclosure">
+            <summary>Этапы обработки</summary>
+            <ol className="copilot-trace">
+              {answer.trace.map((stage, index) => (
+                <li key={index}>
+                  <span>{stage.node.replace("copilot.", "")}</span>
+                  <span>
+                    {stage.status === "completed"
+                      ? "готово"
+                      : stage.status === "skipped"
+                        ? "пропущено"
+                        : "ошибка"}
+                    , {Math.round(stage.duration_ms)} мс
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
       </div>
-    </section>
+    </article>
   );
 }

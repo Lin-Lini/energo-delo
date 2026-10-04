@@ -10,6 +10,16 @@ import {
 import { request } from "./api";
 import { messageOf, useDialog } from "./ui";
 
+const SUPPORTED = /\.(pdf|xml)$/i;
+const fileKey = (file: File) =>
+  `${file.name}-${file.size}-${file.lastModified}`;
+
+export function formatSize(bytes: number) {
+  return bytes < 1024 * 1024
+    ? `${Math.ceil(bytes / 1024)} КБ`
+    : `${(bytes / 1024 / 1024).toFixed(1)} МБ`;
+}
+
 export default function UploadDialog({
   onClose,
   onUploaded,
@@ -29,24 +39,18 @@ export default function UploadDialog({
 
   function addFiles(incoming: FileList | File[]) {
     const next = Array.from(incoming);
-    const unsupported = next.filter((file) => !/\.(pdf|xml)$/i.test(file.name));
+    const skipped = next.filter((file) => !SUPPORTED.test(file.name)).length;
     setError(
-      unsupported.length
-        ? `Пропущено файлов: ${unsupported.length}. Поддерживаются PDF и XML; архив предварительно распакуйте.`
+      skipped
+        ? `Пропущено файлов: ${skipped}. Подходят только PDF и XML, архивы нужно распаковать.`
         : "",
     );
     setFiles((previous) => {
-      const unique = new Map(
-        previous.map((file) => [
-          `${file.name}-${file.size}-${file.lastModified}`,
-          file,
-        ]),
-      );
+      // Один и тот же файл, выбранный дважды, добавляем один раз.
+      const unique = new Map(previous.map((file) => [fileKey(file), file]));
       next
-        .filter((file) => /\.(pdf|xml)$/i.test(file.name))
-        .forEach((file) =>
-          unique.set(`${file.name}-${file.size}-${file.lastModified}`, file),
-        );
+        .filter((file) => SUPPORTED.test(file.name))
+        .forEach((file) => unique.set(fileKey(file), file));
       return [...unique.values()];
     });
   }
@@ -79,17 +83,17 @@ export default function UploadDialog({
       }}
     >
       <div
-        className="upload-dialog"
+        className="dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="upload-title"
         tabIndex={-1}
         ref={dialog}
       >
-        <div className="dialog-heading">
+        <header className="dialog-header">
           <div>
-            <span className="eyebrow">Новый пакет</span>
             <h2 id="upload-title">Добавить документы</h2>
+            <p>PDF или XML, до 30 МБ на файл и до 100 файлов за раз</p>
           </div>
           <button
             className="icon-button"
@@ -97,18 +101,17 @@ export default function UploadDialog({
             onClick={onClose}
             disabled={busy}
           >
-            <X size={22} />
+            <X size={20} />
           </button>
-        </div>
-        <p className="dialog-description">
-          PDF или XML · до 30 МБ на файл · до 100 файлов в пакете.
-        </p>
+        </header>
+
         <input
           ref={input}
           type="file"
           accept=".pdf,.xml,application/pdf,application/xml,text/xml"
           multiple
           hidden
+          data-testid="file-input"
           onChange={(event) => {
             if (event.target.files) addFiles(event.target.files);
             event.target.value = "";
@@ -129,70 +132,67 @@ export default function UploadDialog({
             addFiles(event.dataTransfer.files);
           }}
         >
-          <span className="upload-icon">
-            <ArrowUpFromLine size={25} />
+          <span className="dropzone-icon">
+            <ArrowUpFromLine size={22} />
           </span>
           <strong>Перетащите файлы сюда</strong>
-          <span>или выберите на компьютере</span>
-          <span className="file-format-tags">
-            <b>PDF</b>
-            <b>XML</b>
-            <em>Текст и сканы</em>
-          </span>
+          <span>или нажмите, чтобы выбрать</span>
         </button>
+
         {error && (
           <div className="inline-error" role="alert">
             <AlertCircle size={17} />
             {error}
           </div>
         )}
+
         {files.length > 0 && (
-          <>
-            <div className="upload-list-heading">
+          <div className="upload-files">
+            <div className="upload-files-head">
               <strong>Выбрано: {files.length}</strong>
               <button
-                className="text-button"
+                className="button ghost small"
                 onClick={() => input.current?.click()}
                 disabled={busy}
               >
-                <Plus size={13} />
-                Добавить ещё
+                <Plus size={14} />
+                Ещё файлы
               </button>
             </div>
-            <div className="upload-file-list">
-              {files.map((file, index) => (
-                <div key={`${file.name}-${file.lastModified}`}>
-                  <FileText size={18} />
+            <ul className="upload-file-list">
+              {files.map((file) => (
+                <li key={fileKey(file)}>
+                  <FileText size={17} />
                   <span>
                     <strong>{file.name}</strong>
-                    <small>
-                      {file.size < 1024 * 1024
-                        ? `${Math.ceil(file.size / 1024)} КБ`
-                        : `${(file.size / 1024 / 1024).toFixed(1)} МБ`}
-                    </small>
+                    <small>{formatSize(file.size)}</small>
                   </span>
                   <button
                     className="icon-button small"
-                    aria-label={`Удалить ${file.name} из загрузки`}
+                    aria-label={`Убрать ${file.name}`}
                     disabled={busy}
                     onClick={() =>
                       setFiles((previous) =>
-                        previous.filter((_, i) => i !== index),
+                        previous.filter((item) => item !== file),
                       )
                     }
                   >
                     <X size={15} />
                   </button>
-                </div>
+                </li>
               ))}
-            </div>
-          </>
+            </ul>
+          </div>
         )}
-        <footer className="upload-footer">
-          <span>
-            <span className="privacy-dot" />
-            Обработка на вашем устройстве
-          </span>
+
+        <footer className="dialog-footer">
+          <button
+            className="button secondary"
+            onClick={onClose}
+            disabled={busy}
+          >
+            Отмена
+          </button>
           <button
             className="button primary"
             disabled={!files.length || busy}
