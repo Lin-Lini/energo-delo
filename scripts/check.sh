@@ -3,5 +3,5 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 uv run ruff check backend scripts
 uv run pytest -q
-(cd frontend && npm run build)
+(cd frontend && npm test && npm run build)
 uv run python scripts/evaluate.py

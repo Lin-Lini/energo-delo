@@ -1,0 +1,359 @@
+/* Помощник: выбор документов слева, переписка справа. */
+
+.copilot {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100vh - 180px);
+  min-height: 520px;
+}
+
+.copilot-picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.copilot-picker-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text-2);
+  text-align: left;
+  cursor: default;
+}
+
+.copilot-picker-head > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.copilot-picker-head strong {
+  display: block;
+  color: var(--text);
+}
+
+.copilot-picker-head small {
+  display: block;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copilot-picker-chevron {
+  display: none;
+  transition: transform 0.2s;
+}
+
+.copilot-picker-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px;
+}
+
+.copilot-documents {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.copilot-documents button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+}
+
+.copilot-documents button:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.copilot-documents button.selected {
+  background: var(--primary-soft);
+}
+
+.checkmark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--on-primary);
+}
+
+.selected .checkmark {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.copilot-document-name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.copilot-document-name small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.copilot-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.copilot-answers {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+.copilot-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  margin: auto;
+  text-align: center;
+}
+
+.copilot-intro h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.copilot-intro p {
+  color: var(--text-3);
+}
+
+.copilot-intro .chips {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.copilot-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise-in 0.2s ease-out;
+}
+
+.copilot-question {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  white-space: pre-wrap;
+}
+
+.copilot-answer {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 10px;
+  max-width: 92%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface-2);
+}
+
+.copilot-answer-mode {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.copilot-answer-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.copilot-source {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.copilot-source small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.copilot-source blockquote {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.copilot-trace {
+  margin: 0;
+  padding: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  list-style: none;
+}
+
+.copilot-trace li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.copilot-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.copilot-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.compose-box {
+  padding: 10px 10px 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.compose-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.compose-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 160px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  line-height: 1.5;
+  resize: none;
+}
+
+.compose-box textarea::placeholder {
+  color: var(--text-3);
+}
+
+.compose-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@media (max-width: 1199px) {
+  .copilot {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* На телефоне страница прокручивается целиком, а поле ввода прилипает к низу. */
+  .copilot {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .copilot-picker-head {
+    border-bottom: 0;
+    cursor: pointer;
+  }
+
+  .copilot-picker-chevron {
+    display: block;
+  }
+
+  .copilot-picker.open .copilot-picker-head {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .copilot-picker.open .copilot-picker-chevron {
+    transform: rotate(180deg);
+  }
+
+  .copilot-picker:not(.open) .copilot-picker-body {
+    display: none;
+  }
+
+  .copilot-documents {
+    max-height: 280px;
+  }
+
+  .copilot-chat {
+    overflow: visible;
+  }
+
+  .copilot-answers {
+    min-height: 260px;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .copilot-question,
+  .copilot-answer {
+    max-width: 100%;
+  }
+
+  .copilot-compose {
+    position: sticky;
+    bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    padding: 10px 12px 12px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}

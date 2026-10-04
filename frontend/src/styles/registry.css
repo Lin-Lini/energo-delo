@@ -1,0 +1,593 @@
+/* Реестр: сводка, фильтры, таблица документов, пагинация. */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  display: grid;
+  grid-template-areas:
+    "title icon"
+    "value icon"
+    "detail detail";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2px 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-align: left;
+}
+
+.stat-card.interactive {
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.stat-card.interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.stat-card.active {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  grid-area: icon;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.stat-icon.tone-primary {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.stat-icon.tone-success {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.stat-icon.tone-warning {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.stat-icon.tone-violet {
+  background: var(--violet-soft);
+  color: var(--violet-text);
+}
+
+.stat-title {
+  grid-area: title;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-value {
+  grid-area: value;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.stat-detail {
+  grid-area: detail;
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.progress-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-radius: var(--radius-lg);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.progress-card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-card-text span {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.progress-card progress {
+  flex: 1;
+  min-width: 80px;
+}
+
+/* Таблица реестра */
+
+.registry {
+  overflow: hidden;
+}
+
+.registry-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.registry-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.registry-filters .search-field {
+  width: 260px;
+}
+
+.selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--primary-soft);
+}
+
+.selection-bar > span {
+  margin-right: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.documents-table,
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.documents-table th,
+.data-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.documents-table td,
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.documents-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.documents-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.documents-table tbody tr.selected {
+  background: var(--primary-soft);
+}
+
+.documents-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.documents-table .cell-check {
+  width: 48px;
+  padding-left: 20px;
+}
+
+/* max-width: 0 позволяет обрезать длинное имя файла внутри ячейки. */
+.documents-table .cell-document {
+  width: 40%;
+  max-width: 0;
+}
+
+.documents-table .cell-type {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.documents-table .cell-open {
+  width: 44px;
+  padding-right: 16px;
+  color: var(--text-3);
+}
+
+.document-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.document-name > span:last-child {
+  min-width: 0;
+}
+
+.document-name strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-name small {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-name:hover strong {
+  color: var(--primary-text);
+}
+
+.file-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.file-icon-court {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.file-icon-writ {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.file-icon-fssp {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.field-progress {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.field-progress strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.field-progress-bar {
+  width: 80px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.field-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.lawyer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--violet-soft);
+  color: var(--violet-text);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.lawyer-mark.mailed {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.page-size select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.pagination,
+.pagination-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination-button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.pagination-button[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.pagination-gap {
+  padding: 0 2px;
+  color: var(--text-3);
+}
+
+/* Выпадающее меню экспорта */
+
+.menu {
+  position: relative;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 230px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: rise-in 0.15s ease-out;
+}
+
+.menu-list button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-weight: 500;
+  text-align: left;
+}
+
+.menu-list button svg {
+  margin-top: 2px;
+  color: var(--text-3);
+}
+
+.menu-list button:hover {
+  background: var(--surface-3);
+}
+
+.menu-list small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 1199px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .documents-table .cell-type {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card .stat-icon {
+    display: none;
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .progress-card {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .progress-card progress {
+    flex-basis: 100%;
+  }
+
+  .registry-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .registry-toolbar .segmented {
+    width: 100%;
+  }
+
+  .registry-toolbar .segmented button {
+    flex: 1 0 auto;
+    padding: 0 8px;
+  }
+
+  .registry-filters {
+    flex-wrap: wrap;
+  }
+
+  .registry-filters .search-field {
+    flex-basis: 100%;
+    width: auto;
+  }
+
+  .registry-filters .select-field {
+    flex: 1;
+  }
+
+  .selection-bar {
+    padding: 10px 12px;
+  }
+
+  /* Таблица превращается в список карточек. */
+  .documents-table thead {
+    display: none;
+  }
+
+  .documents-table,
+  .documents-table tbody {
+    display: block;
+  }
+
+  .documents-table tbody tr {
+    display: grid;
+    grid-template-areas:
+      "check document document document"
+      ". status lawyer fields";
+    grid-template-columns: 24px auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .documents-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .documents-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .documents-table .cell-check {
+    grid-area: check;
+    width: auto;
+    padding: 0;
+  }
+
+  .documents-table .cell-document {
+    grid-area: document;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .documents-table .cell-fields {
+    grid-area: fields;
+    justify-self: end;
+  }
+
+  .documents-table .cell-status {
+    grid-area: status;
+  }
+
+  .documents-table .cell-lawyer {
+    grid-area: lawyer;
+  }
+
+  .documents-table .cell-fields .muted,
+  .documents-table .cell-lawyer .muted,
+  .documents-table .cell-open {
+    display: none;
+  }
+
+  .table-footer {
+    padding: 12px;
+  }
+
+  .table-footer .pagination {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+.is-stale {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}

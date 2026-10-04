@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import type { RefObject } from "react";
+import { useEffect, useState } from "react";
+import type { ReactNode, RefObject } from "react";
 import {
   AlertCircle,
   Check,
@@ -9,6 +9,7 @@ import {
   LoaderCircle,
   ScrollText,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { DocumentStatus, DocumentType } from "./types";
 
 export const TYPE_LABELS: Record<string, string> = {
@@ -75,6 +76,7 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 export const fieldLabel = (column: string) => FIELD_LABELS[column] || column;
+
 export const prettyDate = (date?: string) => {
   if (!date) return "—";
   const parsed = new Date(date);
@@ -86,25 +88,45 @@ export const prettyDate = (date?: string) => {
     minute: "2-digit",
   });
 };
+
 export const prettyNumber = (value: number) => value.toLocaleString("ru-RU");
-export const percent = (value: number) =>
-  `${Math.round(value <= 1 ? value * 100 : value)}%`;
+
 export const messageOf = (error: unknown) =>
   error instanceof Error
     ? error.message
     : "Произошла ошибка. Попробуйте ещё раз.";
 
+export const shortFilename = (filename: string) =>
+  filename.split("/").at(-1) || filename;
+
+export const isXml = (filename: string) =>
+  filename.toLowerCase().endsWith(".xml");
+
+/** Значение, которое обновляется только после паузы во вводе. */
+export function useDebouncedValue<T>(value: T, delay = 250) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebounced(value), delay);
+    return () => window.clearTimeout(timer);
+  }, [value, delay]);
+  return debounced;
+}
+
+const STATUS_OPTIONS: Record<
+  DocumentStatus,
+  { label: string; Icon: LucideIcon }
+> = {
+  ready: { label: "Готово", Icon: Check },
+  review: { label: "На проверку", Icon: AlertCircle },
+  processing: { label: "Обработка", Icon: LoaderCircle },
+  queued: { label: "В очереди", Icon: Clock3 },
+  error: { label: "Ошибка", Icon: AlertCircle },
+};
+
 export function StatusBadge({ status }: { status: DocumentStatus }) {
-  const options = {
-    ready: { label: "Готово", Icon: Check },
-    review: { label: "На проверку", Icon: AlertCircle },
-    processing: { label: "Обработка", Icon: LoaderCircle },
-    queued: { label: "В очереди", Icon: Clock3 },
-    error: { label: "Ошибка", Icon: AlertCircle },
-  };
-  const { label, Icon } = options[status] || options.queued;
+  const { label, Icon } = STATUS_OPTIONS[status] || STATUS_OPTIONS.queued;
   return (
-    <span className={`status-badge status-${status}`}>
+    <span className={`badge badge-${status}`}>
       <Icon size={12} className={status === "processing" ? "spin" : ""} />
       {label}
     </span>
@@ -118,25 +140,43 @@ export function FileIcon({
   filename: string;
   type?: string;
 }) {
-  const xml = filename.toLowerCase().endsWith(".xml");
   const writ = ["writ", "enforcement_writ", "execution_writ"].includes(
     type || "",
   );
-  const fssp = ["fssp", "fssp_order"].includes(type || "");
+  const fssp = ["fssp", "fssp_order"].includes(type || "") || isXml(filename);
   const Icon = fssp ? Landmark : writ ? ScrollText : FileText;
+  const tone = fssp ? "fssp" : writ ? "writ" : "court";
   return (
-    <span
-      className={`file-icon ${fssp ? "fssp" : writ ? "writ" : xml ? "xml" : ""}`}
-    >
-      <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+    <span className={`file-icon file-icon-${tone}`}>
+      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
     </span>
+  );
+}
+
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="page-header">
+      <div className="page-header-text">
+        <h1>{title}</h1>
+        {description && <p>{description}</p>}
+      </div>
+      {actions && <div className="page-header-actions">{actions}</div>}
+    </header>
   );
 }
 
 export function Loading({ label = "Загружаем данные…" }: { label?: string }) {
   return (
-    <div className="loading">
-      <LoaderCircle size={23} className="spin" />
+    <div className="loading" role="status">
+      <LoaderCircle size={22} className="spin" />
       <span>{label}</span>
     </div>
   );
@@ -147,21 +187,22 @@ export function Empty({
   title,
   children,
 }: {
-  icon?: typeof FileText;
+  icon?: LucideIcon;
   title: string;
-  children: React.ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className="empty-state">
-      <div className="empty-icon">
-        <Icon size={31} strokeWidth={1.35} />
-      </div>
+      <span className="empty-icon">
+        <Icon size={26} strokeWidth={1.6} />
+      </span>
       <h3>{title}</h3>
-      <div className="empty-description">{children}</div>
+      {children && <div className="empty-body">{children}</div>}
     </div>
   );
 }
 
+/** Фокус внутри модального окна, закрытие по Escape и блокировка прокрутки страницы. */
 export function useDialog(
   ref: RefObject<HTMLDivElement | null>,
   onClose: () => void,
