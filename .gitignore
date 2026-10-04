@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .env
 config/*.local.toml
+config/*.local.txt
 *.pyc
 .DS_Store
 data/cache/

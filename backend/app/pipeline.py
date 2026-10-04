@@ -97,7 +97,10 @@ class Worker:
     def dispatch_mail(self, row, result):
         if result.needs_lawyer and self.config.auto_mail:
             try:
-                self.mail.send([row["id"]])
+                if self.mail.queue.thread is None:
+                    self.mail.send([row["id"]])
+                else:
+                    self.mail.queue.enqueue(row["id"])
             except Exception as exc:
                 log.warning("Mail dispatch failed for %s: %s", row["id"], type(exc).__name__)
 

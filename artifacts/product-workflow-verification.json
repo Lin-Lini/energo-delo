@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-04",
+  "tests_passed": 285,
+  "ruff": "passed",
+  "docker": "healthy",
+  "working_registry_preserved": {
+    "documents": 77,
+    "outbox": 11,
+    "audit": 12,
+    "originals_mail_keys_unchanged": 25
+  },
+  "features": [
+    "durable SMTP queue and bounded safe retry",
+    "legal assignments with revisions, resolution and audit",
+    "confirmed document links and case timeline",
+    "optional named API accounts and role enforcement"
+  ],
+  "scope": "backend only; demo UI has no login or new workflow screens",
+  "limits": [
+    "API tokens are not corporate OIDC",
+    "one shared organization, no per-document read permissions",
+    "one SQLite application instance",
+    "external inbox receipt requires SMTP credentials"
+  ],
+  "full_case": {
+    "materials": {
+      "files": 86,
+      "sha256": "all_match",
+      "templates": "exact_columns",
+      "marker_phrases": 10
+    },
+    "profile": "local",
+    "documents": 76,
+    "pdf_pages": 144,
+    "types": {
+      "court_order": 11,
+      "execution_writ": 12,
+      "fssp": 42,
+      "legal_act": 11
+    },
+    "processing_errors": 0,
+    "xlsx_exact_columns": true,
+    "csv_bom": true,
+    "received_local_smtp": 11,
+    "attachments_equal_originals": 11,
+    "duplicate_import_added": 0,
+    "duplicate_delivery_sent": 0,
+    "scope": "full supplied corpus; isolated registry; real local SMTP; no external email or model calls; field correctness measured separately"
+  }
+}
