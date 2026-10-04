@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { download } from "./api";
 import { Empty, FileIcon, messageOf, prettyDate } from "./ui";
-import type { DocumentSummary, MailItem } from "./types";
+import type { MailItem } from "./types";
 
 function mailStatus(status: string) {
   return (
@@ -31,7 +31,7 @@ function mailStatus(status: string) {
 
 export default function MailView({
   mail,
-  documents,
+  pendingCount,
   busy,
   local,
   onSend,
@@ -39,7 +39,7 @@ export default function MailView({
   notify,
 }: {
   mail: MailItem[];
-  documents: DocumentSummary[];
+  pendingCount: number;
   busy: boolean;
   local: boolean;
   onSend: () => void;
@@ -64,13 +64,13 @@ export default function MailView({
         </div>
         <span className="mode-badge">{local ? "DEMO" : "SMTP"}</span>
       </div>
-      {documents.length > 0 && (
+      {pendingCount > 0 && (
         <section className="pending-mail">
           <div>
             <Scale size={20} />
             <span>
               <strong>Готовы к направлению юристу</strong>
-              <p>{documents.length} документов с фразами-маркерами</p>
+              <p>{pendingCount} документов с фразами-маркерами</p>
             </span>
           </div>
           <button className="button secondary" disabled={busy} onClick={onSend}>

@@ -82,6 +82,25 @@ def validate_result(result: ExtractionResult) -> ExtractionResult:
                 )
             )
             a.status = b.status = "uncertain"
+    total = result.fields.get("IdDebtSum")
+    components = [result.fields[k] for k in ("rub_deb", "rub_peni", "rub_poshlina") if k in result.fields]
+    known = [f for f in components if f.value is not None]
+    if total and total.value is not None and known:
+        amount = sum(Decimal(str(f.value)) for f in known)
+        if amount > Decimal(str(total.value)) + Decimal("0.01"):
+            result.issues.append(
+                Issue(
+                    code="debt_components_exceed_total",
+                    field="IdDebtSum",
+                    message="Компоненты взыскания превышают указанную общую сумму; проверьте источник и назначение сумм.",
+                )
+            )
+            for field in [total, *known]:
+                field.status = "uncertain"
+    if result.model_run:
+        result.model_run["automatic_acceptances"] = sum(
+            f.status == "extracted" and "verified_rule" in f.evidence.method for f in result.fields.values()
+        )
     if any(f.status == "uncertain" for f in result.fields.values()):
         result.issues.append(
             Issue(code="uncertain_fields", message="Есть значения, требующие подтверждения оператором.")

@@ -1,0 +1,49 @@
+{
+  "profile": "local",
+  "worker_processes": 2,
+  "elapsed_seconds": 3.523,
+  "scope": "fresh isolated registry; warm OCR cache; real local SMTP; optional paid API",
+  "overview": {
+    "total": 7,
+    "processed": 6,
+    "review": 1,
+    "lawyer": 1,
+    "pending_lawyer": 0,
+    "errors": 1,
+    "pages": 15,
+    "ocr_pages": 9,
+    "processing": false,
+    "by_type": {
+      "court_order": 1,
+      "execution_writ": 2,
+      "fssp": 2,
+      "legal_act": 1,
+      "unknown": 1
+    },
+    "model": {
+      "provider": "local",
+      "name": "Tesseract + правила и морфология",
+      "available": true,
+      "profile": "local",
+      "configured": true,
+      "check": null
+    },
+    "mail_mode": "local"
+  },
+  "model_runs": [],
+  "model_failures": 0,
+  "duplicate_preserves_count": true,
+  "revision_conflict": 409,
+  "human_review": true,
+  "xlsx_exact_columns": true,
+  "csv_members": 5,
+  "failed_document_present_in_export": true,
+  "mail_count": 1,
+  "attachment_sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+  "repeat_delivery": {
+    "sent": 0,
+    "skipped": 1,
+    "errors": []
+  },
+  "pdf_preview": 200
+}

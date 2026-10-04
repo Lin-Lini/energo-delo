@@ -159,6 +159,16 @@ def evaluate_group(
             actual_field = fields.get(field) or {}
             actual = actual_field.get("value")
             measurements = metric_row(field, expected, actual)
+            if filename not in results:
+                # Failed inference is not a correct abstention on empty reference cells.
+                for key in (
+                    "exact_correct",
+                    "normalized_correct",
+                    "nonempty_correct",
+                    "populated_correct",
+                    "empty_correct",
+                ):
+                    measurements[key] = 0
             counts.update(measurements)
             per_field.setdefault(field, counters()).update(measurements)
             if not measurements["exact_correct"]:
@@ -178,6 +188,7 @@ def evaluate_group(
         per_file.append({"file": filename} | summarize(counts))
     return {
         "documents": len(rows),
+        "inference_missing": sum(row[file_column] not in results for row in rows),
         **summarize(aggregate),
         "per_field": {field: summarize(counts) for field, counts in sorted(per_field.items())},
         "per_file": per_file,
@@ -243,9 +254,15 @@ def evaluate_triage(positive: dict[str, int], negatives: list[str], records: dic
             negative_errors.append(filename)
     precision = ratio(true_positive, true_positive + false_positive)
     recall = ratio(true_positive, true_positive + false_negative)
+    if negative_inference_errors:
+        precision = None  # No complete precision measurement if negatives were skipped.
     return {
         "positive_documents": len(positive),
         "negative_documents": len(negatives),
+        "inference_coverage": ratio(
+            sum(name in records for name in positive) + len(negatives) - len(negative_inference_errors),
+            len(positive) + len(negatives),
+        ),
         "true_positive": true_positive,
         "false_negative": false_negative,
         "false_positive": false_positive,
@@ -254,7 +271,7 @@ def evaluate_triage(positive: dict[str, int], negatives: list[str], records: dic
         "document_recall": recall,
         "document_f1": round(2 * precision * recall / (precision + recall), 6)
         if precision and recall
-        else 0.0,
+        else (None if precision is None or recall is None else 0.0),
         "marker_covered": covered,
         "marker_expected": len(positive),
         "marker_recall": ratio(covered, len(positive)),
@@ -266,17 +283,30 @@ def evaluate_triage(positive: dict[str, int], negatives: list[str], records: dic
 
 
 def run_evaluation(
-    output: Path, results_output: Path, runtime: Path | None = None, cache_dir: Path | None = None
+    output: Path,
+    results_output: Path,
+    runtime: Path | None = None,
+    cache_dir: Path | None = None,
+    model_config: Path | None = None,
+    model_profile: str | None = None,
 ) -> dict:
     corpus = ROOT / "data/raw/courts_anonymized"
     legal = ROOT / "data/legal_acts"
-    config = Settings(
-        model_provider="local",
-        model_name="local-rules",
+    overrides = dict(
         auto_mail=False,
         runtime_dir=runtime or ROOT / "data/runtime-evaluation",
         cache_dir=cache_dir or ROOT / "data/cache",
     )
+    config = (
+        Settings.from_model_config(model_config, model_profile, **overrides)
+        if model_config
+        else Settings(model_provider="local", model_name="local-rules", **overrides)
+    )
+    if config.model_provider != "local":
+        from app.model_client import ModelClient
+
+        if not ModelClient(config).configured:
+            raise ValueError("Модель не настроена: заполните токен и параметры профиля до оценки.")
     # Build the input list from files, not from reference rows. Every supplied
     # supported document is processed before opening the label CSVs.
     inputs = [
@@ -315,6 +345,15 @@ def run_evaluation(
     for group, rows, column in (("ocr", ocr_rows, "Файл"), ("xml", xml_rows, "FileName")):
         groups[group], differences = evaluate_group(rows, records, group, column)
         mismatches.extend(differences)
+    paired_pdf_rows = [row | {"FileName": str(Path(row["FileName"]).with_suffix(".pdf"))} for row in xml_rows]
+    groups["fssp_pdf_paired"], paired_differences = evaluate_group(
+        paired_pdf_rows,
+        records,
+        "fssp_pdf_paired",
+        "FileName",
+    )
+    groups["fssp_pdf_paired"]["reference_origin"] = "paired-XML-labels; not independently annotated PDF gold"
+    mismatches.extend(paired_differences)
     expected_types = {
         row["Файл"]: "court_order" if row["тип документа"].startswith("приказ") else "execution_writ"
         for row in ocr_rows
@@ -337,7 +376,8 @@ def run_evaluation(
     report = {
         "available": True,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "engine": "local-rules",
+        "engine": config.model_name,
+        "model_profile": config.model_profile,
         "source": "open-development-corpus",
         "ratios": "0..1",
         "dataset": {
@@ -349,6 +389,13 @@ def run_evaluation(
             "page_methods": dict(page_methods),
         },
         "inference": {
+            "model_calls": sum(bool(r.get("model_run")) for r in records.values()),
+            "model_failures": sum(
+                (r.get("model_run") or {}).get("status") == "failed" for r in records.values()
+            ),
+            "model_accepted_fields": sum(
+                (r.get("model_run") or {}).get("accepted", 0) for r in records.values()
+            ),
             "succeeded": len(records),
             "failed": len(errors),
             "errors": errors,
@@ -364,10 +411,11 @@ def run_evaluation(
             "Открытый набор использован при разработке: это проверка регрессий, а не независимая оценка обобщения.",
             "Обезличивание, перерисовка текста и JPEG-сжатие изменяют сложность OCR; метрики не переносятся на исходные реальные сканы.",
             "Парные PDF/XML не являются независимыми примерами. Числа классификации считают каждый входной файл отдельно.",
+            "fssp_pdf_paired — дополнительная сверка PDF ФССП с эталоном парного XML, а не независимая разметка PDF. Эти значения не включены в ocr/xml headline-метрики.",
             "Разметка маркеров не исчерпывающая: дополнительные реальные маркеры не считаются ложными срабатываниями.",
             "44 документа основного набора используются как контроль отсутствия десяти маркеров; отрицательная разметка выведена из содержимого и назначения набора.",
             "Пустые ячейки эталона иногда содержат пропущенные значения. Все расхождения сохраняются, эталон не исправляется для повышения метрик.",
-            "Результат локального профиля не является измерением качества GPT, Qwen, Alice AI или моделей Яндекса.",
+            "Качество относится только к указанному engine/profile; при сбоях модели часть результатов получена локальным fallback.",
             "Качество внешней доставки электронной почты проверяется отдельно; оценщик не отправляет письма.",
         ],
     }
@@ -395,9 +443,25 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=ROOT / "artifacts/results.json")
     parser.add_argument("--runtime", type=Path, default=None)
     parser.add_argument("--cache-dir", type=Path, default=None)
+    parser.add_argument("--model-config", type=Path)
+    parser.add_argument("--model-profile")
     args = parser.parse_args()
-    report = run_evaluation(args.output, args.results, args.runtime, args.cache_dir)
-    if report["inference"]["failed"]:
+    if args.model_profile and not args.model_config:
+        parser.error("--model-profile требует --model-config")
+    if args.model_config and (
+        args.output.resolve() == (ROOT / "artifacts/evaluation.json").resolve()
+        or args.results.resolve() == (ROOT / "artifacts/results.json").resolve()
+    ):
+        parser.error("Для сравнения модели укажите отдельные --output и --results, чтобы сохранить baseline.")
+    report = run_evaluation(
+        args.output,
+        args.results,
+        args.runtime,
+        args.cache_dir,
+        args.model_config,
+        args.model_profile,
+    )
+    if report["inference"]["failed"] or report["inference"]["model_failures"]:
         raise SystemExit(1)
 
 

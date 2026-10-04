@@ -1,0 +1,1455 @@
+[
+  {
+    "variant": "model-groups-qwen-medium",
+    "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+    "sha256": "e77706119420543cae2a2022a8cf1b043f11567f1776cab5b4bd75b175cccef2",
+    "elapsed_seconds": 91.0608,
+    "result": {
+      "document_type": "fssp",
+      "table": "xml",
+      "fields": {
+        "FileName": {
+          "value": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+            "locator": "filename",
+            "method": "metadata"
+          }
+        },
+        "DocType": {
+          "value": "O_IP_ACT_REOPEN_CANCEL",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "O_IP_ACT_REOPEN_CANCEL",
+            "locator": "/OIp/DocType",
+            "method": "xml"
+          }
+        },
+        "DocType2": {
+          "value": "Постановление об отказе в возбуждении ИП",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "O_IP_ACT_REOPEN_CANCEL",
+            "locator": "/OIp/DocType",
+            "method": "codebook"
+          }
+        },
+        "DebtorType": {
+          "value": "2",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "2",
+            "locator": "/OIp/DebtorType",
+            "method": "xml"
+          }
+        },
+        "DocDate": {
+          "value": "2033-03-28",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "DocDate: 2033-03-28",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDebtText": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "IdDocNo": {
+          "value": "55MS0088#2-8176/2033#9",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IdDocNo: 55MS0088#2-8176/2033#9",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDocDate": {
+          "value": "2033-03-15",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IdDocDate: 2033-03-15",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDeloNo": {
+          "value": "2-8176/2033",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IdDeloNo: 2-8176/2033",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDeloDate": {
+          "value": "2033-03-15",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IdDeloDate: 2033-03-15",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDebtSum": {
+          "value": 38735.12,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IdDebtSum: 38735.12",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IpNo": {
+          "value": "8557106/32/55006-ИП",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "IpNo: 8557106/32/55006-ИП",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdType": {
+          "value": "4",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "4",
+            "locator": "/OIp/IdType",
+            "method": "xml"
+          }
+        },
+        "DbtrAdr": {
+          "value": "643,644046,55,Район,,Тест,Шаблонщиков ,137а,17к1",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "адрес должника: 643,644046,55,Район,,Тест,Шаблонщиков ,137а,17к1",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "street": {
+          "value": "ул Шаблонщиков",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "г Тест, ул Шаблонщиков , д 137а, кв 17к1",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "dom": {
+          "value": "д 137а",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "ул Шаблонщиков , д 137а, кв 17к1",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "kv": {
+          "value": "кв 17к1",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "д 137а, кв 17к1, дата рождения:",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "DbtrName": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "date_start": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "date_end": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "rub_deb": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "rub_peni": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "rub_poshlina": {
+          "value": 0.0,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "расходы по уплате государственной пошлины в размере 0 (ноль рублей 00 копеек)",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "rub_post": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        }
+      },
+      "issues": [
+        {
+          "code": "model_ungrounded",
+          "message": "Ответ модели для «DbtrName» не подтверждён источником и отклонён.",
+          "field": "DbtrName",
+          "severity": "warning"
+        },
+        {
+          "code": "model_ungrounded",
+          "message": "Ответ модели для «IdDebtText» не подтверждён источником и отклонён.",
+          "field": "IdDebtText",
+          "severity": "warning"
+        },
+        {
+          "code": "uncertain_fields",
+          "message": "Есть значения, требующие подтверждения оператором.",
+          "field": null,
+          "severity": "warning"
+        }
+      ],
+      "markers": [],
+      "needs_lawyer": false,
+      "pages": [
+        {
+          "number": 1,
+          "text": "Id: 82520672634672\nDocType: O_IP_ACT_REOPEN_CANCEL\nDocName: Постановление об отказе в возбуждении исполнительного производства\nBarcode: 865081089/7638\nDivVksp: 55006\nDivName: ОСП по Центральному АО № 2 г.Теста\nDivCity: г. Тест\nDivAdr: 644009, Россия, , , г. Тест, , ул. 12 лет Примеров, 187А, ,\nDocDate: 2033-03-28\nAdjudicationText: Постановление об отказе в возбуждении исполнительного производства выносится, если:\nисполнительный документ в соответствие с законодательством Российской Федерации не подлежит исполнению Федеральной службой судебных приставов (п. 8 ч. 1 ст. 31).\nПредъявленный исполнительный документ в соответствии с законодательством Российской Федерации не подлежит исполнению ФССП России.\nResolutionText: 1. Отказать в возбуждении исполнительного производства на основании исполнительного документа Судебный приказ № 55MS0088#2-8176/2033#9 от 15.03.2033, выданный органом: Судебный участок № 88 в Учебном судебном районе в городе Тесте по делу № 2-8176/2033, вступившему в законную силу 15.03.2033, предмет исполнения: Взыскать с должника Пробцовой Людмилы Михайловны, адрес регистрации: 644046, Пробная Область, г Тест, ул Шаблонщиков , д 137а, кв 17к1, дата рождения: 31.05.1964, уроженца(ки): г. Тест, место работы: отсутствует в пользу  АО \"Тест РТС\", юр. адрес: г Тест, ул Шаблонная,10 , , ИНН: 8016874059, КПП: 863182317, ОКТМО: 87290295662, ОГРН: 8207324743206, БИК: 885087997, р/с: 84914922957058406869 19368 девятнадцать тысяч триста шестьдесят восемь рублей 00 копеек неустойку в размере _, пени в размере _, расходы по уплате государственной пошлины в размере 0 (ноль рублей 00 копеек)      Должник вправе в десятидневный срок со дня получения копии судебного приказа представить возражения относительно его исполнения мировому судье, вынесшему судебный приказ., всего в размере: 38735,12 руб., в отношении должника: Пробцовой Людмилы Михайловны, СНИЛС 89322042503, 31.05.1964 года рождения, адрес должника: 643,644046,55,Район,,Тест,Шаблонщиков ,137а,17к1, в пользу взыскателя: АО \"Тест РТС\", адрес взыскателя: 643,,,,Тест,,Шаблонная,10 ,,, вследствие ч.1 ст.31 Федерального закона от 02.10.2007 № 229-ФЗ «Об исполнительном производстве».\n2. Разъяснить, что в соответствии с частью 3 статьи 31 Федерального закона от 02.10.2007 № 229-ФЗ «Об исполнительном производстве» устранение обстоятельств, предусмотренных пунктами 1 — 4, 7 части 1 указанной статьи, не препятствует повторному направлению (предъявлению) исполнительного документа судебному приставу-исполнителю в порядке, установленном указанным Федеральным законом.\n3. Копию настоящего постановления направить:\nFioSign: Учебцова Анастасия Владимировна\nOrganSignPostCode: 06-08\nOrganSignPost: Ведущий судебный пристав-исполнитель\nIsOrder: false\nDebtorType: 2\nDbtrName: Пробцова Людмила Михайловна\nDbtrAdr: 643,644046,55,Район,,Тест,Шаблонщиков ,137а,17к1\nidDbtrBorn: 1964-05-31\nIdDbtrBornadr: г. Тест\nDbtrInn: 850081810955\nIdDbtrSNILS: 89322042503\nIdDbtrUIP: 8196030610889988066195\nIdCourtName: Судебный участок № 88 в Учебном судебном районе в городе Тесте\nIdCourtAdr: 643,644070,,,,Тест-070,Ул Пробная,73,\nIdCourt: 2400400\nIpRisepristName: Учебцова Анастасия Владимировна\nSpi: Учебцова Анастасия Владимировна\nIpNo: 8557106/32/55006-ИП\nIpId: 84000166984269\nIpRestOthersum: 38735.12\nIdType: 4\nIdDocNo: 55MS0088#2-8176/2033#9\nIdDocDate: 2033-03-15\nIdDeloNo: 2-8176/2033\nIdDeloDate: 2033-03-15\nIdDebtCls: 1060000\nIdDebtSum: 38735.12\nDebtsumCurrencyCode: 643\nTotalArrestDebtSum: 38735.12\nIdDebtText: Взыскать с должника Пробцовой Людмилы Михайловны, адрес регистрации: 644046, Пробная Область, г Тест, ул Шаблонщиков , д 137а, кв 17к1, дата рождения: 31.05.1964, уроженца(ки): г. Тест, место работы: отсутствует в пользу  АО \"Тест РТС\", юр. адрес: г Тест, ул Шаблонная,10 , , ИНН: 8016874059, КПП: 863182317, ОКТМО: 87290295662, ОГРН: 8207324743206, БИК: 885087997, р/с: 84914922957058406869 19368 девятнадцать тысяч триста шестьдесят восемь рублей 00 копеек неустойку в размере _, пени в размере _, расходы по уплате государственной пошлины в размере 0 (ноль рублей 00 копеек)      Должник вправе в десятидневный срок со дня получения копии судебного приказа представить возражения относительно его исполнения мировому судье, вынесшему судебный приказ.\nIdCrdrName: АО \"Тест РТС\"\nIdCrdrAdr: 643,,,,Тест,,Шаблонная,10 ,,\nIDExternalKey: 55MS0088#2-8176/2033#9",
+          "method": "xml",
+          "confidence": null
+        }
+      ],
+      "engine": "experiment:model-groups:qwen/qwen3.6-35b-a3b",
+      "model_run": {
+        "status": "completed",
+        "sub_runs": [
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "2991f3455aeb8675cb1d83e130b429f1e89f2c4d7742949200062a8d45d53a81",
+            "context_sha256": "fdb381acb489c732c1fd48e06d1d0f59b0998cd8d5868cb366406df31cbfdd4e",
+            "context_chars": 4342,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 22108,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 2889,
+              "completion_tokens": 4273,
+              "total_tokens": 7162
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 4,
+            "rejected": 1,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "DbtrAdr",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "street",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "dom",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "kv",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "487acc5a64510287475bb43e1e2de4ecc717b6402f67ca68990bae32a5f296a5",
+            "context_sha256": "7c4d195633fd98f5cd2c2e28f5778e4fc62e0c0aa8b7d7ed54b70b3997497564",
+            "context_chars": 4342,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 24638,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3032,
+              "completion_tokens": 2992,
+              "total_tokens": 6024
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 6,
+            "rejected": 0,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "DocDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDocNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDocDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDeloNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDeloDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IpNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "de4d02546f9a8e777d8a25d7b5e9842cab1973a352be35f540da246138da9c90",
+            "context_sha256": "c9b7b1719a0fc29f47163b942e66f394c4c4dd20fc95b378ae11f8fcf723b685",
+            "context_chars": 4342,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 44274,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3225,
+              "completion_tokens": 7851,
+              "total_tokens": 11076
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 2,
+            "rejected": 1,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "IdDebtSum",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "rub_poshlina",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          }
+        ],
+        "architecture": "model_groups"
+      }
+    }
+  },
+  {
+    "variant": "model-groups-qwen-medium",
+    "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf",
+    "sha256": "15de21e35c5d99c7caab56796219b7dcb147ee9b3f82f9bdffa2214fb628667c",
+    "elapsed_seconds": 130.6148,
+    "result": {
+      "document_type": "fssp",
+      "table": "xml",
+      "fields": {
+        "FileName": {
+          "value": "fssp/O_IP_ACT_RETURN/fssp_018.pdf",
+          "confidence": 1.0,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "fssp/O_IP_ACT_RETURN/fssp_018.pdf",
+            "locator": "filename",
+            "method": "metadata"
+          }
+        },
+        "DocType": {
+          "value": "O_IP_ACT_RETURN",
+          "confidence": 0.91,
+          "status": "extracted",
+          "evidence": {
+            "page": 2,
+            "quote": "Вид документа: O_IP_ACT_RETURN",
+            "locator": null,
+            "method": "pdf-rule"
+          }
+        },
+        "DocType2": {
+          "value": "Постановление об окончании и возвращении ИД",
+          "confidence": 0.91,
+          "status": "extracted",
+          "evidence": {
+            "page": 2,
+            "quote": "Вид документа: O_IP_ACT_RETURN",
+            "locator": null,
+            "method": "pdf-rule"
+          }
+        },
+        "DebtorType": {
+          "value": "2",
+          "confidence": 0.95,
+          "status": "extracted",
+          "evidence": {
+            "page": 1,
+            "quote": "тип должника: физическое лицо",
+            "locator": null,
+            "method": "pdf-rule"
+          }
+        },
+        "DocDate": {
+          "value": "2032-05-14",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "Постановление об окончании и возвращении ИД взыскателю\n\n14.05.2032                                                                               г.Тест",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDebtText": {
+          "value": "Проверова Алёна Филипповна",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "в отношении должника (тип должника: физическое лицо): Проверова Алёна Филипповна",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDocNo": {
+          "value": "№2-8311-79/2028",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "исполнительного документа судебный приказ (4) №2-8311-79/2028 от 10.06.2028",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDocDate": {
+          "value": "2028-06-10",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "судебный приказ (4) №2-8311-79/2028 от 10.06.2028",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDeloNo": {
+          "value": "№2-8311-79/2028",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "по делу №2-8311-79/2028, вступившему в\nзаконную силу 10.06.2028",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDeloDate": {
+          "value": "2028-06-10",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "вступившему в\nзаконную силу 10.06.2028",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdDebtSum": {
+          "value": 22075.44,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "Сумма долга: 22075.44 р.",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IpNo": {
+          "value": "№845654/32/55005-ИП",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "материалы исполнительного производства №845654/32/55005-ИП от 28.01.2032",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "IdType": {
+          "value": "4",
+          "confidence": 0.91,
+          "status": "extracted",
+          "evidence": {
+            "page": 1,
+            "quote": "исполнительного документа судебный приказ (4)",
+            "locator": null,
+            "method": "pdf-rule"
+          }
+        },
+        "DbtrAdr": {
+          "value": "644043, Россия, Пробная обл., , г. Тест, , ул. Учебный Путь, д. 26 А,  , кв. 65",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "адрес должника: 644043, Россия, Пробная обл., , г. Тест, , ул. Учебный Путь, д. 26 А,  , кв. 65",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "street": {
+          "value": "ул. Учебный Путь",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "ул. Учебный Путь, д. 26 А,  , кв. 65",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "dom": {
+          "value": "д. 26 А",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "д. 26 А,  , кв. 65",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "kv": {
+          "value": "кв. 65",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "кв. 65",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "DbtrName": {
+          "value": "Проверова Алёна Филипповна",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "в отношении должника (тип должника: физическое лицо): Проверова Алёна Филипповна, ИНН 804768009641",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "date_start": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "date_end": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "rub_deb": {
+          "value": 22075.44,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "Остаток основного долга: 22075.44 р.",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "rub_peni": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "rub_poshlina": {
+          "value": 22075.44,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "расходы по госпошлине в размере: 22075.44 р.",
+            "locator": null,
+            "method": "llm"
+          }
+        },
+        "rub_post": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        }
+      },
+      "issues": [
+        {
+          "code": "model_semantic_mismatch",
+          "message": "Цитата не подтверждает назначение поля «rub_peni»; кандидат отклонён.",
+          "field": "rub_peni",
+          "severity": "warning"
+        },
+        {
+          "code": "uncertain_fields",
+          "message": "Есть значения, требующие подтверждения оператором.",
+          "field": null,
+          "severity": "warning"
+        }
+      ],
+      "markers": [],
+      "needs_lawyer": false,
+      "pages": [
+        {
+          "number": 1,
+          "text": "Главное управление Федеральной службы судебных приставов по\n                         Пробной области\n          Отдел судебных         ЦАО №1 г.Теста\n                      ул. Затонская 1-я, 17, г.Тест, Россия,\n                от 14.05.2032№55005/25/28060 Тел. +7(3812)97-67-00\n  Для участия в исполнительном производстве воспользуйтесь сервисом https://www.gosuslugi.ru\n\n  Номер телефона группы телефонного обслуживания указан на официальном сайте ФССП России https://fssp.gov.ru\n                                                                                                          Получатель: АО \"Тест РТС\"\n\n                          Постановление об окончании и возвращении ИД взыскателю\n\n14.05.2032                                                                               г.Тест\n\n     Судебный пристав-исполнитель ОСП по Центральному АО №1 г. Теста (Код по ВКСП: 55005), адрес\nподразделения: 644033, Россия,  ,  , г. Тест,  , ул. Затонская 1-я, 17,  ,  , Разметова Алиса Прохоровна, рассмотрев\nматериалы исполнительного производства №845654/32/55005-ИП от 28.01.2032, возбужденного Разметова Алиса\nПрохоровна на основании исполнительного документа судебный приказ (4) №2-8311-79/2028 от 10.06.2028, выданный\nорганом: Судебный участок №79 в Первомайском судебном районе в городе Тесте (Код по ОКОГУ 2400400; Адрес:\n644033, Россия, Пробная обл.,  , г. Тест, , ул. 1-я Затонская, д. 24, ,) по делу №2-8311-79/2028, вступившему в\nзаконную силу 10.06.2028, предмет исполнения: Задолженность по оплате за потребленную тепловую энергию,\nрасходы по госпошлине в размере: 22075.44 р. в валюте по ОКВ: 643, в отношении должника (тип должника:\nфизическое лицо): Проверова Алёна Филипповна, ИНН 804768009641, м.р.  ,  , Пробная обл.,  , г. Тест,  ,  ,  ,  ,, СНИЛС\n84501671186, УИП 8161457490346391435020, адрес должника: 644043, Россия, Пробная обл., , г. Тест, , ул. Учебный\nПуть, д. 26 А,  , кв. 65, в пользу взыскателя: АО \"Тест РТС\", адрес взыскателя: 644037, Россия,  ,  , г. Тест, , ул.\nШаблонная, д. 10, ,,\n\n                                  УСТАНОВИЛ:\n     По состоянию на 14.05.2032 задолженность по исполнительному производству составляет (код валюты суммы\nвзыскания по ОКВ: 643)\n     Сумма долга: 22075.44 р.\n      Остаток основного долга: 22075.44 р.\n      Остаток неосновного долга: 0 р.\n      Сумма, взысканная по ИП на момент завершения ИП: 0 р.\n     По исполнительному документу, по которому взыскание не производилось или произведено частично,\nвзыскатель  извещается  о  невозможности  взыскания  путем  направления  постановления  об  окончании\nисполнительного производства и о возвращении взыскателю исполнительного документа в связи с тем, что у\nдолжника отсутствует имущество, на которое может быть обращено взыскание, и все принятые судебным приставом-\nисполнителем допустимые законом меры по отысканию его имущества оказались безрезультатными.\n      Руководствуясь: ст. 6, ст. 14, п. 4 ч. 1 ст. 46, ч. 1 ст. 46, п. 3 ч. 1 ст. 47, ч. 1 ст. 47 ФЗ от 02.10.2007 №229-ФЗ\n«Об исполнительном производстве»\n\n                                 ПОСТАНОВИЛ:\n\n        1. Исполнительное производство №845654/32/55005-ИП окончить.\n\n        2. Известить взыскателя о невозможности взыскания по исполнительному документу, по которому взыскание\nне производилось или произведено частично, путем направления постановления об окончании исполнительного\nпроизводства и о возвращении взыскателю исполнительного документа.\n\n        3. Возвратить исполнительный документ Судебный приказ №2-8311-79/2028 от 10.06.2028, выданный\nорганом: Судебный участок №79 в Первомайском судебном районе в городе Тесте по делу №2-8311-79/2028,\nвступившему в законную силу 10.06.2028, предмет исполнения: Задолженность по оплате за потребленную\nтепловую энергию, расходы по госпошлине в размере: 22075,44 руб., в отношении должника: Проверовой Алёны\nФилипповны, СНИЛС 84501671186, адрес должника: ул. Учебный Путь, д. 26 А, кв. 65, г. Тест, Пробная обл., Россия,\n644043, в пользу взыскателя: АО \"Тест РТС\", адрес взыскателя: ул. Шаблонная, д. 10, г. Тест, Россия, 644037\nвзыскателю АО \"Тест РТС\", адрес взыскателя: 644037, Россия, , , г. Тест, , ул. Шаблонная, д. 10, ,.\n\n        4. Отменить все назначенные меры принудительного исполнения, а также установленные для должника\nограничения.\n\n        5. Уведомить взыскателя, что в соответствии с частью 4 статьи 46 Федерального закона от 02.10.2007 №229-\nФЗ «Об исполнительном производстве», извещение взыскателя о невозможности взыскания по исполнительному\nдокументу не является препятствием для повторного предъявления исполнительного документа к исполнению в\nпределах срока, установленного статьей 21 Федерального закона от 02.10.2007 №229-ФЗ «Об исполнительном\nпроизводстве».\n\n       6.  Уведомить  взыскателя,  что  в  случае  извещения  взыскателя  о  невозможности  взыскания  по\nисполнительному документу в соответствии с пунктом 4 части 1 статьи 46 Федерального закона от 02.10.2007 №229-\nФЗ «Об исполнительном производстве» взыскатель вправе повторно предъявить для исполнения исполнительные\nдокументы, указанные в частях  1,  3, 4 и 7 статьи 21 Федерального закона от 02.10.2007 №229-ФЗ «Об\nисполнительном производстве» не ранее шести месяцев  со дня вынесения постановления об окончании\nисполнительного производства и о возвращении взыскателю исполнительного документа, а другие исполнительные\nдокументы не ранее двух месяцев либо до истечения указанного срока в случае предъявления взыскателем\nинформации об изменении имущественного положения должника.\n\n        7. Копии постановления направить:",
+          "method": "text",
+          "confidence": 1.0
+        },
+        {
+          "number": 2,
+          "text": "АО \"Тест РТС\", адрес: 644037, Россия, , , г. Тест, , ул. Шаблонная, д. 10, , ( почтовый адрес для доставки\nна бумажном носителе)\n    АО \"Тест РТС\", адрес: 8016874059 (страховой номер индивидуального лицевого счета (далее - СНИЛС) или\nиной идентификатор для доставки посредством Единого портала государственных и муниципальных услуг)\n     Судебный участок №79 в Первомайском судебном районе в городе Тесте, адрес: 644033, Россия, Пробная\nобл., , г. Тест, , ул. 1-я Затонская, д. 24, , ( почтовый адрес для доставки на бумажном носителе)\n      Проверова Алёна Филипповна, адрес: 84501671186 (страховой номер индивидуального лицевого счета (далее -\nСНИЛС) или иной идентификатор для доставки посредством Единого портала государственных и муниципальных\nуслуг)\n\n     Порядок  обжалования  (ФЗ229_СТ121_СТ122),  Постановление  может  быть  обжаловано  в  порядке\nподчиненности вышестоящему должностному лицу службы судебных приставов или оспорено  в суде  в\nдесятидневный срок (ст. 121, ст. 122 ФЗ от 02.10.2007 №229-ФЗ «Об исполнительном производстве»)\nСудебный пристав-исполнитель                                                      Разметова Алиса Прохоровна\nстарший лейтенант внутренней службы\n\n\n\n\n\nВид документа: O_IP_ACT_RETURN, Идентификатор: 80359664893473\nИдентификатор ИП: 80668959378024\nНомер ИП: 845654/32/55005-ИП\nДолжностное лицо, ведущее ИП: Судебный пристав-исполнитель (07-05), Разметова Алиса Прохоровна\nФормат: http://www.fssp.gov.ru/namespace/order_fssp/2022/1",
+          "method": "text",
+          "confidence": 1.0
+        }
+      ],
+      "engine": "experiment:model-groups:qwen/qwen3.6-35b-a3b",
+      "model_run": {
+        "status": "completed",
+        "sub_runs": [
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "2991f3455aeb8675cb1d83e130b429f1e89f2c4d7742949200062a8d45d53a81",
+            "context_sha256": "534dd4e666e948c7f1e0dc53eae9c423e3a42c07db812fe6d3f666718a575c7b",
+            "context_chars": 7012,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 41363,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3670,
+              "completion_tokens": 4848,
+              "total_tokens": 8518
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 5,
+            "rejected": 0,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "DbtrAdr",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "street",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "dom",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "kv",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "DbtrName",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "487acc5a64510287475bb43e1e2de4ecc717b6402f67ca68990bae32a5f296a5",
+            "context_sha256": "bae161bbc903e8bc6783e17a0f956c3ada6f635dd06d1a9464e556e64d1aa016",
+            "context_chars": 7012,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 38286,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3766,
+              "completion_tokens": 4828,
+              "total_tokens": 8594
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 6,
+            "rejected": 0,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "DocDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDocNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDocDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDeloNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDeloDate",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IpNo",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "de4d02546f9a8e777d8a25d7b5e9842cab1973a352be35f540da246138da9c90",
+            "context_sha256": "7c2802d678afece39527827047b07d3d97b2963128f9544136852b9943283670",
+            "context_chars": 7012,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 50937,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 4004,
+              "completion_tokens": 4870,
+              "total_tokens": 8874
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 4,
+            "rejected": 1,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "IdDebtText",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "IdDebtSum",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "rub_deb",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "rub_poshlina",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          }
+        ],
+        "architecture": "model_groups"
+      }
+    }
+  },
+  {
+    "variant": "model-groups-qwen-medium",
+    "file": "ocr/writs_scan/ocr_015.pdf",
+    "sha256": "9f622e0e2d0853b74d09b7028145b421e999415722b3be4706e81321ab5bb58c",
+    "elapsed_seconds": 195.4209,
+    "result": {
+      "document_type": "execution_writ",
+      "table": "ocr",
+      "fields": {
+        "тип документа": {
+          "value": "ИЛ",
+          "confidence": 0.819,
+          "status": "extracted",
+          "evidence": {
+            "page": 1,
+            "quote": "——Щщ р ИСПОЛНИТЕЛЬНЫЙ ЛИСТ Дело № ЕВ 09.12.2020 Мировой судья судебного участка № 43 Макетного АО г. Теста Провернова B.",
+            "locator": null,
+            "method": "ocr+rule"
+          }
+        },
+        "Файл": {
+          "value": "ocr/writs_scan/ocr_015.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "ocr/writs_scan/ocr_015.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        },
+        "улица": {
+          "value": "ул. Примерная",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 5,
+            "quote": "Прож.: г. Тест, ул. Примерная, 24-172",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "дом": {
+          "value": "24",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 5,
+            "quote": "Прож.: г. Тест, ул. Примерная, 24-172",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "кв": {
+          "value": "172",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 5,
+            "quote": "Прож.: г. Тест, ул. Примерная, 24-172",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "фамилия": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "имя": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "отчетство": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "фио": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "дата рождения": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "паспорт": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "снилс": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "инн": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "дело_номер": {
+          "value": "2-85418/2020",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "2-85418/2020",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "дело_дата": {
+          "value": "2020-12-09",
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 1,
+            "quote": "Дело № 09.12.2020",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "период_дз_начало": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "период_дз_оконч": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "дз_осн": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "дз_пени": {
+          "value": 28803.04,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 3,
+            "quote": "пени в размере 28803.04 руб.",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "дз_пошлина": {
+          "value": 114.28,
+          "confidence": 0.7,
+          "status": "uncertain",
+          "evidence": {
+            "page": 3,
+            "quote": "расходы по уплате государственной пошлины по 114.28 руб.",
+            "locator": null,
+            "method": "ocr+llm"
+          }
+        },
+        "соответчики_кол-во": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        },
+        "соответчики_фио": {
+          "value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "evidence": {
+            "page": null,
+            "quote": "",
+            "locator": null,
+            "method": "rule"
+          }
+        }
+      },
+      "issues": [
+        {
+          "code": "model_unavailable",
+          "message": "Модель недоступна или вернула неверный JSON. Локальное извлечение сохранено.",
+          "field": null,
+          "severity": "warning"
+        },
+        {
+          "code": "model_invalid_value",
+          "message": "Кандидат модели для «период_дз_начало» отклонён проверкой формата.",
+          "field": "период_дз_начало",
+          "severity": "warning"
+        },
+        {
+          "code": "model_invalid_value",
+          "message": "Кандидат модели для «период_дз_оконч» отклонён проверкой формата.",
+          "field": "период_дз_оконч",
+          "severity": "warning"
+        },
+        {
+          "code": "model_semantic_mismatch",
+          "message": "Цитата не подтверждает назначение поля «дз_осн»; кандидат отклонён.",
+          "field": "дз_осн",
+          "severity": "warning"
+        },
+        {
+          "code": "model_ungrounded",
+          "message": "Ответ модели для «соответчики_кол-во» не подтверждён источником и отклонён.",
+          "field": "соответчики_кол-во",
+          "severity": "warning"
+        },
+        {
+          "code": "model_ungrounded",
+          "message": "Ответ модели для «соответчики_фио» не подтверждён источником и отклонён.",
+          "field": "соответчики_фио",
+          "severity": "warning"
+        },
+        {
+          "code": "uncertain_fields",
+          "message": "Есть значения, требующие подтверждения оператором.",
+          "field": null,
+          "severity": "warning"
+        }
+      ],
+      "markers": [],
+      "needs_lawyer": false,
+      "pages": [
+        {
+          "number": 1,
+          "text": "——Щщ\nр\nИСПОЛНИТЕЛЬНЫЙ ЛИСТ\nДело № ЕВ 09.12.2020\nМировой судья судебного участка № 43 Макетного АО г. Теста Провернова B.IL..\nг. Тест, ул. Условная, 57, корп. 1.\n‘наименование и место нахождения. иностраниого суда, третейского суда или ‘междбународноь мире\nГражданское дело по иску ОАО \"ТГК-11\" в лице Тестского ‘филиала к\nрассмотрев __Форматниковой Людмиле Даниловне, Форматникову Ивану Арсеньевичу,\nФорматникову Борису Кирилловичу, Форматниковой Василисе Сергеевне,\nВариантникову Алексею Матвеевичу, Замерновой Анастасии Николаевне,\nПримерновой Арине Степановне о взыскании задолженности за\nпотребленную тепловую энергию.\nрешил (определил, постановил). т\n\n[Повторное OCR верхней части страницы]\n| .\nЯ\nА ОР\nИСПОЛНИТЕЛЬНЫЙ ЛИСТ\n2-85418/2020\nДело № 09.12.2020\nМировой судья судебного участка № 43 Макетного АО г. Теста Провернова В.П..\nг. Тест, ул. Условная, 57, корп. 1.\n‘начменов ме x ee Fe NEGO Areduurnes — a, к\nBig 3 ание и место нахождения иностранного суда, третейского суда ила т р ИВ\n_ Гражданское дело по иску ОАО \"ТГК-11\" в лице Гестского филиала к\nрассмотрев __Форматниковой Людмиле Даниловне, Форматникову Ивану Арсеньевичу,\nMannratriuurarny Ranney Килитлппортлахг СФопллолтилкороя Rarinire (С‘епгеерпе",
+          "method": "ocr",
+          "confidence": 0.819
+        },
+        {
+          "number": 2,
+          "text": "и\nВИ\ni Th iy\nsnl\nii\nake\n= -",
+          "method": "ocr",
+          "confidence": 0.352
+        },
+        {
+          "number": 3,
+          "text": "Взыскать солидарно с Форматниковой Людмилы Даниловны, Форматникова Ивана\nАрсеньевича, Форматникова Бориса Кирилловича, Форматниковой Василисы Сергеевны,\nВариантникова Алексея Матвеевича, Замерновой Анастасии Николаевны, Примерновой\nАрины Степановны в пользу ОАО \"ТГК-11\" в лице Тестского филиала задолженность за\nтепловую энергию за период с 02.02.2017 по 04.05.2020 в размере 71196.96 руб., пени в\nразмере 28803.04 руб.\nВзыскать с Форматниковой Людмилы Даниловны, Форматникова Ивана Арсеньевича,\nФорматникова Бориса Кирилловича, Форматниковой Василисы Сергеевны,\nВариантникова Алексея Матвеевича, Замерновой Анастасии Николаевны, Примерновой\nАрины Степановны в пользу ОАО \"ТГК-11\" в лице Тестского филиала расходы по уплате\nгосударственной пошлины по 114.28 руб. с каждого.",
+          "method": "ocr",
+          "confidence": 0.935
+        },
+        {
+          "number": 4,
+          "text": "зы ee et Be et Oe Oe OY\nuke Rie he HHH written",
+          "method": "ocr",
+          "confidence": 0.151
+        },
+        {
+          "number": 5,
+          "text": "oust акт\n26 января 2021 года ра eqnOKAylo-Cuay. (Число, месяц, 200)\na либо 26 января 2021 года пь нужное)\nИсполнительный лист выдан\n(исло, «года\nСрок предъявления исполнительного листа к исполнению\nВзыскате тн\nОАО \"ТТК-П1\", г. Тест, ул. Шаблонная, 10 место жительства или место пребывания;\nИНН 8922123887 arene\nции, субъекта Российской Федерации\nДата гос. регистрации 28.12.2012 г. о\nФорматникова Людмила Даниловна, 17.05.1992 г.р.\nУрож.: г. Теста\nПрож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nФорматников Иван Арсеньевич, 01.12.1995 г.р.\nУрож.: г. Теста\nПрож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nФорматников Борис Кириллович, 20.01.1990 г.р.\nУрож.: г. Теста\nПрож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nФорматникова Василиса Сергеевна, 21.05.1958 г.р.\nYpox.: г. Теста\nа Прож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\n`Вариантников Алексей Матвеевич, дата рождения неразборчива\nos ‹Урож.: г. Теста “\nПрож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nЗамернова Анастасия Николаевна, 11.10.1988 г.р.\nYpox.: г. Tecra\n| Прож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nПримернова Арина Степановна, 28.12.1990 г.р.\nУрож.: г. Теста\nПрож.: г. Тест, ул. Примерная, 24-172\nМесто работы не установлено.\nания,\n>",
+          "method": "ocr",
+          "confidence": 0.866
+        },
+        {
+          "number": 6,
+          "text": "ИА ар",
+          "method": "ocr",
+          "confidence": 0.355
+        },
+        {
+          "number": 7,
+          "text": "‘sy\n%\n7 Отметки судебного пристава-исполнителя (налогового органа, банка, кредитной и\nleh организации, государственного органа) о перечислении сумм либо передаче\naa ‘имущества взыскателю, исполнении требований неимущественного характера либо полном\nили частичном неисполнении требований о взыскании денежных средств, требований\nнеимущественного характера, возвращении исполнительного листа взыскателю, сведения\nо приостановлении, отсрочке, рассрочке исполнения судебного о ee а =<\nМ. П.\nОтметка судебного пристава-исполнителя (налогового органа, банка, кредитной и\nиной организации, государственного органа) о возвращении исполнительного листа в суд\nс указанием причин и оснований возврата т > ЕРРЬЯ и OES\n«_» 20 г. Судебный пристав-исполнитель\n(должностное лицо налогового органа, банка, кредитной\nи иной организации, государственного органа)",
+          "method": "ocr",
+          "confidence": 0.825
+        },
+        {
+          "number": 8,
+          "text": "",
+          "method": "ocr",
+          "confidence": 0.0
+        }
+      ],
+      "engine": "experiment:model-groups:qwen/qwen3.6-35b-a3b",
+      "model_run": {
+        "status": "failed",
+        "sub_runs": [
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "failed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "c53d2dead624423c893b49e3e5169e16b25b1391c9c01f76493da8e8dc34531f",
+            "context_sha256": "fd3c2cbe69123052869b354336e7705e5c1cc7ebd5cc134c9f83e4a570e8dde0",
+            "context_chars": 4231,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "error": "timeout"
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "033d31f26a77996944cbc0bc4d628568d1cb2ce400dcd1b716de7e8ef8311cd8",
+            "context_sha256": "ef915511f6d21226d3fcaf91e30d3ee1db93d5a9b8f8aee60aaa6993d8282864",
+            "context_chars": 4231,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 56249,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3039,
+              "completion_tokens": 10016,
+              "total_tokens": 13055
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 5,
+            "rejected": 0,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "улица",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "дом",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "кв",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "дело_номер",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "дело_дата",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          },
+          {
+            "profile": "proxy-qwen",
+            "model": "qwen/qwen3.6-35b-a3b",
+            "status": "completed",
+            "schema_version": "1.2",
+            "validator_version": "acceptance/1.3",
+            "prompt_version": "extraction/qwen/1.3/experiment-qwen",
+            "prompt_sha256": "f3c0c3ad8a4d9d4c2bad44d41b5c8f1eea1ce343b8b9af8e92da70edf63a0166",
+            "context_sha256": "9fe200cc2ee84547352f2cd38f18b141f4723a487c17c9bb95f88323273215d2",
+            "context_chars": 4231,
+            "context_coverage": {
+              "complete": true,
+              "included_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "omitted_pages": [],
+              "partial_pages": []
+            },
+            "latency_ms": 19092,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 3355,
+              "completion_tokens": 6792,
+              "total_tokens": 10147
+            },
+            "reported_model": "qwen/qwen3.6-35b-a3b",
+            "accepted": 2,
+            "rejected": 5,
+            "automatic_acceptances": 0,
+            "decisions": [
+              {
+                "field": "дз_пени",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              },
+              {
+                "field": "дз_пошлина",
+                "automatic": false,
+                "reason": "needs_semantic_review"
+              }
+            ]
+          }
+        ],
+        "architecture": "model_groups"
+      }
+    }
+  }
+]

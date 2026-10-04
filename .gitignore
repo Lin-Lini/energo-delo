@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+config/*.local.toml
 *.pyc
 .DS_Store
 data/cache/
@@ -15,3 +16,6 @@ tmp/
 output/playwright/*.zip
 *.tsbuildinfo
 output/energo-delo-submission.zip
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root

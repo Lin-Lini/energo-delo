@@ -6,11 +6,13 @@ data/cache
 data/runtime
 artifacts
 .env
+config/*.local.toml
 **/__pycache__
 .pytest_cache
 .ruff_cache
 .playwright-cli
 docs
+graphify-out
 output
 tmp
 **/*.tsbuildinfo

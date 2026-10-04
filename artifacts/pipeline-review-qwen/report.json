@@ -1,0 +1,103 @@
+{
+  "profile": "proxy-qwen",
+  "worker_processes": 2,
+  "elapsed_seconds": 38.197,
+  "scope": "fresh isolated registry; warm OCR cache; real local SMTP; optional paid API",
+  "overview": {
+    "total": 7,
+    "processed": 6,
+    "review": 3,
+    "lawyer": 1,
+    "pending_lawyer": 0,
+    "errors": 1,
+    "pages": 15,
+    "ocr_pages": 9,
+    "processing": false,
+    "by_type": {
+      "court_order": 1,
+      "execution_writ": 2,
+      "fssp": 2,
+      "legal_act": 1,
+      "unknown": 1
+    },
+    "model": {
+      "provider": "openai-compatible",
+      "name": "qwen/qwen3.6-35b-a3b",
+      "available": null,
+      "profile": "proxy-qwen",
+      "configured": true,
+      "check": null
+    },
+    "mail_mode": "local"
+  },
+  "model_runs": [
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_sha256": "30280d96496f25ffdec033c4a6ec463208a93da58d2d7682bc1401ebe9f9f549",
+      "context_chars": 7040,
+      "latency_ms": 18441,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 3285,
+        "completion_tokens": 3612,
+        "total_tokens": 6897
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_sha256": "dce2083f4720bbc716e88b8f8d959bdb3d5d1280618c7077ca3cecf7ee3c9c19",
+      "context_chars": 4349,
+      "latency_ms": 29493,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 2343,
+        "completion_tokens": 3072,
+        "total_tokens": 5415
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "profile": "proxy-qwen",
+      "model": "qwen/qwen3.6-35b-a3b",
+      "status": "completed",
+      "schema_version": "1.2",
+      "prompt_sha256": "a3ebf1b7e49d6082908ca310bc2ad55a1cbcb5f6c5adc565a380700fa73b561e",
+      "context_chars": 4815,
+      "latency_ms": 18464,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 2577,
+        "completion_tokens": 2161,
+        "total_tokens": 4738
+      },
+      "reported_model": "qwen/qwen3.6-35b-a3b",
+      "accepted": 0,
+      "rejected": 0
+    }
+  ],
+  "duplicate_preserves_count": true,
+  "revision_conflict": 409,
+  "human_review": true,
+  "xlsx_exact_columns": true,
+  "csv_members": 5,
+  "failed_document_present_in_export": true,
+  "mail_count": 1,
+  "attachment_sha256": "3cc1144286e05fb46af744663f7cac8ea01f87ddec40f5a87ffac314d390ab2c",
+  "repeat_delivery": {
+    "sent": 0,
+    "skipped": 1,
+    "errors": []
+  },
+  "pdf_preview": 200
+}

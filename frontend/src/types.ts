@@ -5,6 +5,7 @@ export type DocumentStatus =
   "queued" | "processing" | "ready" | "review" | "error";
 
 export interface DocumentSummary {
+  revision: number;
   id: string;
   filename: string;
   document_type: DocumentType;
@@ -77,11 +78,19 @@ export interface Overview {
   processed: number;
   review: number;
   lawyer: number;
+  pending_lawyer: number;
   errors: number;
   pages: number;
   ocr_pages: number;
   by_type: Record<string, number>;
-  model: { provider: string; name: string; available: boolean };
+  model: {
+    provider: string;
+    name: string;
+    available: boolean | null;
+    profile: string;
+    configured: boolean;
+    check: { available: boolean; message: string; status: string } | null;
+  };
   mail_mode: string;
   processing: boolean;
 }

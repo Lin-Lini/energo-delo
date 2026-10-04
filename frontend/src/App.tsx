@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   AlertCircle,
@@ -25,9 +25,7 @@ import {
   Search,
   Send,
   Settings2,
-  ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   X,
   Zap,
 } from "lucide-react";
@@ -55,29 +53,22 @@ import type {
   PageName,
 } from "./types";
 
-const PAGE_INFO: Record<
-  PageName,
-  { label: string; title: string; description: string }
-> = {
+const PAGE_INFO: Record<PageName, { label: string; title: string }> = {
   registry: {
     label: "Рабочее пространство",
     title: "Реестр документов",
-    description: "От входящего документа до проверенных данных.",
   },
   mail: {
     label: "Юридическая работа",
     title: "Почтовый ящик",
-    description: "Судебные акты, отобранные для ответственного сотрудника.",
   },
   quality: {
     label: "Контроль результатов",
     title: "Качество извлечения",
-    description: "Сверка с эталонными ответами и прозрачный разбор ошибок.",
   },
   settings: {
     label: "Система",
     title: "Среда обработки",
-    description: "Конфигурация прототипа и доступные возможности.",
   },
 };
 
@@ -94,6 +85,14 @@ export default function App() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(query), 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
   const [filter, setFilter] = useState<
     "all" | "review" | "lawyer" | "ready" | "error"
   >("all");
@@ -104,32 +103,62 @@ export default function App() {
     error: boolean;
   } | null>(null);
   const [tablePage, setTablePage] = useState(1);
+  const [documentTotal, setDocumentTotal] = useState(0);
+  const [loadedRegistryKey, setLoadedRegistryKey] = useState("");
+  const selectedRecords = useRef(new Map<string, DocumentSummary>());
   const [pageSize, setPageSize] = useState(10);
+  const registryKey = JSON.stringify([
+    tablePage,
+    pageSize,
+    debouncedQuery,
+    filter,
+    typeFilter,
+  ]);
 
   const notify = useCallback(
     (message: string, error = false) => setToast({ message, error }),
     [],
   );
+  const refreshEpoch = useRef(0);
   const refresh = useCallback(async () => {
+    const epoch = ++refreshEpoch.current;
     try {
       const [nextOverview, nextDocuments, nextBatches, nextMail] =
         await Promise.all([
           request<Overview>("/overview"),
-          request<DocumentSummary[]>("/documents"),
+          request<{ items: DocumentSummary[]; total: number; page: number }>(
+            `/documents?${new URLSearchParams({ page: String(tablePage), page_size: String(pageSize), query: debouncedQuery, status: filter, document_type: typeFilter })}`,
+          ),
           request<Batch[]>("/batches"),
           request<MailItem[]>("/outbox"),
         ]);
+      if (epoch !== refreshEpoch.current) return;
       setOverview(nextOverview);
-      setDocuments(nextDocuments);
+      setDocuments(nextDocuments.items);
+      setDocumentTotal(nextDocuments.total);
+      setTablePage(nextDocuments.page);
+      setLoadedRegistryKey(
+        JSON.stringify([
+          nextDocuments.page,
+          pageSize,
+          debouncedQuery,
+          filter,
+          typeFilter,
+        ]),
+      );
+      nextDocuments.items.forEach((doc) => {
+        if (selectedRecords.current.has(doc.id))
+          selectedRecords.current.set(doc.id, doc);
+      });
       setBatches(nextBatches);
       setMail(nextMail);
       setConnectionError("");
     } catch (error) {
-      setConnectionError(messageOf(error));
+      if (epoch === refreshEpoch.current) setConnectionError(messageOf(error));
     } finally {
       setInitialLoading(false);
     }
-  }, []);
+  }, [tablePage, pageSize, debouncedQuery, filter, typeFilter]);
   useEffect(() => {
     void refresh();
     const timer = window.setInterval(
@@ -150,27 +179,8 @@ export default function App() {
   const documentChanged = useCallback(() => {
     void refresh();
   }, [refresh]);
-  const filtered = useMemo(
-    () =>
-      documents.filter((document) => {
-        const matchesQuery =
-          `${document.filename} ${typeLabel(document.document_type)}`
-            .toLowerCase()
-            .includes(query.toLowerCase());
-        const matchesFilter =
-          filter === "all" ||
-          (filter === "lawyer"
-            ? document.needs_lawyer
-            : document.status === filter);
-        return (
-          matchesQuery &&
-          matchesFilter &&
-          (typeFilter === "all" || document.document_type === typeFilter)
-        );
-      }),
-    [documents, query, filter, typeFilter],
-  );
-  const tablePageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const filtered = documents;
+  const tablePageCount = Math.max(1, Math.ceil(documentTotal / pageSize));
   const currentTablePage = Math.min(tablePage, tablePageCount);
   useEffect(() => {
     setTablePage((current) => Math.min(current, tablePageCount));
@@ -185,20 +195,11 @@ export default function App() {
       page === tablePageCount ||
       Math.abs(page - currentTablePage) <= 1,
   );
-  const visibleDocuments = filtered.slice(
-    (currentTablePage - 1) * pageSize,
-    currentTablePage * pageSize,
-  );
-  const selectedLawyer = documents.filter(
-    (document) => selected.has(document.id) && document.needs_lawyer,
-  );
-  const pendingLawyer = documents.filter(
-    (document) =>
-      document.needs_lawyer &&
-      !["local", "sent", "sending", "uncertain"].includes(
-        document.recipient_status || "",
-      ),
-  );
+  const visibleDocuments = filtered;
+  const selectedLawyer = [...selected]
+    .map((id) => selectedRecords.current.get(id))
+    .filter((doc): doc is DocumentSummary => !!doc?.needs_lawyer);
+  const pendingLawyerCount = overview?.pending_lawyer || 0;
   const activeBatch = batches.find(
     (batch) =>
       !["completed", "done", "error", "failed"].includes(batch.status) &&
@@ -256,6 +257,7 @@ export default function App() {
         errors > 0,
       );
       setSelected(new Set());
+      selectedRecords.current.clear();
       await refresh();
     } catch (error) {
       notify(messageOf(error), true);
@@ -265,10 +267,14 @@ export default function App() {
   }
 
   function toggleSelection(id: string) {
+    const doc = documents.find((item) => item.id === id);
+    if (doc) selectedRecords.current.set(id, doc);
     setSelected((current) => {
       const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (next.has(id)) {
+        next.delete(id);
+        selectedRecords.current.delete(id);
+      } else next.add(id);
       return next;
     });
   }
@@ -278,9 +284,13 @@ export default function App() {
       visibleDocuments.every((document) => selected.has(document.id));
     setSelected((current) => {
       const next = new Set(current);
-      visibleDocuments.forEach((document) =>
-        all ? next.delete(document.id) : next.add(document.id),
-      );
+      visibleDocuments.forEach((document) => {
+        selectedRecords.current.set(document.id, document);
+        if (all) {
+          next.delete(document.id);
+          selectedRecords.current.delete(document.id);
+        } else next.add(document.id);
+      });
       return next;
     });
   }
@@ -297,10 +307,9 @@ export default function App() {
             <Zap size={25} strokeWidth={1.7} fill="currentColor" />
           </span>
           <span>
-            ЭнергоДело<small>ИНТЕЛЛЕКТУАЛЬНЫЙ ПОМОЩНИК</small>
+            ЭнергоДело<small>СУДЕБНЫЕ ДОКУМЕНТЫ</small>
           </span>
         </button>
-        <div className="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
         <nav className="main-nav" aria-label="Основная навигация">
           <button
             className={view === "registry" ? "active" : ""}
@@ -318,7 +327,7 @@ export default function App() {
           >
             <Mail size={19} />
             <span>Почтовый ящик</span>
-            {pendingLawyer.length > 0 && <i className="nav-dot" />}
+            {pendingLawyerCount > 0 && <i className="nav-dot" />}
           </button>
           <button
             className={view === "quality" ? "active" : ""}
@@ -339,15 +348,11 @@ export default function App() {
         </nav>
         <div className="sidebar-bottom">
           <div className="local-card">
-            <span className="local-card-icon">
-              <ShieldCheck size={21} />
-            </span>
-            <strong>Локальный контур</strong>
-            <p>
-              Документы обрабатываются
-              <br />
-              на вашем устройстве.
-            </p>
+            <strong>
+              {overview?.model.provider && overview.model.provider !== "local"
+                ? "OCR + API модели"
+                : "Локальный контур"}
+            </strong>
             <span className="local-state">
               <i />
               {overview?.processing
@@ -358,10 +363,9 @@ export default function App() {
             </span>
           </div>
           <div className="sidebar-footer">
-            <span className="team-avatar">Э</span>
             <div>
-              <strong>Энергетика · хакатон</strong>
-              <span>Рабочий прототип / v0.1.0</span>
+              <strong>ЭнергоДело</strong>
+              <span>Версия 0.1.0</span>
             </div>
           </div>
         </div>
@@ -375,7 +379,9 @@ export default function App() {
           <div className="topbar-right">
             <span className="environment">
               <span />
-              Локальный режим
+              {overview?.model.provider && overview.model.provider !== "local"
+                ? "Модель через API"
+                : "Локальный режим"}
             </span>
             <span className="topbar-divider" />
             <button
@@ -394,13 +400,7 @@ export default function App() {
         <main>
           <div className="page-heading">
             <div>
-              <div className="page-eyebrow">
-                {view === "registry"
-                  ? "ДОКУМЕНТЫ ПОД КОНТРОЛЕМ"
-                  : PAGE_INFO[view].label.toUpperCase()}
-              </div>
               <h1>{PAGE_INFO[view].title}</h1>
-              <p>{PAGE_INFO[view].description}</p>
             </div>
             <div className="heading-actions">
               {view === "registry" && (
@@ -456,7 +456,7 @@ export default function App() {
               {view === "mail" && (
                 <button
                   className="button primary"
-                  disabled={!pendingLawyer.length || busy === "mail"}
+                  disabled={!pendingLawyerCount || busy === "mail"}
                   onClick={() => void sendMail()}
                 >
                   {busy === "mail" ? (
@@ -467,10 +467,8 @@ export default function App() {
                   {overview?.mail_mode === "smtp"
                     ? "Отправить юристу"
                     : "Сформировать письма"}
-                  {pendingLawyer.length > 0 && (
-                    <span className="button-counter">
-                      {pendingLawyer.length}
-                    </span>
+                  {pendingLawyerCount > 0 && (
+                    <span className="button-counter">{pendingLawyerCount}</span>
                   )}
                 </button>
               )}
@@ -504,14 +502,12 @@ export default function App() {
                 <MetricCard
                   title="Обработано"
                   value={overview?.processed}
-                  detail="Данные извлечены и сохранены"
                   icon={FileCheck2}
                   color="green"
                 />
                 <MetricCard
                   title="Требуют проверки"
                   value={overview?.review}
-                  detail="Пропуски и замечания к полям"
                   icon={FileSearch}
                   color="amber"
                   onClick={() => setFilter("review")}
@@ -519,7 +515,6 @@ export default function App() {
                 <MetricCard
                   title="Для юриста"
                   value={overview?.lawyer}
-                  detail="Выявлены фразы-маркеры"
                   icon={Scale}
                   color="purple"
                   onClick={() => setFilter("lawyer")}
@@ -532,7 +527,6 @@ export default function App() {
                   </span>
                   <div>
                     <strong>Обрабатываем документы</strong>
-                    <p>Классификация, извлечение полей и поиск фраз-маркеров</p>
                   </div>
                   <div className="batch-progress">
                     <span>
@@ -548,16 +542,11 @@ export default function App() {
                 </div>
               ) : (
                 <div className="demo-banner">
-                  <span className="demo-symbol">
-                    <Sparkles size={21} strokeWidth={1.7} />
-                  </span>
                   <div>
                     <strong>
-                      {overview?.total
-                        ? "Проверьте весь путь на учебном наборе"
-                        : "Познакомьтесь с помощником на реальных примерах"}
+                      {overview?.total ? "Учебный пакет" : "Учебный пакет"}
                     </strong>
-                    <p>Обезличенные PDF, сканы и XML из материалов хакатона</p>
+                    <p>76 документов</p>
                   </div>
                   <button
                     className="text-button"
@@ -651,11 +640,7 @@ export default function App() {
                       onChange={(event) => setTypeFilter(event.target.value)}
                     >
                       <option value="all">Все типы</option>
-                      {[
-                        ...new Set(
-                          documents.map((document) => document.document_type),
-                        ),
-                      ]
+                      {[...new Set(Object.keys(overview?.by_type || {}))]
                         .sort()
                         .map((type) => (
                           <option key={type} value={type}>
@@ -680,19 +665,14 @@ export default function App() {
                     </button>
                   )}
                 </div>
-                {initialLoading ? (
+                {initialLoading ||
+                loadedRegistryKey !== registryKey ||
+                query !== debouncedQuery ? (
                   <Loading />
-                ) : documents.length === 0 ? (
+                ) : overview?.total === 0 ? (
                   <div className="registry-empty">
-                    <Empty
-                      icon={FolderOpen}
-                      title="Первый документ — начало порядка"
-                    >
-                      <p>
-                        Добавьте PDF или XML, и помощник соберёт сведения
-                        <br />в таблицу, отметит пропуски и найдёт акты для
-                        юриста.
-                      </p>
+                    <Empty icon={FolderOpen} title="Нет документов">
+                      <p>Загрузите PDF или XML.</p>
                       <button
                         className="button primary"
                         onClick={() => setUploadOpen(true)}
@@ -773,7 +753,7 @@ export default function App() {
                                   />
                                   <span>
                                     <strong title={document.filename}>
-                                      {document.filename}
+                                      {document.filename.split("/").at(-1)}
                                     </strong>
                                     <small>
                                       {document.filename
@@ -869,8 +849,8 @@ export default function App() {
                       >
                         {selected.size ? `Выбрано: ${selected.size} · ` : ""}
                         Показано {(currentTablePage - 1) * pageSize + 1}–
-                        {Math.min(currentTablePage * pageSize, filtered.length)}{" "}
-                        из {filtered.length}
+                        {Math.min(currentTablePage * pageSize, documentTotal)}{" "}
+                        из {documentTotal}
                       </span>
                       <label className="page-size-select">
                         На странице
@@ -933,16 +913,11 @@ export default function App() {
                 )}
               </section>
               <div className="registry-footnote">
-                <ShieldCheck size={15} />
-                <span>
-                  Каждое значение связано с источником. Сомнительные данные
-                  остаются на проверке.
-                </span>
                 <button
                   className="text-button"
                   onClick={() => setView("quality")}
                 >
-                  Посмотреть качество
+                  Метрики
                   <ArrowUpRight size={14} />
                 </button>
               </div>
@@ -951,7 +926,7 @@ export default function App() {
           {view === "mail" && (
             <MailView
               mail={mail}
-              documents={pendingLawyer}
+              pendingCount={pendingLawyerCount}
               busy={busy === "mail"}
               local={overview?.mail_mode !== "smtp"}
               onSend={() => void sendMail()}
@@ -962,12 +937,6 @@ export default function App() {
           {view === "quality" && <QualityView onOpen={setSelectedId} />}
           {view === "settings" && <SettingsView overview={overview} />}
         </main>
-        <footer className="workspace-footer">
-          <span>
-            ЭнергоДело <i>·</i> ИИ-ассистенты для энергетики
-          </span>
-          <span>Человек принимает решение. Помощник готовит данные.</span>
-        </footer>
       </div>
       {selectedId && (
         <DocumentViewer
@@ -1014,7 +983,7 @@ function MetricCard({
 }: {
   title: string;
   value?: number;
-  detail: string;
+  detail?: string;
   icon: typeof Files;
   color?: string;
   onClick?: () => void;
@@ -1031,7 +1000,7 @@ function MetricCard({
         {value === undefined ? "—" : prettyNumber(value)}
         {onClick && <ArrowUpRight size={16} />}
       </div>
-      <p>{detail}</p>
+      {detail && <p>{detail}</p>}
     </>
   );
   return onClick ? (

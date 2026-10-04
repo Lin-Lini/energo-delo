@@ -1,0 +1,30 @@
+{
+  "overview": {
+    "total": 77,
+    "processed": 77,
+    "review": 17,
+    "lawyer": 11,
+    "pending_lawyer": 0,
+    "errors": 0,
+    "pages": 147,
+    "ocr_pages": 53,
+    "processing": false,
+    "by_type": {
+      "court_order": 11,
+      "execution_writ": 12,
+      "fssp": 43,
+      "legal_act": 11
+    },
+    "model": {
+      "provider": "openai-compatible",
+      "name": "qwen/qwen3.6-35b-a3b",
+      "available": null,
+      "profile": "proxy-qwen",
+      "configured": true,
+      "check": null
+    },
+    "mail_mode": "local"
+  },
+  "outbox_count": 11,
+  "scope": "Existing registry; no re-extraction. Legal route split from table review; previous review=28, current=17. Counts do not demonstrate accuracy or time saved."
+}

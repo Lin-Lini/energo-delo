@@ -1,0 +1,47 @@
+{
+  "tests": 171,
+  "lint": "passed",
+  "frontend_build": "passed",
+  "frontend_format": "passed",
+  "browser": {
+    "firstPage": "Показано 1–10 из 77",
+    "crossPageSelection": true,
+    "search": true,
+    "modal": true,
+    "confidenceRemoved": true,
+    "qwenReport": true,
+    "gptReport": true,
+    "navigation": true,
+    "focusedFields": 4,
+    "allFields": 22,
+    "mobileFits": true,
+    "mobilePagination": true,
+    "errors": []
+  },
+  "registry_documents": 77,
+  "table_review": 17,
+  "legal_documents": 11,
+  "outbox_count": 11,
+  "secrets_ignored": true,
+  "secret_file_mode": "0600",
+  "no_token_in_staged_files": true,
+  "no_private_config_in_image": {
+    "/app/.env": false,
+    "/app/config/models.local.toml": false,
+    "/app/config/secrets.local.toml": false
+  },
+  "staged_whitespace": "passed",
+  "sha256_baseline_evaluation": "7b130ca146de88561ee98ad29c1954871709416b59c53f2bba2cdadcaf5a4b5e",
+  "sha256_final_evaluation": "dc62bdd047b8069adb2e7bb531af536291009b441d51220fad7678bdc4aa8505",
+  "scope": "Local hackathon prototype; development corpus. API/editor/experiments preserved separately; no holdout or production-ready claim.",
+  "historical_baseline_unchanged": true,
+  "qwen_editor_calls": 1,
+  "qwen_current_scenario": {
+    "api_calls": 3,
+    "failures": 0,
+    "validator_version": "acceptance/1.3",
+    "note": "One prior failed run remains in artifacts; acceptance/1.4 subsequently tightened and tested locally."
+  },
+  "final_docker_scenario": "passed",
+  "validator_version": "acceptance/1.4"
+}

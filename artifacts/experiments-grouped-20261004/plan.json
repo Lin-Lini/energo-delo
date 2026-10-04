@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-10-04T16:02:19.799522+00:00",
+  "plan": {
+    "version": 1,
+    "seed": 20261004,
+    "max_concurrency": 2,
+    "baseline_results": "artifacts/results-final-local.json",
+    "cases": [
+      "ocr/writs_scan/ocr_015.pdf",
+      "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+      "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    ],
+    "variants": [
+      {
+        "id": "model-groups-qwen-medium",
+        "architecture": "model_groups",
+        "profile": "proxy-qwen",
+        "prompt": "qwen",
+        "reasoning": "medium"
+      }
+    ]
+  },
+  "baseline_sha256": "cd9775a4feff3bcb7ca532500b790b88f9f5a29d11354f1e7ec7191067d225f3",
+  "input_sha256": {
+    "ocr/writs_scan/ocr_015.pdf": "9f622e0e2d0853b74d09b7028145b421e999415722b3be4706e81321ab5bb58c",
+    "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml": "e77706119420543cae2a2022a8cf1b043f11567f1776cab5b4bd75b175cccef2",
+    "fssp/O_IP_ACT_RETURN/fssp_018.pdf": "15de21e35c5d99c7caab56796219b7dcb147ee9b3f82f9bdffa2214fb628667c"
+  },
+  "schedule": [
+    {
+      "variant": "model-groups-qwen-medium",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "model-groups-qwen-medium",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "model-groups-qwen-medium",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    }
+  ],
+  "criteria": [
+    "populated_precision",
+    "nonempty_accuracy",
+    "automatic_mismatches",
+    "review_fields",
+    "failures",
+    "usage",
+    "latency"
+  ],
+  "source": "declared open development subset, not an independent holdout",
+  "no_training": true,
+  "no_mail": true,
+  "max_requests": 9,
+  "source_code_sha256": {
+    "backend/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/app/config.py": "5f61b47be2670d1aaa72bcf9b4f661022d4c6d592bb61b911cfd44cba59aa246",
+    "backend/app/domain.py": "10de8a8d0017ea7c8403aeb34b87c3623ec72d8d5abf8a553137a13c26afc676",
+    "backend/app/export.py": "8229aec8d623248f087d0e73b2a3dcf8032f454a406b1ce6a897d53077f25c42",
+    "backend/app/extraction/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/app/extraction/court.py": "9da972b50e7f79ddbfcbd643e1b493e512ea9a4e529f7d6263462274d49b5ccb",
+    "backend/app/extraction/fssp.py": "16fe4fb2006ee9a6ea5c3e84fb97727188a818c08d3ced76a7c8e8547c702653",
+    "backend/app/extraction/triage.py": "1ffd5b512fa9efb6404dd5f09bfdba50ebbc225c77862d14b14339e30b4fbab6",
+    "backend/app/mail.py": "9d252a359903c587964007fb3fd72e756640574a1cb2fec64369eee48bb0ad45",
+    "backend/app/main.py": "cdeaf52a6d8e6ac11d1c554ead88d173432ed6e2c88912d443ddb77d7205abd7",
+    "backend/app/model.py": "d3e68bf83eb708996491dddcd7bb52dcc3190be42929fbe9fc6c37259d0461d9",
+    "backend/app/model_client.py": "ba4e6959357daea44b3f370a6c6427035f69dc22a04037b538e1ddbad5ec0028",
+    "backend/app/model_config.py": "043ed95274ed1f180ab9ae68859d30f67863d3a606532850cf9f74b1919a5b08",
+    "backend/app/pdf_reader.py": "651d1bdebc853b8edefb2a611de6d42b2ee841054ad9ae47d268048135081eb4",
+    "backend/app/pipeline.py": "0d85c17df49dd8e90c5630b21f8ba41ea5a4582beda891cc0d7cc0e225297d28",
+    "backend/app/prompting.py": "c0eeaad65787fa66e3dbdd86454b81fdce296a2daf80977f4fadd5b8c5947540",
+    "backend/app/review_policy.py": "1ba9da4bdfe5f603812dae80747ccd6b0537052092348a39ba22a4d14a71c92a",
+    "backend/app/store.py": "26df1f6bdda5981d1a80d53ad33629cef46677ae1bfedb200e2e31eca7dd29d9",
+    "backend/app/validation.py": "0aa9c15e4c6059f41324992b991d6d50e31ffc863265f48f7fe18dcae36ca7ee",
+    "backend/app/prompts/extraction.qwen.v1.json": "46a16e1747a542aab65a4e8763a7b037e1500deab90d0f76cea5ed2af8339db8",
+    "backend/app/prompts/extraction.v1.json": "ed4553f0c04a0d7cd38c63d78db602d9327cc5f1b65b5df973d4eab82e1c9054",
+    "scripts/experiment_variants.py": "5988c58203fb450e50037c0a5860c81d5ab8ef88163e8d7859fe4cbb973b3898",
+    "scripts/evaluate.py": "a0a0519cdb78c71c7e0147fc8bfca0825eb3527655a27316167232a8ccbf2903",
+    "config/experiments.grouped.example.toml": "132ae241362eec8e546d358249f34d73c498a3ca27b76d765e216db77362c56f"
+  }
+}

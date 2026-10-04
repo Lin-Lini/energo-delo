@@ -1,0 +1,4 @@
+{"variant": "model-groups-qwen-medium", "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml", "status": "completed"}
+{"variant": "model-groups-qwen-medium", "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf", "status": "completed"}
+{"variant": "model-groups-qwen-medium", "file": "ocr/writs_scan/ocr_015.pdf", "status": "failed"}
+{"model-groups-qwen-medium": {"model_calls": 9, "model_failures": 1, "reported_tokens": 73450, "model_automatic_fields": 0, "model_review_fields": 34}, "rules-only": {"model_calls": 0, "model_failures": 0, "reported_tokens": 0, "model_automatic_fields": 0, "model_review_fields": 0}}

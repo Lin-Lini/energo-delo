@@ -15,6 +15,24 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+class RevisionConflict(Exception):
+    pass
+
+
+def summary(result: dict | None) -> dict:
+    extracted = result or {}
+    fields = extracted.get("fields", {})
+    return {
+        "document_type": extracted.get("document_type", "unknown"),
+        "needs_lawyer": extracted.get("needs_lawyer", False),
+        "pages_count": len(extracted.get("pages", [])),
+        "ocr_pages": sum(p["method"] == "ocr" for p in extracted.get("pages", [])),
+        "field_count": sum(f["value"] is not None for f in fields.values()),
+        "missing_count": sum(f["value"] is None for f in fields.values()),
+        "issue_count": len(extracted.get("issues", [])),
+    }
+
+
 class Store:
     def __init__(self, directory: Path):
         self.directory = directory.resolve()
@@ -47,6 +65,44 @@ class Store:
                     path TEXT NOT NULL, error TEXT
                 );
             """)
+            columns = {row[1] for row in db.execute("PRAGMA table_info(documents)")}
+            if "revision" not in columns:
+                db.execute("ALTER TABLE documents ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
+            if "summary_json" not in columns:
+                db.execute("ALTER TABLE documents ADD COLUMN summary_json TEXT")
+                for row in db.execute("SELECT id,result FROM documents").fetchall():
+                    db.execute(
+                        "UPDATE documents SET summary_json=? WHERE id=?",
+                        (
+                            json.dumps(summary(json.loads(row["result"]) if row["result"] else None)),
+                            row["id"],
+                        ),
+                    )
+            db.execute("CREATE INDEX IF NOT EXISTS documents_status_created ON documents(status,created_at)")
+            db.execute("CREATE INDEX IF NOT EXISTS documents_created ON documents(created_at)")
+            # Legal routing is a separate queue, not a demand to check debt fields.
+            rows = db.execute(
+                "SELECT id FROM documents WHERE status='review' AND reviewed=0 "
+                "AND json_extract(result,'$.table')='legal' "
+                "AND json_extract(summary_json,'$.issue_count')=0"
+            ).fetchall()
+            for row in rows:
+                db.execute("UPDATE documents SET status='ready' WHERE id=?", (row["id"],))
+                db.execute(
+                    "INSERT INTO audit(document_id,created_at,action,payload) VALUES(?,?,?,?)",
+                    (
+                        row["id"],
+                        now(),
+                        "review_policy",
+                        json.dumps(
+                            {
+                                "before": "review",
+                                "after": "ready",
+                                "reason": "legal_route_separate",
+                            }
+                        ),
+                    ),
+                )
             # Paths in a shared runtime must work both on the host and in Docker.
             for table in ("documents", "outbox"):
                 for row in db.execute(f"SELECT id,path FROM {table}").fetchall():
@@ -129,12 +185,17 @@ class Store:
             missing_required
             or any(i.severity != "info" for i in result.issues)
             or result.document_type == "unknown"
-            or result.needs_lawyer
         )
         with self.connect() as db:
             db.execute(
-                "UPDATE documents SET status=?, result=?, original_result=?,error=NULL WHERE id=?",
-                ("review" if review else "ready", payload, payload, doc_id),
+                "UPDATE documents SET status=?, result=?, original_result=?,summary_json=?,error=NULL WHERE id=?",
+                (
+                    "review" if review else "ready",
+                    payload,
+                    payload,
+                    json.dumps(summary(result.model_dump())),
+                    doc_id,
+                ),
             )
 
     def fail(self, doc_id: str, error: str):
@@ -155,28 +216,88 @@ class Store:
             doc.pop("original_result", None)
             return doc
 
-    def list_documents(self):
+    def list_documents(
+        self, page: int | None = None, page_size=20, query="", status="all", document_type="all"
+    ):
+        clauses, params = [], []
+        if query:
+            clauses.append("instr(CASEFOLD(d.filename),?)>0")
+            params.append(query.casefold())
+        if status == "lawyer":
+            clauses.append("json_extract(d.summary_json,'$.needs_lawyer')=1")
+        elif status != "all":
+            clauses.append("d.status=?")
+            params.append(status)
+        if document_type != "all":
+            clauses.append("COALESCE(json_extract(d.summary_json,'$.document_type'),'unknown')=?")
+            params.append(document_type)
+        where = " WHERE " + " AND ".join(clauses) if clauses else ""
         with self.connect() as db:
+            db.create_function("CASEFOLD", 1, str.casefold, deterministic=True)
+            total = db.execute("SELECT COUNT(*) FROM documents d" + where, params).fetchone()[0]
+            if page is not None:
+                page = min(page, max(1, (total + page_size - 1) // page_size))
+            sql = (
+                "SELECT d.id,d.filename,d.sha256,d.batch_id,d.status,d.created_at,d.error,d.reviewed,"
+                "d.revision,d.summary_json,o.status AS recipient_status FROM documents d "
+                "LEFT JOIN outbox o ON d.id=o.document_id" + where + " ORDER BY d.created_at DESC,d.id"
+            )
+            if page is not None:
+                sql += " LIMIT ? OFFSET ?"
+                params += [page_size, (page - 1) * page_size]
             rows = db.execute(
-                "SELECT d.*, o.status AS recipient_status FROM documents d LEFT JOIN outbox o ON d.id=o.document_id ORDER BY d.created_at DESC"
+                sql,
+                params,
             ).fetchall()
         result = []
         for row in rows:
             doc = dict(row)
-            extracted = json.loads(doc.pop("result")) if row["result"] else {}
-            doc.pop("original_result", None)
-            doc.pop("path", None)
-            fields = extracted.get("fields", {})
-            doc.update(
-                document_type=extracted.get("document_type", "unknown"),
-                needs_lawyer=extracted.get("needs_lawyer", False),
-                pages_count=len(extracted.get("pages", [])),
-                field_count=sum(f["value"] is not None for f in fields.values()),
-                missing_count=sum(f["value"] is None for f in fields.values()),
-                issue_count=len(extracted.get("issues", [])),
-            )
+            encoded = doc.pop("summary_json")
+            doc.update(json.loads(encoded) if encoded else summary(None))
             result.append(doc)
-        return result
+        return {"items": result, "total": total, "page": page, "page_size": page_size} if page else result
+
+    def document_summary(self, doc_id: str):
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT d.id,d.filename,d.sha256,d.batch_id,d.status,d.created_at,d.error,d.reviewed,"
+                "d.revision,d.summary_json,o.status AS recipient_status FROM documents d "
+                "LEFT JOIN outbox o ON d.id=o.document_id WHERE d.id=?",
+                (doc_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        value = dict(row)
+        encoded = value.pop("summary_json")
+        return value | (json.loads(encoded) if encoded else summary(None))
+
+    def overview_counts(self):
+        # Aggregate compact metadata in SQLite; never load OCR texts for dashboard counts.
+        with self.connect() as db:
+            row = db.execute("""
+                SELECT COUNT(*) AS total,
+                    SUM(d.status IN ('ready','review')) AS processed,
+                    SUM(d.status='review') AS review,
+                    SUM(COALESCE(json_extract(d.summary_json,'$.needs_lawyer'),0)) AS lawyer,
+                    SUM(COALESCE(json_extract(d.summary_json,'$.needs_lawyer'),0)=1 AND
+                        COALESCE(o.status,'') NOT IN ('local','sent','sending','uncertain')) AS pending_lawyer,
+                    SUM(d.status='error') AS errors,
+                    SUM(CASE WHEN lower(d.filename) LIKE '%.pdf' THEN
+                        COALESCE(json_extract(d.summary_json,'$.pages_count'),0) ELSE 0 END) AS pages,
+                    SUM(COALESCE(json_extract(d.summary_json,'$.ocr_pages'),0)) AS ocr_pages,
+                    MAX(d.status IN ('queued','processing')) AS processing
+                FROM documents d LEFT JOIN outbox o ON d.id=o.document_id
+            """).fetchone()
+            by_type = {
+                item["kind"]: item["amount"]
+                for item in db.execute("""
+                    SELECT COALESCE(json_extract(summary_json,'$.document_type'),'unknown') AS kind,
+                        COUNT(*) AS amount FROM documents GROUP BY kind
+                """)
+            }
+        counts = {key: value or 0 for key, value in dict(row).items()}
+        counts["processing"] = bool(counts["processing"])
+        return counts | {"by_type": by_type}
 
     def batches(self):
         with self.connect() as db:
@@ -187,12 +308,21 @@ class Store:
                 LEFT JOIN documents d ON bd.document_id=d.id GROUP BY b.id ORDER BY b.created_at DESC""").fetchall()
         return [dict(r) | {"status": "complete" if r["total"] == r["done"] else "processing"} for r in rows]
 
-    def update(self, doc_id: str, result: ExtractionResult, changes: dict, reviewed: bool):
+    def update(self, doc_id: str, result: ExtractionResult, changes: dict, reviewed: bool, revision: int):
         with self.connect() as db:
-            db.execute(
-                "UPDATE documents SET result=?,reviewed=?,status=? WHERE id=?",
-                (result.model_dump_json(), int(reviewed), "ready" if reviewed else "review", doc_id),
+            saved = db.execute(
+                "UPDATE documents SET result=?,reviewed=?,status=?,summary_json=?,revision=revision+1 WHERE id=? AND revision=?",
+                (
+                    result.model_dump_json(),
+                    int(reviewed),
+                    "ready" if reviewed else "review",
+                    json.dumps(summary(result.model_dump())),
+                    doc_id,
+                    revision,
+                ),
             )
+            if saved.rowcount != 1:
+                raise RevisionConflict
             db.execute(
                 "INSERT INTO audit(document_id,created_at,action,payload) VALUES(?,?,?,?)",
                 (doc_id, now(), "review" if reviewed else "edit", json.dumps(changes, ensure_ascii=False)),

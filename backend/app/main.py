@@ -5,9 +5,9 @@ import shutil
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -16,13 +16,15 @@ from app.config import ROOT, Settings, settings
 from app.domain import Evidence, ExtractionResult
 from app.export import export_csv_zip, export_xlsx
 from app.mail import MailService
+from app.model_client import ModelClient
 from app.pdf_reader import render_page
 from app.pipeline import Worker
-from app.store import Store
+from app.store import RevisionConflict, Store
 from app.validation import validate_result, validate_value
 
 
 class Correction(BaseModel):
+    revision: int = Field(ge=0, le=9223372036854775807)
     updates: dict[str, Any] = Field(default_factory=dict)
     reviewed: bool = False
 
@@ -35,6 +37,8 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     store = Store(config.runtime_dir)
     mail = MailService(store, config)
     worker = Worker(store, config, mail)
+    model_client = ModelClient(config)
+    model_check: dict = {}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -54,10 +58,23 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         origin = request.headers.get("origin", "")
         from urllib.parse import urlparse
 
-        if origin and urlparse(origin).hostname not in {"localhost", "127.0.0.1", "[::1]", "::1"}:
+        try:
+            host = urlparse("//" + request.headers.get("host", "")).hostname
+        except ValueError:
+            host = None
+        if host not in {"localhost", "127.0.0.1", "::1"}:
+            return JSONResponse({"detail": "Недопустимый Host."}, status_code=400)
+        try:
+            origin_host = urlparse(origin).hostname
+        except ValueError:
+            origin_host = None
+        if origin and origin_host not in {"localhost", "127.0.0.1", "[::1]", "::1"}:
             return JSONResponse({"detail": "Доступ разрешён из локального интерфейса."}, status_code=403)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         return response
 
     def get_document(doc_id):
@@ -68,35 +85,28 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "ocr_available": bool(shutil.which("tesseract")), "version": "0.1.0"}
+        return {
+            "status": "ok",
+            "ocr_available": bool(shutil.which("tesseract")),
+            "version": "0.1.0",
+            "worker_processes": config.worker_processes,
+        }
 
     @app.get("/api/overview")
     def overview():
-        docs = store.list_documents()
-        by_type = {}
-        for d in docs:
-            by_type[d["document_type"]] = by_type.get(d["document_type"], 0) + 1
-        ocr_pages = 0
-        for row in store.completed():
-            ocr_pages += sum(p["method"] == "ocr" for p in json.loads(row["result"])["pages"])
         return {
-            "total": len(docs),
-            "processed": sum(d["status"] in ("ready", "review") for d in docs),
-            "review": sum(d["status"] == "review" for d in docs),
-            "lawyer": sum(d["needs_lawyer"] for d in docs),
-            "errors": sum(d["status"] == "error" for d in docs),
-            "pages": sum(d["pages_count"] for d in docs if d["filename"].lower().endswith(".pdf")),
-            "ocr_pages": ocr_pages,
-            "by_type": by_type,
+            **store.overview_counts(),
             "model": {
                 "provider": config.model_provider,
                 "name": "Tesseract + правила и морфология"
                 if config.model_provider == "local"
                 else config.model_name,
                 "available": bool(shutil.which("tesseract")) if config.model_provider == "local" else None,
+                "profile": config.model_profile,
+                "configured": model_client.configured,
+                "check": model_check or None,
             },
             "mail_mode": config.mail_mode,
-            "processing": any(d["status"] in ("queued", "processing") for d in docs),
         }
 
     @app.get("/api/settings")
@@ -104,6 +114,11 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         return {
             "model_provider": config.model_provider,
             "model_name": config.model_name,
+            "model_profile": config.model_profile,
+            "model_base_url": config.model_base_url,
+            "model_response_format": config.model_response_format,
+            "model_reasoning_effort": config.model_reasoning_effort,
+            "model_timeout_seconds": config.model_timeout,
             "mail_mode": config.mail_mode,
             "mail_to": config.mail_to,
             "auto_mail": config.auto_mail,
@@ -111,17 +126,31 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             "ocr": "Tesseract rus+eng / 300 dpi",
             "local_only": config.model_provider == "local" and config.mail_mode == "local",
             "max_pages": 150,
-            "model_configured": bool(config.model_api_key) or config.model_provider == "local",
+            "model_configured": model_client.configured,
+            "worker_processes": config.worker_processes,
         }
 
+    @app.post("/api/models/check")
+    def check_model():
+        # No startup probe or automatic billing: called only by the explicit UI action.
+        model_check.clear()
+        model_check.update(model_client.check())
+        return model_check
+
     @app.get("/api/documents")
-    def documents():
-        return store.list_documents()
+    def documents(
+        page: int | None = Query(default=None, ge=1),
+        page_size: int = Query(default=20, ge=1, le=100),
+        query: str = Query(default="", max_length=240),
+        status: str = "all",
+        document_type: str = "all",
+    ):
+        return store.list_documents(page, page_size, query, status, document_type)
 
     @app.get("/api/documents/{doc_id}")
     def document(doc_id: str):
         row = get_document(doc_id)
-        summary = next(d for d in store.list_documents() if d["id"] == doc_id)
+        summary = store.document_summary(doc_id)
         return summary | {
             "result": row["result"],
             "audit": row["audit"],
@@ -152,6 +181,8 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     @app.patch("/api/documents/{doc_id}")
     def correct(doc_id: str, payload: Correction):
         row = get_document(doc_id)
+        if payload.revision != row["revision"]:
+            raise HTTPException(409, "Документ уже изменён. Обновите карточку и повторите правки.")
         if not row["result"]:
             raise HTTPException(409, "Сначала завершите обработку документа")
         result = ExtractionResult.model_validate(row["result"])
@@ -191,7 +222,10 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             issue.code in ("invalid_value", "reversed_period") for issue in result.issues
         ):
             raise HTTPException(422, "Проверьте форматы и порядок дат перед подтверждением")
-        store.update(doc_id, result, changes, payload.reviewed)
+        try:
+            store.update(doc_id, result, changes, payload.reviewed, payload.revision)
+        except RevisionConflict:
+            raise HTTPException(409, "Документ уже изменён. Обновите карточку и повторите правки.") from None
         return document(doc_id)
 
     @app.get("/api/batches")
@@ -300,8 +334,13 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         return FileResponse(row["path"], media_type="message/rfc822", filename=f"{mail_id}.eml")
 
     @app.get("/api/evaluation")
-    def evaluation():
-        path = ROOT / "artifacts/evaluation.json"
+    def evaluation(profile: Literal["baseline", "proxy-gpt-oss", "proxy-qwen"] = "baseline"):
+        filename = {
+            "baseline": "evaluation.json",
+            "proxy-gpt-oss": "evaluation-gpt-oss.json",
+            "proxy-qwen": "evaluation-qwen.json",
+        }[profile]
+        path = ROOT / "artifacts" / filename
         return json.loads(path.read_text()) if path.exists() else {"available": False}
 
     frontend = ROOT / "frontend/dist"

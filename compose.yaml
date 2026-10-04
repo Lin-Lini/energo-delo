@@ -13,6 +13,7 @@ services:
       ENERGO_RUNTIME_DIR: /app/data/runtime
       ENERGO_CACHE_DIR: /app/data/cache
     volumes:
+      - ./config:/app/config:ro
       - ./data/runtime:/app/data/runtime
       - ./data/cache:/app/data/cache
       - ./artifacts:/app/artifacts

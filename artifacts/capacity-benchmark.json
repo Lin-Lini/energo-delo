@@ -1,0 +1,11 @@
+{
+  "scope": "SQLite registry only; no OCR, no LLM, no network, no production SLA",
+  "documents": 10000,
+  "page_size": 50,
+  "returned_items": 50,
+  "iterations": 30,
+  "median_ms": 22.93,
+  "p95_ms": 26.64,
+  "substring_search_ms": 14.07,
+  "search_matches": 100
+}

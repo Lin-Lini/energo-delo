@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   AlertCircle,
@@ -6,7 +6,6 @@ import {
   ChevronRight,
   FileCheck2,
   FlaskConical,
-  Info,
   RefreshCw,
   Scale,
 } from "lucide-react";
@@ -33,6 +32,7 @@ type Evaluation = {
   available: boolean;
   generated_at?: string;
   engine?: string;
+  inference?: { model_calls?: number; model_failures?: number };
   dataset?: {
     documents: number;
     pdfs: number;
@@ -91,22 +91,26 @@ export default function QualityView({
   const [group, setGroup] = useState<"ocr" | "xml">("ocr");
   const [mismatchPage, setMismatchPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
+  const [profile, setProfile] = useState("baseline");
+  const refreshEpoch = useRef(0);
   const reload = useCallback(async () => {
+    const epoch = ++refreshEpoch.current;
     setLoading(true);
     try {
       const [nextReport, nextDocuments] = await Promise.all([
-        request<Evaluation>("/evaluation"),
+        request<Evaluation>(`/evaluation?profile=${profile}`),
         request<DocumentSummary[]>("/documents"),
       ]);
+      if (epoch !== refreshEpoch.current) return;
       setReport(nextReport);
       setDocuments(nextDocuments);
       setError("");
     } catch (e) {
-      setError(messageOf(e));
+      if (epoch === refreshEpoch.current) setError(messageOf(e));
     } finally {
-      setLoading(false);
+      if (epoch === refreshEpoch.current) setLoading(false);
     }
-  }, []);
+  }, [profile]);
   useEffect(() => {
     void reload();
   }, [reload]);
@@ -121,10 +125,34 @@ export default function QualityView({
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
   }
-  if (loading && !report) return <Loading label="Загружаем отчёт оценки…" />;
+  const profileSelector = (
+    <select
+      className="report-select"
+      aria-label="Оценочный профиль"
+      value={profile}
+      disabled={loading}
+      onChange={(event) => {
+        setLoading(true);
+        setProfile(event.target.value);
+        setMismatchPage(1);
+      }}
+    >
+      <option value="baseline">Локальный baseline</option>
+      <option value="proxy-qwen">Qwen · исходный прогон</option>
+      <option value="proxy-gpt-oss">GPT-OSS · исходный прогон</option>
+    </select>
+  );
+  if (loading)
+    return (
+      <div>
+        {profileSelector}
+        <Loading label="Загружаем отчёт оценки…" />
+      </div>
+    );
   if (error)
     return (
       <div className="notice danger">
+        {profileSelector}
         <AlertCircle size={20} />
         <div>
           <strong>Отчёт недоступен</strong>
@@ -138,6 +166,7 @@ export default function QualityView({
   if (!report?.available)
     return (
       <section className="quality-panel">
+        {profileSelector}
         <Empty icon={FlaskConical} title="Оценка ещё не выполнена">
           <p>
             Запустите локальный оценщик по инструкции в README. Здесь появятся
@@ -164,8 +193,20 @@ export default function QualityView({
           Отчёт от {prettyDate(report.generated_at)} ·{" "}
           {report.dataset?.documents ?? "—"} файлов ·{" "}
           {report.dataset?.pages ?? "—"} страниц
+          {" · Профиль отчёта: "}
+          {report.engine || "не указан"}
+          {profile !== "baseline" && (
+            <>
+              <br />
+              До обновления контракта 1.2 · вызовов API:{" "}
+              {report.inference?.model_calls ?? "—"}
+              {" · сбоев: "}
+              {report.inference?.model_failures ?? "—"}
+            </>
+          )}
         </p>
         <div className="heading-actions" style={{ marginTop: 0 }}>
+          {profileSelector}
           <button
             className="icon-button"
             aria-label="Обновить отчёт"
@@ -362,7 +403,7 @@ export default function QualityView({
                       return (
                         <tr key={`${item.file}-${item.field}-${index}`}>
                           <td>
-                            {doc ? (
+                            {doc && profile === "baseline" ? (
                               <button
                                 className="evaluation-filename"
                                 onClick={() => onOpen(doc.id)}
@@ -423,17 +464,14 @@ export default function QualityView({
           </Empty>
         )}
       </section>
-      <section className="quality-limitations">
-        <div>
-          <Info size={18} />
-          <h3>Как читать эти результаты</h3>
-        </div>
+      <details className="quality-limitations">
+        <summary>Ограничения оценки</summary>
         <ul>
           {report.limitations?.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 }

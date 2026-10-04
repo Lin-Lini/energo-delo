@@ -101,8 +101,7 @@ export default function UploadDialog({
           </button>
         </div>
         <p className="dialog-description">
-          Загрузите судебные приказы, исполнительные листы и постановления ФССП.
-          Тип и способ распознавания определятся автоматически.
+          PDF или XML · до 30 МБ на файл · до 100 файлов в пакете.
         </p>
         <input
           ref={input}

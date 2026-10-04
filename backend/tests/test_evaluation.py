@@ -71,3 +71,14 @@ def test_failed_negative_inference_is_not_a_true_negative():
     report = evaluate.evaluate_triage({}, ["failed.pdf"], {})
     assert report["true_negative"] == 0
     assert report["negative_inference_errors"] == ["failed.pdf"]
+    assert report["document_precision"] is None
+    assert report["document_f1"] is None
+    assert report["inference_coverage"] == 0
+
+
+def test_failed_file_does_not_get_credit_for_empty_labels():
+    rows = [{"Файл": "failed.pdf", "фио": "", "инн": "", "снилс": ""}]
+    report, mismatches = evaluate.evaluate_group(rows, {}, "ocr", "Файл")
+    assert report["exact_correct"] == report["normalized_correct"] == report["empty_correct"] == 0
+    assert report["inference_missing"] == 1
+    assert len(mismatches) == 3

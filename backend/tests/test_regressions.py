@@ -16,6 +16,7 @@ from app.export import export_xlsx, safe_cell
 from app.mail import MailService
 from app.main import create_app
 from app.model import supported
+from app.pdf_reader import render_page
 from app.pipeline import Worker
 from app.store import Store
 from fastapi.testclient import TestClient
@@ -60,6 +61,8 @@ def legal_result():
         (500, "Сумма 1500 рублей"),
         (0, "Остаток 200 рублей"),
         ("00123", "ИНН 001234567890"),
+        (500, "Сумма -500 рублей"),
+        (500, "Сумма 15.500 рублей"),
     ],
 )
 def test_model_cannot_ground_number_in_substring(candidate, quote):
@@ -74,13 +77,62 @@ def test_model_still_accepts_complete_numbers_and_leading_zero_identifier(candid
     assert supported(candidate, quote)
 
 
+def test_concurrent_corrections_do_not_lose_other_reviewers_edit(config, tmp_path):
+    app = create_app(config, run_worker=False)
+    doc_id, _ = register(app.state.store, tmp_path)
+    app.state.store.finish(doc_id, period_result())
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        before = client.get(f"/api/documents/{doc_id}").json()
+        first = client.patch(
+            f"/api/documents/{doc_id}",
+            json={
+                "revision": before["revision"],
+                "updates": {"rub_deb": 600},
+            },
+        )
+        assert first.status_code == 200
+        assert first.json()["revision"] == before["revision"] + 1
+        stale = client.patch(
+            f"/api/documents/{doc_id}",
+            json={
+                "revision": before["revision"],
+                "updates": {"rub_deb": 700},
+            },
+        )
+        assert stale.status_code == 409
+        saved = client.get(f"/api/documents/{doc_id}").json()
+        assert saved["result"]["fields"]["rub_deb"]["value"] == 600
+        assert len(saved["audit"]) == 1
+        assert client.patch(f"/api/documents/{doc_id}", json={"updates": {}}).status_code == 422
+
+
+def test_local_host_guard_and_private_cache(config):
+    with TestClient(create_app(config, run_worker=False), base_url="http://127.0.0.1") as client:
+        assert client.get("/api/documents", headers={"host": "attacker.example"}).status_code == 400
+        assert client.get("/api/documents", headers={"origin": "https://attacker.example"}).status_code == 403
+        response = client.get("/api/documents")
+        assert response.headers["cache-control"] == "no-store"
+        assert response.headers["referrer-policy"] == "no-referrer"
+
+
+def test_render_rejects_oversized_page_before_allocating_image(tmp_path):
+    import pymupdf
+
+    path = tmp_path / "oversized.pdf"
+    with pymupdf.open() as pdf:
+        pdf.new_page(width=50000, height=50000)
+        pdf.save(path)
+    with pytest.raises(ValueError, match="размер"):
+        render_page(path, 1)
+
+
 @pytest.mark.parametrize("format", ["xlsx", "csv"])
 def test_export_api_keeps_failed_documents_in_quality_report(config, tmp_path, format):
     app = create_app(config, run_worker=False)
     store = app.state.store
     doc_id, _ = register(store, tmp_path, "broken.pdf")
     store.fail(doc_id, "Повреждённый PDF: текст не извлечён")
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         response = client.get("/api/export", params={"format": format})
     assert response.status_code == 200
     if format == "xlsx":
@@ -113,10 +165,10 @@ def test_review_cannot_confirm_reversed_period_or_partially_save_rejected_edit(c
     store = app.state.store
     doc_id, _ = register(store, tmp_path)
     store.finish(doc_id, period_result())
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         response = client.patch(
             f"/api/documents/{doc_id}",
-            json={"updates": {"date_start": "2026-02-01"}, "reviewed": True},
+            json={"revision": 0, "updates": {"date_start": "2026-02-01"}, "reviewed": True},
         )
         assert response.status_code == 422
         saved = client.get(f"/api/documents/{doc_id}").json()
@@ -129,9 +181,10 @@ def test_unconfirmed_reversed_period_remains_visible_for_correction(config, tmp_
     app = create_app(config, run_worker=False)
     doc_id, _ = register(app.state.store, tmp_path)
     app.state.store.finish(doc_id, period_result())
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         response = client.patch(
-            f"/api/documents/{doc_id}", json={"updates": {"date_start": "2026-02-01"}, "reviewed": False}
+            f"/api/documents/{doc_id}",
+            json={"revision": 0, "updates": {"date_start": "2026-02-01"}, "reviewed": False},
         )
     assert response.status_code == 200
     saved = response.json()
@@ -144,8 +197,8 @@ def test_cleared_value_is_missing_and_audit_retains_previous_value(config, tmp_p
     app = create_app(config, run_worker=False)
     doc_id, _ = register(app.state.store, tmp_path)
     app.state.store.finish(doc_id, period_result())
-    with TestClient(app) as client:
-        response = client.patch(f"/api/documents/{doc_id}", json={"updates": {"rub_deb": ""}})
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        response = client.patch(f"/api/documents/{doc_id}", json={"revision": 0, "updates": {"rub_deb": ""}})
     assert response.status_code == 200
     saved = response.json()
     field = saved["result"]["fields"]["rub_deb"]
@@ -227,7 +280,7 @@ def test_smtp_refusal_records_failed_outbox_without_losing_extraction(config, tm
     monkeypatch.setattr(mail, "send", send_and_stop)
     worker.run()
     saved = store.get(doc_id)
-    assert saved["status"] == "review" and saved["error"] is None
+    assert saved["status"] == "ready" and saved["error"] is None
     assert saved["result"] == json.loads(extracted.model_dump_json())
     outbox = store.list_outbox()
     assert len(outbox) == 1 and outbox[0]["status"] == "failed"

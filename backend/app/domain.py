@@ -51,6 +51,7 @@ class ExtractionResult(BaseModel):
     needs_lawyer: bool = False
     pages: list[PageText] = Field(default_factory=list)
     engine: str = "local"
+    model_run: dict[str, Any] | None = None
 
 
 OCR_COLUMNS = [

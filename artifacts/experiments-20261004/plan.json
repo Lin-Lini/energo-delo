@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-10-04T15:48:39.645863+00:00",
+  "plan": {
+    "version": 1,
+    "seed": 20261004,
+    "max_concurrency": 2,
+    "baseline_results": "artifacts/results-final-local.json",
+    "cases": [
+      "ocr/orders_electronic/ocr_006.pdf",
+      "ocr/writs_scan/ocr_015.pdf",
+      "ocr/writs_electronic/ocr_017.pdf",
+      "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml",
+      "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    ],
+    "variants": [
+      {
+        "id": "hybrid-qwen-high",
+        "architecture": "missing_only",
+        "profile": "proxy-qwen",
+        "prompt": "qwen",
+        "reasoning": "high"
+      },
+      {
+        "id": "hybrid-generic-high",
+        "architecture": "missing_only",
+        "profile": "proxy-qwen",
+        "prompt": "generic",
+        "reasoning": "high"
+      },
+      {
+        "id": "hybrid-prose-high",
+        "architecture": "missing_only",
+        "profile": "proxy-qwen",
+        "prompt": "prose",
+        "reasoning": "high"
+      },
+      {
+        "id": "hybrid-fewshot-high",
+        "architecture": "missing_only",
+        "profile": "proxy-qwen",
+        "prompt": "fewshot",
+        "reasoning": "high"
+      },
+      {
+        "id": "hybrid-qwen-medium",
+        "architecture": "missing_only",
+        "profile": "proxy-qwen",
+        "prompt": "qwen",
+        "reasoning": "medium"
+      },
+      {
+        "id": "model-fields-qwen-high",
+        "architecture": "model_fields",
+        "profile": "proxy-qwen",
+        "prompt": "qwen",
+        "reasoning": "high"
+      }
+    ]
+  },
+  "baseline_sha256": "cd9775a4feff3bcb7ca532500b790b88f9f5a29d11354f1e7ec7191067d225f3",
+  "input_sha256": {
+    "ocr/orders_electronic/ocr_006.pdf": "ec452ff912731f191765054ea974b822ad120f14a45ffb06288b2c74ee8ae6c0",
+    "ocr/writs_scan/ocr_015.pdf": "9f622e0e2d0853b74d09b7028145b421e999415722b3be4706e81321ab5bb58c",
+    "ocr/writs_electronic/ocr_017.pdf": "a67e89e32580a53f492f93c5bcb9d94eac0ea5882d4bdf6a88e3ce8746ec47a1",
+    "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml": "e77706119420543cae2a2022a8cf1b043f11567f1776cab5b4bd75b175cccef2",
+    "fssp/O_IP_ACT_RETURN/fssp_018.pdf": "15de21e35c5d99c7caab56796219b7dcb147ee9b3f82f9bdffa2214fb628667c"
+  },
+  "schedule": [
+    {
+      "variant": "hybrid-qwen-medium",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "model-fields-qwen-high",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-generic-high",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-high",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    },
+    {
+      "variant": "model-fields-qwen-high",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "model-fields-qwen-high",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "hybrid-prose-high",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "hybrid-fewshot-high",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-prose-high",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    },
+    {
+      "variant": "hybrid-fewshot-high",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "hybrid-fewshot-high",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "hybrid-qwen-high",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-prose-high",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "model-fields-qwen-high",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "hybrid-qwen-high",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "hybrid-qwen-medium",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-prose-high",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "model-fields-qwen-high",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-medium",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    },
+    {
+      "variant": "hybrid-fewshot-high",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-high",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-medium",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "hybrid-generic-high",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "hybrid-fewshot-high",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "hybrid-generic-high",
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_014.xml"
+    },
+    {
+      "variant": "hybrid-prose-high",
+      "file": "ocr/writs_electronic/ocr_017.pdf"
+    },
+    {
+      "variant": "hybrid-generic-high",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-medium",
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf"
+    },
+    {
+      "variant": "hybrid-qwen-high",
+      "file": "ocr/writs_scan/ocr_015.pdf"
+    },
+    {
+      "variant": "hybrid-generic-high",
+      "file": "ocr/orders_electronic/ocr_006.pdf"
+    }
+  ],
+  "criteria": [
+    "populated_precision",
+    "nonempty_accuracy",
+    "automatic_mismatches",
+    "review_fields",
+    "failures",
+    "usage",
+    "latency"
+  ],
+  "source": "declared open development subset, not an independent holdout",
+  "no_training": true,
+  "no_mail": true,
+  "max_requests": 30
+}

@@ -24,7 +24,6 @@ import {
   StatusBadge,
   fieldLabel,
   messageOf,
-  percent,
   prettyDate,
   typeLabel,
   useDialog,
@@ -55,6 +54,9 @@ export default function DocumentViewer({
   const [retrying, setRetrying] = useState(false);
   const [showText, setShowText] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [fieldFilter, setFieldFilter] = useState<
+    "all" | "attention" | "missing"
+  >("all");
   const panel = useRef<HTMLDivElement>(null);
   useDialog(panel, onClose);
 
@@ -82,6 +84,15 @@ export default function DocumentViewer({
   useEffect(() => {
     if (document?.document_type === "legal_act") setTab("markers");
   }, [document?.document_type]);
+  useEffect(() => {
+    setFieldFilter(
+      Object.values(document?.result?.fields || {}).some(
+        (field) => field.status === "uncertain",
+      )
+        ? "attention"
+        : "all",
+    );
+  }, [document?.id]);
 
   async function save(reviewed = false) {
     setSaving(true);
@@ -89,6 +100,7 @@ export default function DocumentViewer({
       await request(`/documents/${encodeURIComponent(id)}`, {
         method: "PATCH",
         body: JSON.stringify({
+          revision: document?.revision,
           updates: Object.fromEntries(
             Object.entries(edits).map(([key, value]) => [
               key,
@@ -137,6 +149,19 @@ export default function DocumentViewer({
 
   const result = document?.result;
   const fields = Object.entries(result?.fields || {});
+  const attentionCount = fields.filter(
+    ([, field]) => field.status === "uncertain",
+  ).length;
+  const missingCount = fields.filter(
+    ([, field]) => field.value === null || field.value === "",
+  ).length;
+  const visibleFields = fields.filter(
+    ([, field]) =>
+      fieldFilter === "all" ||
+      (fieldFilter === "attention"
+        ? field.status === "uncertain"
+        : field.value === null || field.value === ""),
+  );
   const currentPage = result?.pages.find((item) => item.number === page);
   const activeField = selectedField ? result?.fields[selectedField] : null;
   const xml = document?.filename.toLowerCase().endsWith(".xml");
@@ -261,8 +286,6 @@ export default function DocumentViewer({
                       : xml
                         ? "Структурированные данные XML"
                         : "Текст документа"}
-                    {currentPage?.confidence != null &&
-                      ` · ${percent(currentPage.confidence)}`}
                   </span>
                   <div>
                     <button
@@ -390,7 +413,47 @@ export default function DocumentViewer({
                         </Empty>
                       ) : (
                         <div className="fields-list">
-                          {fields.map(([name, field]) => {
+                          <div
+                            className="field-filters"
+                            role="group"
+                            aria-label="Показать поля"
+                          >
+                            <button
+                              aria-pressed={fieldFilter === "all"}
+                              onClick={() => setFieldFilter("all")}
+                            >
+                              Все ({fields.length})
+                            </button>
+                            <button
+                              aria-pressed={fieldFilter === "attention"}
+                              onClick={() => setFieldFilter("attention")}
+                            >
+                              Спорные ({attentionCount})
+                            </button>
+                            <button
+                              aria-pressed={fieldFilter === "missing"}
+                              onClick={() => setFieldFilter("missing")}
+                            >
+                              Не найдены ({missingCount})
+                            </button>
+                          </div>
+                          {visibleFields.length === 0 && (
+                            <Empty
+                              title={
+                                fieldFilter === "attention"
+                                  ? "Нет спорных значений"
+                                  : "Нет пропусков"
+                              }
+                            >
+                              <button
+                                className="button small"
+                                onClick={() => setFieldFilter("all")}
+                              >
+                                Показать все поля
+                              </button>
+                            </Empty>
+                          )}
+                          {visibleFields.map(([name, field]) => {
                             const missing =
                               field.value === null || field.value === "";
                             const dirty = Object.hasOwn(edits, name);
@@ -474,18 +537,24 @@ export default function DocumentViewer({
                                     </span>
                                   ) : missing ? (
                                     <>
-                                      <span className="confidence-dot low" />{" "}
-                                      Требуется проверка
+                                      <span className="confidence-dot low" /> Не
+                                      найдено
                                     </>
                                   ) : (
                                     <>
                                       <span
-                                        className={`confidence-dot ${field.confidence < 0.8 ? "low" : ""}`}
+                                        className={`confidence-dot ${field.status === "uncertain" ? "low" : ""}`}
                                       />
                                       {field.status === "corrected" ||
                                       field.status === "manual"
                                         ? "Уточнено сотрудником"
-                                        : `Уверенность ${percent(field.confidence)}`}
+                                        : field.status === "uncertain"
+                                          ? "Проверьте источник"
+                                          : field.evidence?.method?.includes(
+                                                "verified_rule",
+                                              )
+                                            ? "Проверено автоматически"
+                                            : "Из источника"}
                                       {field.evidence?.method && (
                                         <span className="method-label">
                                           {[
@@ -555,7 +624,7 @@ export default function DocumentViewer({
                                 <p>Совпадение в резолютивной части</p>
                               )}
                               <span className="marker-confidence">
-                                Уверенность {percent(marker.confidence)}
+                                Совпадение маркера
                               </span>
                             </button>
                           ))}
@@ -628,9 +697,7 @@ export default function DocumentViewer({
                         Несохранённые изменения
                       </span>
                     ) : (
-                      <span className="muted">
-                        Оригинал доступен для сверки
-                      </span>
+                      <span className="muted"></span>
                     )}
                   </div>
                   <div>

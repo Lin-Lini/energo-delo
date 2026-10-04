@@ -1,17 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  AlertCircle,
-  ChevronRight,
-  FileCheck2,
-  FileSearch,
-  FolderOpen,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { AlertCircle, Cpu, Mail, RefreshCw } from "lucide-react";
 import { request } from "./api";
-import { Loading, messageOf } from "./ui";
+import { messageOf } from "./ui";
 import type { Overview } from "./types";
 
 export default function SettingsView({
@@ -19,155 +9,153 @@ export default function SettingsView({
 }: {
   overview: Overview | null;
 }) {
-  const [settings, setSettings] = useState<Record<string, unknown> | null>(
-    null,
-  );
+  const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [check, setCheck] = useState<{
+    available: boolean;
+    message: string;
+  } | null>(null);
   useEffect(() => {
     request<Record<string, unknown>>("/settings")
       .then(setSettings)
       .catch((e) => setError(messageOf(e)));
   }, []);
   const local = overview?.model.provider === "local";
+  const checked = check || overview?.model.check;
+  const available = local ? overview?.model.available : checked?.available;
+  const status = local
+    ? "Локальный"
+    : checked
+      ? checked.available
+        ? "Проверена"
+        : "Ошибка"
+      : overview?.model.configured
+        ? "Не проверена"
+        : "Не настроена";
+  async function checkConnection() {
+    setChecking(true);
+    setError("");
+    try {
+      setCheck(await request("/models/check", { method: "POST" }));
+    } catch (e) {
+      setError(messageOf(e));
+    } finally {
+      setChecking(false);
+    }
+  }
   return (
     <div className="settings-view">
-      <div className="settings-hero">
-        <div className="settings-hero-icon">
-          <ShieldCheck size={35} strokeWidth={1.4} />
+      {error && (
+        <div className="inline-error">
+          <AlertCircle size={17} />
+          {error}
         </div>
-        <div>
-          <span className="eyebrow">КОНТРОЛИРУЕМЫЙ ПРОЦЕСС</span>
-          <h2>От документа к данным — с проверкой на каждом шаге</h2>
-          <p>
-            Распознавание, извлечение, проверка и юридический отбор объединены в
-            одном рабочем пространстве.
-          </p>
-        </div>
-      </div>
+      )}
       <div className="settings-grid">
         <section className="settings-card">
           <div className="settings-card-heading">
-            <Zap size={21} />
-            <h3>Движок обработки</h3>
+            <Cpu size={20} />
+            <h3>Модель</h3>
+            <span
+              className={`status-badge ${available ? "status-ready" : "status-review"}`}
+            >
+              {status}
+            </span>
           </div>
           <dl>
             <div>
-              <dt>Провайдер</dt>
-              <dd>{overview?.model.provider || "—"}</dd>
+              <dt>Профиль</dt>
+              <dd>{overview?.model.profile || "—"}</dd>
             </div>
             <div>
-              <dt>Модель / движок</dt>
+              <dt>Модель</dt>
               <dd>{overview?.model.name || "—"}</dd>
             </div>
             <div>
-              <dt>Состояние</dt>
+              <dt>Провайдер</dt>
               <dd>
-                <span
-                  className={`status-badge ${overview?.model.available ? "status-ready" : "status-review"}`}
-                >
-                  {overview?.model.available ? "Доступен" : "Не подключён"}
-                </span>
+                {overview?.model.profile?.startsWith("proxy-")
+                  ? "ProxyAPI"
+                  : overview?.model.provider || "—"}
               </dd>
             </div>
           </dl>
-          <p className="settings-note">
-            {local
-              ? "Локальный режим использует OCR и правила извлечения. Для сложных формулировок можно подключить модель через сменный API-адаптер."
-              : "Модель подключается через сменный адаптер. Настройки задаются в конфигурации сервера."}
-          </p>
+          {!local && (
+            <div className="settings-actions">
+              <button
+                className="button secondary"
+                onClick={checkConnection}
+                disabled={checking || !overview?.model.configured}
+                title="Короткий платный запрос без документов"
+              >
+                <RefreshCw size={15} className={checking ? "spin" : ""} />
+                {checking ? "Проверяем…" : "Проверить подключение"}
+              </button>
+              {checked && <span role="status">{checked.message}</span>}
+            </div>
+          )}
         </section>
         <section className="settings-card">
           <div className="settings-card-heading">
-            <Mail size={21} />
-            <h3>Маршрутизация актов</h3>
+            <Mail size={20} />
+            <h3>Почта</h3>
           </div>
           <dl>
             <div>
-              <dt>Почтовый режим</dt>
+              <dt>Доставка</dt>
               <dd>
-                {overview?.mail_mode === "smtp" ? "SMTP" : "Локальный ящик"}
+                {overview?.mail_mode === "smtp"
+                  ? "SMTP"
+                  : "Демонстрационный ящик"}
               </dd>
             </div>
             <div>
-              <dt>Основание направления</dt>
-              <dd>Фразы-маркеры из кейса</dd>
+              <dt>Получатель</dt>
+              <dd>{String(settings.mail_to || "—")}</dd>
             </div>
             <div>
-              <dt>Вложение</dt>
-              <dd>Оригинальный судебный акт</dd>
+              <dt>Отправка актов</dt>
+              <dd>{settings.auto_mail ? "Автоматически" : "Вручную"}</dd>
             </div>
           </dl>
-          <p className="settings-note">
-            Повторная отправка одного и того же акта контролируется. История
-            писем доступна в почтовом ящике.
-          </p>
         </section>
       </div>
-      <section className="settings-card pipeline-card">
-        <h3>Путь документа</h3>
-        <ol className="pipeline" aria-label="Этапы обработки документа">
-          {[
-            { icon: FolderOpen, title: "Приём", text: "PDF и XML" },
-            {
-              icon: FileSearch,
-              title: "Распознавание",
-              text: "Текстовый слой / OCR",
-            },
-            {
-              icon: Sparkles,
-              title: "Извлечение",
-              text: "Поля и подтверждения",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Валидация",
-              text: "Пропуски и противоречия",
-            },
-            { icon: FileCheck2, title: "Результат", text: "Таблица и письма" },
-          ].map((step, index) => (
-            <li className="pipeline-step" key={step.title}>
-              <span className="pipeline-icon">
-                <step.icon size={20} aria-hidden="true" />
-              </span>
-              <strong>{step.title}</strong>
-              <p>{step.text}</p>
-              {index < 4 && (
-                <ChevronRight
-                  className="pipeline-arrow"
-                  size={17}
-                  aria-hidden="true"
-                />
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
       <section className="settings-card">
-        <h3>Текущая конфигурация</h3>
-        <p className="settings-note">
-          Параметры сервера. Секретные значения не отображаются.
-        </p>
-        {error ? (
-          <div className="inline-error">
-            <AlertCircle size={17} />
-            {error}
+        <h3>Обработка</h3>
+        <dl>
+          <div>
+            <dt>Параллельных процессов</dt>
+            <dd>{String(settings.worker_processes || "—")}</dd>
           </div>
-        ) : !settings ? (
-          <Loading />
-        ) : (
+          <div>
+            <dt>Размер файла</dt>
+            <dd>{String(settings.max_file_mb || "—")} МБ</dd>
+          </div>
+          <div>
+            <dt>Страниц в PDF</dt>
+            <dd>до {String(settings.max_pages || "—")}</dd>
+          </div>
+          <div>
+            <dt>Распознавание</dt>
+            <dd>Текст / OCR / XML</dd>
+          </div>
+        </dl>
+        <details className="technical-settings">
+          <summary>Конфигурация сервера</summary>
+          <p>
+            Профили: config/models.local.toml. Изменения применяются после
+            перезапуска.
+          </p>
           <div className="config-grid">
             {Object.entries(settings).map(([key, value]) => (
               <div key={key}>
                 <span>{key}</span>
-                <code>
-                  {typeof value === "object"
-                    ? JSON.stringify(value, null, 2)
-                    : String(value)}
-                </code>
+                <code>{String(value ?? "—")}</code>
               </div>
             ))}
           </div>
-        )}
+        </details>
       </section>
     </div>
   );

@@ -41,7 +41,7 @@ cp -n .env.example .env
 docker compose up -d --wait --force-recreate
 ```
 
-Compose передаёт `.env` контейнеру; файл и его секреты не копируются в образ. `ENERGO_RUNTIME_DIR` и `ENERGO_CACHE_DIR` внутри Compose фиксированы на подключённые каталоги, чтобы сохранять данные. Перечень настроек модели и внешнего SMTP описан в README. Для сервиса модели, работающего на компьютере с Docker Desktop, в `ENERGO_MODEL_BASE_URL` используйте `host.docker.internal` вместо `localhost`.
+Compose передаёт `.env` контейнеру; файл и его секреты не копируются в образ. `ENERGO_RUNTIME_DIR` и `ENERGO_CACHE_DIR` внутри Compose фиксированы на подключённые каталоги, чтобы сохранять данные. Модель и токен задаются в `config/models.local.toml` и `config/secrets.local.toml`, см. [инструкцию](models.md). Каталог `config/` подключён только для чтения. `.env` предназначен для порта и SMTP, его модельные параметры приложением не используются. После смены профиля выполните `docker compose restart`. Для локального сервера модели на компьютере с Docker Desktop используйте `http://host.docker.internal:8000/v1` в `base_url`.
 
 ## Если порт занят
 

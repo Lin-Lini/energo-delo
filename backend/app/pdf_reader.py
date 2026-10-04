@@ -105,4 +105,7 @@ def render_page(path: Path, number: int) -> bytes:
     with pymupdf.open(path) as pdf:
         if number < 1 or number > len(pdf):
             raise ValueError("Страница не найдена")
-        return pdf[number - 1].get_pixmap(dpi=135, colorspace=pymupdf.csRGB).tobytes("png")
+        page = pdf[number - 1]
+        if page.rect.width * page.rect.height > 2_500_000:
+            raise ValueError("Слишком большой размер страницы PDF.")
+        return page.get_pixmap(dpi=135, colorspace=pymupdf.csRGB).tobytes("png")

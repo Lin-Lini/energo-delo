@@ -32,7 +32,7 @@ def test_retry_only_failed_documents(tmp_path):
     app = create_app(Settings(runtime_dir=tmp_path), run_worker=False)
     store = app.state.store
     doc_id, _ = store.add_document("test.pdf", tmp_path / "test.pdf", "hash", store.create_batch())
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         assert client.post(f"/api/documents/{doc_id}/retry").status_code == 409
         store.fail(doc_id, "Temporary OCR failure")
         assert client.post(f"/api/documents/{doc_id}/retry").status_code == 202

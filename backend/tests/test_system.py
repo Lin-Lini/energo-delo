@@ -32,7 +32,7 @@ def xml_body():
 
 def test_upload_duplicates_bad_formats_and_origins(tmp_path):
     app = create_app(config(tmp_path), run_worker=False)
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         assert client.post("/api/batches", files={"files": ("bad.exe", b"x")}).status_code == 415
         assert client.post("/api/batches", files={"files": ("empty.pdf", b"")}).status_code == 422
         one = client.post("/api/batches", files={"files": ("../../a.xml", xml_body())})
@@ -64,20 +64,27 @@ def test_corrections_validation_audit_and_original(tmp_path):
         },
     )
     store.finish(doc_id, result)
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         assert (
-            client.patch(f"/api/documents/{doc_id}", json={"updates": {"rub_deb": "NaN"}}).status_code == 422
-        )
-        assert (
-            client.patch(f"/api/documents/{doc_id}", json={"updates": {"DocDate": "2025-02-30"}}).status_code
+            client.patch(
+                f"/api/documents/{doc_id}", json={"revision": 0, "updates": {"rub_deb": "NaN"}}
+            ).status_code
             == 422
         )
         assert (
-            client.patch(f"/api/documents/{doc_id}", json={"updates": {"FileName": "wrong"}}).status_code
+            client.patch(
+                f"/api/documents/{doc_id}", json={"revision": 0, "updates": {"DocDate": "2025-02-30"}}
+            ).status_code
+            == 422
+        )
+        assert (
+            client.patch(
+                f"/api/documents/{doc_id}", json={"revision": 0, "updates": {"FileName": "wrong"}}
+            ).status_code
             == 422
         )
         updated = client.patch(
-            f"/api/documents/{doc_id}", json={"updates": {"rub_deb": "0"}, "reviewed": True}
+            f"/api/documents/{doc_id}", json={"revision": 0, "updates": {"rub_deb": "0"}, "reviewed": True}
         ).json()
         assert updated["result"]["fields"]["rub_deb"]["value"] == 0
         assert updated["audit"][0]["payload"]["rub_deb"]["before"]["value"] == 12.3

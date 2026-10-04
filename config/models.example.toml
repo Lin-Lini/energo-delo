@@ -1,0 +1,65 @@
+# Copy to models.local.toml, then select ONE active_profile and restart the server.
+# With this example alone the application works offline, without API credentials.
+version = 1
+active_profile = "local"
+secrets_file = "secrets.local.toml"
+
+[profiles.local]
+provider = "local"
+model = "local-rules"
+
+# Alternative semifinal profile: model explicitly named in the case.
+# Full vendor/model ID is required for ProxyAPI's unified endpoint.
+[profiles.proxy-gpt-oss]
+provider = "openai-compatible"
+base_url = "https://api.proxyapi.ru/v1"
+model = "openai/gpt-oss-120b"
+secret = "proxyapi"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 16000
+reasoning_effort = "high"
+response_format = "json_object"
+retries = 1
+
+# Working team choice, explicitly named in the case. Current pipeline sends OCR TEXT;
+# selecting this profile does not automatically enable vision.
+[profiles.proxy-qwen]
+prompt_variant = "qwen"
+provider = "openai-compatible"
+base_url = "https://api.proxyapi.ru/v1"
+model = "qwen/qwen3.6-35b-a3b"
+secret = "proxyapi"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 16000
+reasoning_effort = "high"
+response_format = "json_object"
+retries = 1
+
+# Final: Yandex's OWN text model. Replace YOUR_FOLDER_ID in both places.
+# ART is an image generator and is not an extraction model.
+# Verify model availability and structured-output support in your AI Studio project.
+[profiles.yandex-alice]
+provider = "yandex"
+base_url = "https://ai.api.cloud.yandex.net/v1"
+model = "gpt://YOUR_FOLDER_ID/aliceai-llm"
+project = "YOUR_FOLDER_ID"
+secret = "yandex"
+auth_scheme = "Api-Key"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 12000
+response_format = "json_schema"
+temperature = 0.0
+retries = 1
+
+# Local OpenAI-compatible inference server, e.g. vLLM.
+[profiles.local-llm]
+provider = "openai-compatible"
+base_url = "http://localhost:8000/v1"
+model = "openai/gpt-oss-120b"
+timeout_seconds = 120
+max_context_chars = 90000
+max_output_tokens = 16000
+response_format = "json_object"
