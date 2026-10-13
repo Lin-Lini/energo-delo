@@ -257,8 +257,18 @@ class Store:
     ):
         clauses, params = [], []
         if query:
-            clauses.append("instr(CASEFOLD(d.filename),?)>0")
-            params.append(query.casefold())
+            expressions = ["d.filename"] + [
+                f"json_extract(d.result,'$.fields.\"{key}\".value')"
+                for key in ("дело_номер", "IdDeloNo", "IdDocNo", "IpNo", "фио", "DbtrName", "инн", "снилс")
+            ]
+            clauses.append(
+                "("
+                + " OR ".join(
+                    f"instr(CASEFOLD(COALESCE(CAST({value} AS TEXT),'')),?)>0" for value in expressions
+                )
+                + ")"
+            )
+            params.extend([query.casefold()] * len(expressions))
         if status == "lawyer":
             clauses.append("json_extract(d.summary_json,'$.needs_lawyer')=1")
         elif status != "all":

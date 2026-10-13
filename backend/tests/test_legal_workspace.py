@@ -200,3 +200,21 @@ def test_queue_preserves_uncertain_fact_and_source_quote(workspace):
         )
     fact = client.get("/api/legal-workspace?query=2-0/2026").json()["items"][0]["document"]["facts"]["дз_осн"]
     assert fact["status"] == "uncertain" and fact["evidence"]["quote"].startswith("Просит")
+
+
+def test_registry_search_uses_case_debtor_identifiers_and_pagination(workspace):
+    client, store, ids = workspace
+    for query in ("ИВАНОВ", "2-0/2026"):
+        result = client.get("/api/documents", params={"query": query, "page": 1, "page_size": 10}).json()
+        assert [d["id"] for d in result["items"]] == [ids[0]]
+    result = store.get(ids[0])["result"]
+    result["fields"]["инн"] = {
+        "value": "123456789012",
+        "status": "extracted",
+        "confidence": 1,
+        "evidence": {},
+    }
+    with store.connect() as db:
+        db.execute("UPDATE documents SET result=? WHERE id=?", (json.dumps(result), ids[0]))
+    assert client.get("/api/documents?query=123456789012&page=1").json()["total"] == 1
+    assert client.get("/api/documents?query=%25&page=1").json()["total"] == 0
