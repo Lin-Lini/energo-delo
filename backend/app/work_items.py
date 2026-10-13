@@ -5,26 +5,72 @@ import uuid
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
 from app.store import Store, now
 
+TaskStatus = Literal["open", "in_progress", "waiting", "completed"]
+Priority = Literal["low", "normal", "high", "urgent"]
+TaskKind = Literal["review", "objection", "claim", "enforcement", "other"]
 
-class TaskCreate(BaseModel):
+
+class ChecklistItem(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    label: str = Field(min_length=1, max_length=300)
+    done: bool = False
+    required: bool = True
+
+
+class TaskFields(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    @field_validator("checklist", check_fields=False)
+    @classmethod
+    def unique_checklist(cls, items):
+        if items is not None and len({item.id for item in items}) != len(items):
+            raise ValueError("Пункты проверки должны иметь разные идентификаторы")
+        return items
+
+    @field_validator("tags", check_fields=False)
+    @classmethod
+    def clean_tags(cls, items):
+        if items is None:
+            return None
+        cleaned = list(dict.fromkeys(item.strip() for item in items if item.strip()))
+        if any(len(item) > 40 for item in cleaned):
+            raise ValueError("Метка не может быть длиннее 40 символов")
+        return cleaned
+
+
+class TaskCreate(TaskFields):
     model_config = ConfigDict(extra="forbid")
     document_id: str
     assignee: str = Field(default="", max_length=120)
     due_at: AwareDatetime | None = None
+    title: str = Field(default="", max_length=200)
+    kind: TaskKind = "review"
+    priority: Priority = "normal"
+    tags: list[str] = Field(default_factory=list, max_length=12)
+    checklist: list[ChecklistItem] = Field(default_factory=list, max_length=30)
+    reason: str = Field(default="", max_length=1500)
+    due_note: str = Field(default="", max_length=500)
 
 
-class TaskUpdate(BaseModel):
+class TaskUpdate(TaskFields):
     model_config = ConfigDict(extra="forbid")
     revision: int = Field(ge=0)
     assignee: str | None = Field(default=None, max_length=120)
-    status: Literal["open", "in_progress", "completed"] | None = None
+    status: TaskStatus | None = None
     comment: str | None = Field(default=None, max_length=3000)
     resolution: str | None = Field(default=None, max_length=3000)
     due_at: AwareDatetime | None = None
+    title: str | None = Field(default=None, max_length=200)
+    kind: TaskKind | None = None
+    priority: Priority | None = None
+    tags: list[str] | None = Field(default=None, max_length=12)
+    checklist: list[ChecklistItem] | None = Field(default=None, max_length=30)
+    due_note: str | None = Field(default=None, max_length=500)
 
 
 class LinkCreate(BaseModel):
@@ -52,6 +98,26 @@ class WorkService:
                     PRIMARY KEY(source_id,target_id)
                 );
             """)
+            columns = {r[1] for r in db.execute("PRAGMA table_info(legal_tasks)")}
+            for name, default in {
+                "title": "''",
+                "kind": "'review'",
+                "priority": "'normal'",
+                "tags": "'[]'",
+                "checklist": "'[]'",
+                "reason": "''",
+                "due_note": "''",
+            }.items():
+                if name not in columns:
+                    db.execute(f"ALTER TABLE legal_tasks ADD COLUMN {name} TEXT NOT NULL DEFAULT {default}")
+            db.execute("CREATE INDEX IF NOT EXISTS legal_tasks_status_due ON legal_tasks(status,due_at)")
+
+    @staticmethod
+    def task_row(row):
+        value = dict(row)
+        for key in ("tags", "checklist"):
+            value[key] = json.loads(value[key])
+        return value
 
     def document(self, document_id):
         row = self.store.get(document_id)
@@ -73,7 +139,7 @@ class WorkService:
                 params.append(value)
         with self.store.connect() as db:
             return [
-                dict(r)
+                self.task_row(r)
                 for r in db.execute(
                     "SELECT * FROM legal_tasks"
                     + (" WHERE " + " AND ".join(clauses) if clauses else "")
@@ -86,22 +152,26 @@ class WorkService:
         if name and self.assignees is not None and name not in self.assignees:
             raise HTTPException(422, "Выберите зарегистрированного юриста или администратора")
 
-    def create(self, payload, actor):
+    def create(self, payload, actor, role="admin"):
         self.valid_assignee(payload.assignee)
+        if role == "operator" and any(item.done for item in payload.checklist):
+            raise HTTPException(403, "Оператор создаёт список проверки без отметок о выполнении")
         row = self.document(payload.document_id)
-        if not row["result"] or not row["result"]["needs_lawyer"]:
-            raise HTTPException(409, "Документ не направлен на юридическую проверку")
+        if not row["result"]:
+            raise HTTPException(409, "Дождитесь обработки документа")
         with self.store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             existing = db.execute(
                 "SELECT * FROM legal_tasks WHERE document_id=?", (payload.document_id,)
             ).fetchone()
             if existing:
-                return dict(existing)
+                return self.task_row(existing)
+            if not row["result"]["needs_lawyer"] and len(payload.reason.strip()) < 3:
+                raise HTTPException(409, "Укажите основание ручного поручения юристу")
             task_id = uuid.uuid4().hex
             stamp = now()
             db.execute(
-                "INSERT INTO legal_tasks VALUES(?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO legal_tasks(id,document_id,assignee,status,comment,resolution,due_at,revision,created_at,updated_at,title,kind,priority,tags,checklist,reason,due_note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     task_id,
                     payload.document_id,
@@ -113,6 +183,13 @@ class WorkService:
                     0,
                     stamp,
                     stamp,
+                    payload.title,
+                    payload.kind,
+                    payload.priority,
+                    json.dumps(payload.tags, ensure_ascii=False),
+                    json.dumps([item.model_dump() for item in payload.checklist], ensure_ascii=False),
+                    payload.reason,
+                    payload.due_note,
                 ),
             )
             self.audit(
@@ -120,15 +197,23 @@ class WorkService:
                 payload.document_id,
                 "task_created",
                 actor,
-                {"task_id": task_id, "assignee": payload.assignee},
+                {"task_id": task_id, **payload.model_dump(mode="json", exclude={"document_id"})},
             )
-            return dict(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
+            return self.task_row(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
 
     def update(self, task_id, payload, actor, role):
         changes = payload.model_dump(mode="json", exclude_unset=True)
         changes.pop("revision")
-        if role == "operator" and set(changes) - {"assignee", "due_at"}:
-            raise HTTPException(403, "Оператор может назначать ответственного и срок")
+        if role == "operator" and set(changes) - {
+            "assignee",
+            "due_at",
+            "due_note",
+            "title",
+            "kind",
+            "priority",
+            "tags",
+        }:
+            raise HTTPException(403, "Оператор может менять параметры поручения, ответственного и срок")
         with self.store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone()
@@ -138,22 +223,46 @@ class WorkService:
                 raise HTTPException(403, "Доступно только собственное назначенное задание")
             if row["revision"] != payload.revision:
                 raise HTTPException(409, "Задание изменено другим сотрудником")
-            updated = dict(row) | changes
+            updated = self.task_row(row) | changes
             self.valid_assignee(updated["assignee"])
-            if any(updated[k] is None for k in ("assignee", "status", "comment", "resolution")):
+            if any(
+                updated[k] is None
+                for k in (
+                    "assignee",
+                    "status",
+                    "comment",
+                    "resolution",
+                    "title",
+                    "kind",
+                    "priority",
+                    "tags",
+                    "checklist",
+                    "due_note",
+                )
+            ):
                 raise HTTPException(422, "Поля задания не могут быть null")
             if updated["status"] != "open" and not updated["assignee"].strip():
                 raise HTTPException(422, "Для работы с заданием требуется ответственный")
             if updated["status"] == "completed" and not updated["resolution"].strip():
                 raise HTTPException(422, "Укажите результат юридической работы")
+            if updated["status"] == "completed" and any(
+                item["required"] and not item["done"] for item in updated["checklist"]
+            ):
+                raise HTTPException(422, "Завершите обязательные пункты проверки")
             db.execute(
-                "UPDATE legal_tasks SET assignee=?,status=?,comment=?,resolution=?,due_at=?,revision=revision+1,updated_at=? WHERE id=?",
+                "UPDATE legal_tasks SET assignee=?,status=?,comment=?,resolution=?,due_at=?,due_note=?,title=?,kind=?,priority=?,tags=?,checklist=?,revision=revision+1,updated_at=? WHERE id=?",
                 (
                     updated["assignee"],
                     updated["status"],
                     updated["comment"],
                     updated["resolution"],
                     updated["due_at"],
+                    updated["due_note"],
+                    updated["title"],
+                    updated["kind"],
+                    updated["priority"],
+                    json.dumps(updated["tags"], ensure_ascii=False),
+                    json.dumps(updated["checklist"], ensure_ascii=False),
                     now(),
                     task_id,
                 ),
@@ -161,7 +270,7 @@ class WorkService:
             self.audit(
                 db, row["document_id"], "task_updated", actor, {"task_id": task_id, "changes": changes}
             )
-            return dict(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
+            return self.task_row(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
 
     @staticmethod
     def case_numbers(row):
@@ -313,7 +422,7 @@ def work_router(service):
 
     @router.post("/api/legal-tasks", status_code=201)
     def create(payload: TaskCreate, request: Request):
-        return service.create(payload, request.state.actor)
+        return service.create(payload, request.state.actor, request.state.role)
 
     @router.patch("/api/legal-tasks/{task_id}")
     def update(task_id: str, payload: TaskUpdate, request: Request):

@@ -159,6 +159,27 @@ def test_lawyer_cannot_modify_another_assignment(product):
         ).status_code
         == 403
     )
+
+
+def test_operator_can_assign_but_not_claim_completed_checklist(product):
+    _, _, client, ids, headers = product
+    item = {"id": "source", "label": "Сверить источник", "done": True}
+    payload = {"document_id": ids[0], "assignee": "lawyer", "checklist": [item]}
+    assert client.post("/api/legal-tasks", json=payload, headers=headers["operator"]).status_code == 403
+    payload["checklist"][0]["done"] = False
+    task = client.post("/api/legal-tasks", json=payload, headers=headers["operator"]).json()
+    assert (
+        client.patch(
+            "/api/legal-tasks/" + task["id"],
+            json={"revision": 0, "checklist": [item | {"done": True}]},
+            headers=headers["operator"],
+        ).status_code
+        == 403
+    )
+    public = client.get("/api/legal-workspace/options", headers=headers["lawyer"]).json()
+    assert public["role"] == "lawyer" and public["actor"] == "lawyer"
+    assert set(public["assignees"]) == {"admin", "lawyer", "another-lawyer"}
+    assert not any("token" in key.lower() for key in public)
     assert (
         client.patch(
             "/api/legal-tasks/" + task["id"],
