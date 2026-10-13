@@ -152,8 +152,10 @@ class WorkService:
         if name and self.assignees is not None and name not in self.assignees:
             raise HTTPException(422, "Выберите зарегистрированного юриста или администратора")
 
-    def create(self, payload, actor):
+    def create(self, payload, actor, role="admin"):
         self.valid_assignee(payload.assignee)
+        if role == "operator" and any(item.done for item in payload.checklist):
+            raise HTTPException(403, "Оператор создаёт список проверки без отметок о выполнении")
         row = self.document(payload.document_id)
         if not row["result"]:
             raise HTTPException(409, "Дождитесь обработки документа")
@@ -420,7 +422,7 @@ def work_router(service):
 
     @router.post("/api/legal-tasks", status_code=201)
     def create(payload: TaskCreate, request: Request):
-        return service.create(payload, request.state.actor)
+        return service.create(payload, request.state.actor, request.state.role)
 
     @router.patch("/api/legal-tasks/{task_id}")
     def update(task_id: str, payload: TaskUpdate, request: Request):
