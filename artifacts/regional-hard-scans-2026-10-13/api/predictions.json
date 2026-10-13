@@ -1,0 +1,158 @@
+[
+  {
+    "document_id": "zpp-64422",
+    "engine": "tesseract",
+    "method": "proxy-qwen",
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2—1271/2015",
+        "page": 1,
+        "quote": "Дело № 2 — 1271/2015",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015 года",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "Исковые требования Управления Федеральной службы по надзору в сфере защиты прав потребителей по Ульяновской области к Муниципальному унитарному предприятию «Жилищно-коммунальное хозяйство «Красноярское» (МУП ЖКХ «Красноярское») удовлетворить.",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать с Муниципального унитарного предприятия «Жилищно-коммунальное хозяйство «Красноярское» в бюджет МО «Чердаклинский район» государственную пошлину в размере 300 рублей.",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "apple-vision",
+    "method": "proxy-qwen",
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "error": "timeout"
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "tesseract",
+    "method": "proxy-qwen",
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "error": "not_sent"
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "apple-vision",
+    "method": "proxy-qwen",
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "error": "not_sent"
+  }
+]

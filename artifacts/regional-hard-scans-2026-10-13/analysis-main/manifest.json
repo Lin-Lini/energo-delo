@@ -1,0 +1,24 @@
+{
+  "schema": "energo-hard-analysis-run/1",
+  "state": "completed",
+  "created_at": "2026-10-13T14:09:28.911098+00:00",
+  "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+  "protocol_sha256": "de23ac35ed634c1c45c796df81a0ca9fb6fc88005962ae22721194d462aa39bd",
+  "source_sha256": "32e52476c1f8f28771ce1635f4d3e5f783e1d069e3fbdcad1fa6d4ab12e8f754",
+  "method": "research-rules-v1",
+  "runs": {
+    "tesseract": {
+      "manifest_sha256": "75ddf5649f5ca045657f76efb285d97ba01af23122cfa4ea7ae69d6e8ea92240",
+      "predictions_sha256": "e7ce661e499b0f37e0105fd1f1c17e136e41a299adf376b49c7641823f93cd06"
+    },
+    "apple-vision": {
+      "manifest_sha256": "000f791183e2f5ec328411baccfc90f8c969bc7b75cd391b047bf9385ec064f3",
+      "predictions_sha256": "00b111462b8dcc2c60d07aba44048fde0743dae47ec98e82127d376dc516bb6e"
+    },
+    "tesseract-osd": {
+      "manifest_sha256": "ea61c393ca2c187154373f1ecca8413a5d402cbc54c949a44299f33594693b63",
+      "predictions_sha256": "3bfb63c45d2966f84f6c5cb12be20a5a48ede6d129ef35ef6cb4c9a85692e35e"
+    }
+  },
+  "predictions_sha256": "154633ecc5c871995a7576ebd3556e60c605c16da7ce7e97959a715b1872393f"
+}

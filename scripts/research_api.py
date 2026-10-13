@@ -66,8 +66,15 @@ class ReservationBudget:
         if self.halted:
             raise ValueError("Usage assumptions failed; further requests are not sent")
         prompt = build_extraction_prompt(*args)
+        self.reserve(prompt.messages, args[2])
+        return prompt
+
+    def reserve(self, messages, schema):
+        """Reserve before dispatch, including for research prompts outside the app schema."""
+        if self.halted:
+            raise ValueError("Usage assumptions failed; further requests are not sent")
         # Include schema even for json_object, plus framing. No char/token ratio assumption.
-        payload = json.dumps({"messages": prompt.messages, "schema": args[2]}, ensure_ascii=False)
+        payload = json.dumps({"messages": messages, "schema": schema}, ensure_ascii=False)
         input_bound = len(payload.encode("utf-8")) + 4096
         reserve = (input_bound * self.input_price + self.max_output_tokens * self.output_price) / 1_000_000
         if self.reserved + reserve > self.limit:
@@ -80,7 +87,7 @@ class ReservationBudget:
                 "reserved_rub": reserve,
             }
         )
-        return prompt
+        return self.reservations[-1]
 
 
 def replay_api(

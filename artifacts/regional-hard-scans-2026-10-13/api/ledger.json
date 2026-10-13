@@ -1,0 +1,50 @@
+{
+  "policy": {
+    "provider": "ProxyAPI",
+    "model": "qwen/qwen3.5-122b-a10b",
+    "max_calls": 4,
+    "local_reservation_rub": 30,
+    "max_output_tokens": 8192,
+    "max_input_chars_per_document": 24000,
+    "retries": 0,
+    "input_rub_per_million": 38.95,
+    "output_rub_per_million": 326.32,
+    "price_date": "2026-10-13",
+    "price_source": "https://proxyapi.ru/models/browse",
+    "unknown_usage": "halt; no further calls; reservation never refunded"
+  },
+  "reservations": [
+    {
+      "document_id": "zpp-64422",
+      "engine": "tesseract",
+      "input_token_estimate": 21931,
+      "output_token_limit": 8192,
+      "reserved_rub": 3.52742589,
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 2990,
+        "completion_tokens": 5338,
+        "total_tokens": 8328
+      },
+      "warnings": [],
+      "latency_ms": 54496,
+      "estimated_cost_rub": 1.8583566599999999
+    },
+    {
+      "document_id": "zpp-64422",
+      "engine": "apple-vision",
+      "input_token_estimate": 22373,
+      "output_token_limit": 8192,
+      "reserved_rub": 3.54464179,
+      "status": "failed",
+      "error": "timeout",
+      "usage_unknown": true
+    }
+  ],
+  "reserved_rub": 7.07206768,
+  "estimated_usage_cost_rub": 1.8583566599999999,
+  "requests_sent": 2,
+  "planned_requests": 4,
+  "halted": true,
+  "note": "Token usage × frozen public tariffs, not billed account spend; inline masking is conservative, not complete anonymization."
+}

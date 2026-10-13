@@ -1,0 +1,618 @@
+{
+  "schema": "energo-ocr-corpus/1",
+  "id": "regional-hard-scans-v1",
+  "created_at": "2026-10-13T14:00:50.406843+00:00",
+  "selection_rule": "Eight official GIS ZPP cases, one per court, selected by utilities/water/heating searches and visual inspection before experiment OCR. Convenience sample; not random. First and operative ending physical pages plus one blank negative; 18 selected physical pages from 51 source pages. The publisher is shared; courts differ.",
+  "render": {
+    "dpi": 300,
+    "colorspace": "gray",
+    "alpha": false
+  },
+  "documents": [
+    {
+      "id": "zpp-53100",
+      "path": "documents/zpp-53100.pdf",
+      "sha256": "e8f57f4f962c6a51c39111ca0a9823c31979bb18c7562e30ce669a917f0ce451",
+      "pages": 7,
+      "selected_pages": [
+        1,
+        7
+      ],
+      "group_id": "court-case:zpp-53100",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Верховный суд Республики Саха (Якутия)",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/53100",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/14662",
+          "file": "zpp-53100-1.pdf",
+          "sha256": "e8f57f4f962c6a51c39111ca0a9823c31979bb18c7562e30ce669a917f0ce451",
+          "pages": 7,
+          "text_chars": [
+            2295,
+            2632,
+            2745,
+            2971,
+            2646,
+            2506,
+            2104
+          ],
+          "page_images": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "path": "sources/zpp-53100-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:37.510513+00:00",
+      "defects": [
+        "skew",
+        "bleed-through",
+        "binding-shadow",
+        "stamps"
+      ],
+      "note": "",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-64422",
+      "path": "documents/zpp-64422.pdf",
+      "sha256": "9416acdf57dd1ce6fe8ffd7728aedb63c45f1ccc23b876c3fc7b597664ce5004",
+      "pages": 4,
+      "selected_pages": [
+        1,
+        3,
+        4
+      ],
+      "group_id": "court-case:zpp-64422",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Чердаклинский районный суд Ульяновской области",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/64422",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/19732",
+          "file": "zpp-64422-1.pdf",
+          "sha256": "9416acdf57dd1ce6fe8ffd7728aedb63c45f1ccc23b876c3fc7b597664ce5004",
+          "pages": 4,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-64422-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:39.018443+00:00",
+      "defects": [
+        "bleed-through",
+        "speckles",
+        "copy-stamp"
+      ],
+      "note": "",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-65278",
+      "path": "documents/zpp-65278.pdf",
+      "sha256": "608e97b307afe0827d844fcd7889907511a90684b9d47c29020158e632d2460f",
+      "pages": 14,
+      "selected_pages": [
+        1,
+        14
+      ],
+      "group_id": "court-case:zpp-65278",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Облученский районный суд Еврейской автономной области",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/65278",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/20077",
+          "file": "zpp-65278-1.pdf",
+          "sha256": "608e97b307afe0827d844fcd7889907511a90684b9d47c29020158e632d2460f",
+          "pages": 14,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-65278-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:41.654539+00:00",
+      "defects": [
+        "skew",
+        "redactions",
+        "edge-shadow",
+        "stamps"
+      ],
+      "note": "Motivated text date is 22 June, not the date of this act.",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-574516",
+      "path": "documents/zpp-574516.pdf",
+      "sha256": "1ef477416ff2346193ea583cd56c6d42ac455d2474eeecfd39c8dfcf4c27c6fa",
+      "pages": 9,
+      "selected_pages": [
+        1,
+        9
+      ],
+      "group_id": "court-case:zpp-574516",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Надымский городской суд Ямало-Ненецкого автономного округа",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/574516",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/64497",
+          "file": "zpp-574516-1.pdf",
+          "sha256": "1ef477416ff2346193ea583cd56c6d42ac455d2474eeecfd39c8dfcf4c27c6fa",
+          "pages": 9,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-574516-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:43.190715+00:00",
+      "defects": [
+        "bleed-through",
+        "stamps",
+        "uneven-background"
+      ],
+      "note": "Motivated text date 28 April appears above the main date; court has public-law water obligations.",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-134685",
+      "path": "documents/zpp-134685.pdf",
+      "sha256": "d63a97e3c57ff4d4ed15a68ef372519441910baf18108c28e33211aaa694e3ff",
+      "pages": 3,
+      "selected_pages": [
+        1,
+        3
+      ],
+      "group_id": "court-case:zpp-134685",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Магасский районный суд Республики Ингушетия",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/federal/134685",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/33805",
+          "file": "zpp-134685-1.pdf",
+          "sha256": "d63a97e3c57ff4d4ed15a68ef372519441910baf18108c28e33211aaa694e3ff",
+          "pages": 3,
+          "text_chars": [
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-134685-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:44.648089+00:00",
+      "defects": [
+        "cleaner-scan-control",
+        "stamp",
+        "slight-skew"
+      ],
+      "note": "",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-335417",
+      "path": "documents/zpp-335417.pdf",
+      "sha256": "28e362c0bad9ad3f37b300e909e853ac96e8c793f29d7991ea8f3ff4e079b881",
+      "pages": 4,
+      "selected_pages": [
+        1,
+        3,
+        4
+      ],
+      "group_id": "court-case:zpp-335417",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Ачинский городской суд Красноярского края",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/335417",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/49817",
+          "file": "zpp-335417-1.pdf",
+          "sha256": "28e362c0bad9ad3f37b300e909e853ac96e8c793f29d7991ea8f3ff4e079b881",
+          "pages": 4,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-335417-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:45.250016+00:00",
+      "defects": [
+        "sideways-spreads",
+        "small-print",
+        "blank-page",
+        "stamp"
+      ],
+      "note": "Physical pages 1 and 3 require 270-degree clockwise correction; page 2 requires 90 degrees; page 4 is blank. These human observations are not input to automatic orientation. Five logical pages in four physical pages.",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-87563",
+      "path": "documents/zpp-87563.pdf",
+      "sha256": "d3d6f653b2225e1774994b396805a0f174ffb09a5e5308f8abe16f5b977e562e",
+      "pages": 4,
+      "selected_pages": [
+        1,
+        4
+      ],
+      "group_id": "court-case:zpp-87563",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Раменский городской суд Московской области",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/87563",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/24327",
+          "file": "zpp-87563-1.pdf",
+          "sha256": "d3d6f653b2225e1774994b396805a0f174ffb09a5e5308f8abe16f5b977e562e",
+          "pages": 4,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "sources/zpp-87563-1.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:46.043928+00:00",
+      "defects": [
+        "speckles",
+        "skew",
+        "binding-shadow",
+        "source-page-gap"
+      ],
+      "note": "Publisher PDF contains printed pages 1,2,3,5: printed page 4 is missing. Evaluation is strictly limited to visible selected pages; no assumption of complete act. Motivated text dated 20 January.",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-54480",
+      "path": "documents/zpp-54480.pdf",
+      "sha256": "712fb64fbce2ef489f02cbf6e345cbf0e5d75ed637945c519fcacef2909259a2",
+      "pages": 6,
+      "selected_pages": [
+        1,
+        6
+      ],
+      "group_id": "court-case:zpp-54480",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan",
+      "court": "Кизеловский городской суд Пермского края",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/54480",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15683",
+          "file": "zpp-54480-1.pdf",
+          "sha256": "a8fc8e242c73bd0e1ed4ded51a87b381aa8f49f77f1b0d9d99c115e5896b234d",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-1.pdf"
+        },
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15684",
+          "file": "zpp-54480-2.pdf",
+          "sha256": "3f5353440a5d8ffb0e56c5c8e0e49ce779cc13fc7d65e0147a98612030954dc0",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-2.pdf"
+        },
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15685",
+          "file": "zpp-54480-3.pdf",
+          "sha256": "988fd3b3d4c9ce5bb6ef32ce638155832fb9aba11134fc1ce9aeb0e15f2c076d",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-3.pdf"
+        },
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15686",
+          "file": "zpp-54480-4.pdf",
+          "sha256": "be0b27ae75d59bd9ad68a78db74968c6d88284c2dd22fbcd00d6ec4543d8dbe5",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-4.pdf"
+        },
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15687",
+          "file": "zpp-54480-5.pdf",
+          "sha256": "0b5689fe9a83c924092891d28ee90c91e489780b20b73886ad9fe69c088d60f1",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-5.pdf"
+        },
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/15688",
+          "file": "zpp-54480-6.pdf",
+          "sha256": "06cd67efc40b1dbbb76599e5a210bc170c324eaa74fafa397dcbc84b00393808",
+          "pages": 1,
+          "text_chars": [
+            0
+          ],
+          "page_images": [
+            1
+          ],
+          "path": "sources/zpp-54480-6.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T13:53:47.057793+00:00",
+      "defects": [
+        "stamps-over-text",
+        "multiple-attachments",
+        "cleaner-header"
+      ],
+      "note": "Six separate publisher attachments concatenated in attachment order. Historical heating payments on first page are not awarded principal debt.",
+      "rights": "Public judicial-act source; private research copy; no blanket redistribution licence or anonymization claimed."
+    }
+  ],
+  "pages": [
+    {
+      "id": "zpp-53100-p1",
+      "document_id": "zpp-53100",
+      "page": 1,
+      "group_id": "court-case:zpp-53100",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-53100-p7",
+      "document_id": "zpp-53100",
+      "page": 7,
+      "group_id": "court-case:zpp-53100",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-64422-p1",
+      "document_id": "zpp-64422",
+      "page": 1,
+      "group_id": "court-case:zpp-64422",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-64422-p3",
+      "document_id": "zpp-64422",
+      "page": 3,
+      "group_id": "court-case:zpp-64422",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-64422-p4",
+      "document_id": "zpp-64422",
+      "page": 4,
+      "group_id": "court-case:zpp-64422",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-65278-p1",
+      "document_id": "zpp-65278",
+      "page": 1,
+      "group_id": "court-case:zpp-65278",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-65278-p14",
+      "document_id": "zpp-65278",
+      "page": 14,
+      "group_id": "court-case:zpp-65278",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-574516-p1",
+      "document_id": "zpp-574516",
+      "page": 1,
+      "group_id": "court-case:zpp-574516",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-574516-p9",
+      "document_id": "zpp-574516",
+      "page": 9,
+      "group_id": "court-case:zpp-574516",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-134685-p1",
+      "document_id": "zpp-134685",
+      "page": 1,
+      "group_id": "court-case:zpp-134685",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-134685-p3",
+      "document_id": "zpp-134685",
+      "page": 3,
+      "group_id": "court-case:zpp-134685",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-335417-p1",
+      "document_id": "zpp-335417",
+      "page": 1,
+      "group_id": "court-case:zpp-335417",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-335417-p3",
+      "document_id": "zpp-335417",
+      "page": 3,
+      "group_id": "court-case:zpp-335417",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-335417-p4",
+      "document_id": "zpp-335417",
+      "page": 4,
+      "group_id": "court-case:zpp-335417",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-87563-p1",
+      "document_id": "zpp-87563",
+      "page": 1,
+      "group_id": "court-case:zpp-87563",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-87563-p4",
+      "document_id": "zpp-87563",
+      "page": 4,
+      "group_id": "court-case:zpp-87563",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-54480-p1",
+      "document_id": "zpp-54480",
+      "page": 1,
+      "group_id": "court-case:zpp-54480",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-54480-p6",
+      "document_id": "zpp-54480",
+      "page": 6,
+      "group_id": "court-case:zpp-54480",
+      "split": "new-regional-evaluation",
+      "stratum": "natural-scan"
+    }
+  ]
+}

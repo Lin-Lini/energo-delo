@@ -1,0 +1,131 @@
+{
+  "schema": "energo-page-ocr-run/1",
+  "state": "completed",
+  "started_at": "2026-10-13T14:06:54.317087+00:00",
+  "engine": {
+    "engine": "tesseract-osd",
+    "base": {
+      "engine": "tesseract",
+      "packages": {
+        "pymupdf": "1.27.2.3",
+        "pillow": "12.3.0",
+        "pytesseract": "0.3.13"
+      },
+      "version": "5.5.3",
+      "weights": {
+        "rus": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+        "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      },
+      "settings": {
+        "lang": "rus+eng",
+        "psm": 3,
+        "repeat_heading": false
+      }
+    },
+    "orientation": {
+      "base": "tesseract",
+      "detector": "Tesseract OSD",
+      "minimum_orientation_confidence": 5.0,
+      "rotation": "reported clockwise Rotate, only 90/180/270; else keep base; no manual angle input; re-OCR only rotated pages with same PSM3",
+      "blank_or_osd_failure": "retain base and log"
+    }
+  },
+  "setup_seconds": 0.07346479199986788,
+  "protocol": {
+    "schema": "energo-ocr-protocol/1",
+    "frozen_at": "2026-10-13T14:00:50.572908+00:00",
+    "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+    "annotations_sha256": "26ee0cc922e8cf4775bda56ce59df7f7fc968988b07fb593a1f34c11833756e2",
+    "annotation_scope": "document-fields-only",
+    "analysis_fields": [
+      "case_number",
+      "act_date",
+      "disposition",
+      "awarded_fee_rub",
+      "awarded_principal_rub"
+    ],
+    "ocr_policy": "Existing frozen 300dpi gray full-page Tesseract PSM3, Apple Vision accurate rev3 ru-RU/en-US, EasyOCR ru/en CPU greedy; no text layer used.",
+    "orientation_ablation": {
+      "base": "tesseract",
+      "detector": "Tesseract OSD",
+      "minimum_orientation_confidence": 5.0,
+      "rotation": "reported clockwise Rotate, only 90/180/270; else keep base; no manual angle input; re-OCR only rotated pages with same PSM3",
+      "blank_or_osd_failure": "retain base and log"
+    },
+    "analysis_policy": "New research-only generic judgment parser: first-page current case, earliest non-motivated/non-certification header date before narrative; last explicit operative heading incl. определила; never infer outcome from requests; absent numeric principal must not become fee or historical payment. Production extractor is measured separately for coverage. Rules and prompt archived before analysis. No gold read in inference.",
+    "paid_selection": "Two documents with greatest mean normalized character disagreement between Tesseract and Apple Vision across selected nonblank pages; rank without labels, lexical id tie break. Analyze both OCR variants for each (four requests maximum). This diagnostic sample is not representative.",
+    "paid_budget": {
+      "provider": "ProxyAPI",
+      "model": "qwen/qwen3.5-122b-a10b",
+      "max_calls": 4,
+      "local_reservation_rub": 30,
+      "max_output_tokens": 8192,
+      "max_input_chars_per_document": 24000,
+      "retries": 0,
+      "input_rub_per_million": 38.95,
+      "output_rub_per_million": 326.32,
+      "price_date": "2026-10-13",
+      "price_source": "https://proxyapi.ru/models/browse",
+      "unknown_usage": "halt; no further calls; reservation never refunded"
+    },
+    "metrics": [
+      "Exact field values with correct present, wrong, abstained, correct absence, false positive, failed in denominator",
+      "Evidence support separate from semantic accuracy; exact source quote is necessary but not sufficient",
+      "Retention of 20 visually transcribed case/date/fee mentions; no full-page CER/WER",
+      "Blank-page text and factual false positives",
+      "Automatic orientation ablation paired with raw baseline"
+    ],
+    "independence_audit": {
+      "old_pdf_files_checked": 67,
+      "exact_sha256_duplicates": [],
+      "training_overlap": "unknown; public documents may be in model pretraining"
+    },
+    "limitations": [
+      "Eight cases from eight courts but one publisher and related utility topics; convenience sample, no significance/generalization claim.",
+      "Visual labels prepared by assistant, independent human review pending.",
+      "Source PDFs remain as published, including public personal names and a missing printed page in Ramensky; private research use.",
+      "Only selected physical pages analyzed; no completeness claim for full-document extraction.",
+      "No principal-debt positive cases: this field tests false positives only.",
+      "One sideways case and one blank page: orientation conclusions are case-specific.",
+      "Annotations are excerpts, not full transcriptions; CER/WER forbidden.",
+      "After this evaluation the sample is exposed; future tuning needs fresh cases.",
+      "Local cost reservations are conservative estimates, not a provider-side spending cap; model training independence unknown."
+    ]
+  },
+  "protocol_sha256": "de23ac35ed634c1c45c796df81a0ca9fb6fc88005962ae22721194d462aa39bd",
+  "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "source_sha256": "32e52476c1f8f28771ce1635f4d3e5f783e1d069e3fbdcad1fa6d4ab12e8f754",
+  "commit": "5c085d63115936e64bdc00589af66097f8152db7",
+  "source_files": {
+    "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+    "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+    "config/requirements-ocr-macos-arm64.txt": "20e54faedc229b9356189b568030b015a20ba0c7144ff579948fcb410e9e2f1c"
+  },
+  "coordinate_system": "pixels, top-left origin; [x0,y0,x1,y1]",
+  "page_ids": [
+    "zpp-53100-p1",
+    "zpp-53100-p7",
+    "zpp-64422-p1",
+    "zpp-64422-p3",
+    "zpp-64422-p4",
+    "zpp-65278-p1",
+    "zpp-65278-p14",
+    "zpp-574516-p1",
+    "zpp-574516-p9",
+    "zpp-134685-p1",
+    "zpp-134685-p3",
+    "zpp-335417-p1",
+    "zpp-335417-p3",
+    "zpp-335417-p4",
+    "zpp-87563-p1",
+    "zpp-87563-p4",
+    "zpp-54480-p1",
+    "zpp-54480-p6"
+  ],
+  "api_calls": 0,
+  "elapsed_seconds": 45.75515008399816,
+  "predictions_sha256": "3bfb63c45d2966f84f6c5cb12be20a5a48ede6d129ef35ef6cb4c9a85692e35e",
+  "base_manifest_sha256": "75ddf5649f5ca045657f76efb285d97ba01af23122cfa4ea7ae69d6e8ea92240"
+}

@@ -1,0 +1,32 @@
+{
+  "created_at": "2026-10-13T14:24:34.896958+00:00",
+  "ruff": "pass: backend scripts",
+  "pytest": {
+    "passed": 347,
+    "warnings": 5,
+    "seconds": 17.76
+  },
+  "tested_source_sha256": {
+    "scripts/hard_scan_analysis.py": "fa42930a40dfae6809ebdf0c9ab5299113e8cfb4a124db5419b19c720d37bde3",
+    "scripts/hard_scan_api.py": "d7b4eb64ecdcfa34af68aca86db4642bfd8b1e0b6dcbc2864c33b71e264e127f",
+    "scripts/hard_scan_orientation_replay.py": "700372bac16f26e3ddb6789e661041b35d05216c3ed782bef50c5c102db44d40",
+    "scripts/hard_scan_report.py": "e283d50cda6d1e91538bb9c5d73f81dae882b41604f7fe4c819a9709b8ea6227",
+    "scripts/research_api.py": "483d9fb644921e6566ea4d3b3c40e6057235a8f5d02cfa20074dbc90d091bcd5",
+    "backend/tests/test_hard_scans.py": "49dc65f3d7eb87182d168e95df9dcc5f921ed0cffacf00834113161695acc244"
+  },
+  "corpus_integrity": "all source components, assembled PDFs, frozen manifest and annotations verified",
+  "unchanged_primary_analysis": "All 32 original case/engine predictions exactly equal when adding exploratory EasyOCR+OSD",
+  "browser_checks": [
+    "all result rows visible",
+    "Achinsk selection + EasyOCR-OSD shows both documented errors",
+    "blank physical page produces empty OCR text",
+    "scan image loaded"
+  ],
+  "docker": "not verified; daemon unavailable in prior validation; draft PR only",
+  "app_python": "3.12.13",
+  "pydantic": "2.13.5",
+  "paid_requests_sent": 2,
+  "paid_retries": 0,
+  "unresolved_provider_spend": "second request timed out; no usage; no more requests sent",
+  "credential_scan": "actual configured ProxyAPI credential absent from all new corpus/artifact files and expanded source archives"
+}

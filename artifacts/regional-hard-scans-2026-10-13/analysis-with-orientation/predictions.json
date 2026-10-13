@@ -1,0 +1,2222 @@
+[
+  {
+    "document_id": "zpp-53100",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "33-946/16",
+        "page": 1,
+        "quote": "33-946/16"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-02-24",
+        "page": 1,
+        "quote": "24 февраля 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "upheld",
+        "page": 7,
+        "quote": "оставить без изменения"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-53100.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-53100.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-1271/2015",
+        "page": 1,
+        "quote": "2 - 1271/2015"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать с Муниципального унитарного предприятия \"Жилищно-коммунальное хозяйство \"Красноярское\" в бюджет МО \"Чердаклинский район\" государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-64422.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-64422.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-65278",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-06-17",
+        "page": 1,
+        "quote": "17 июня 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 14,
+        "quote": "удовлетворить частично"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-65278.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-65278.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-574516",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-459/2026",
+        "page": 1,
+        "quote": "2-459/2026"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2026-04-14",
+        "page": 1,
+        "quote": "14 апреля 2026"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 9,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 3000.0,
+        "page": 9,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Восток- Запад\" (ИНН 8903034291) государственную пошлину в размере 3 000 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-574516.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-574516.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-134685",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2018-09-13",
+        "page": 1,
+        "quote": "13 сентября 2018"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-134685.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-134685.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-335417",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-09-05",
+        "page": 1,
+        "quote": "5 сентября 2022"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 3,
+        "quote": "Взыскать с ООО \"Теплосеть\" в доход местного бюджета муниципального образования г.Ачинск государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-335417.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-335417.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-87563",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-484/17",
+        "page": 1,
+        "quote": "2-484/17"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2017-01-17",
+        "page": 1,
+        "quote": "17 января 2017"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-87563.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-87563.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-116/2016",
+        "page": 1,
+        "quote": "2-116/2016"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-03-01",
+        "page": 1,
+        "quote": "01 марта 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 6,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 6,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Партнер\" государственную пошлину в доход бюджета Кизеловского муниципального района в сумме 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-54480.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-54480.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-53100",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "33-946/16",
+        "page": 1,
+        "quote": "33-946/16"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-02-24",
+        "page": 1,
+        "quote": "24 февраля 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "upheld",
+        "page": 7,
+        "quote": "оставить без изменения"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-53100.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-53100.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-1271/2015",
+        "page": 1,
+        "quote": "2 - 1271/2015"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать с Муниципального унитарного предприятия \"Жилищно-коммунальное хозяйство \"Красноярское\" в бюджет МО \"Чердаклинский район\" государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-64422.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-64422.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-65278",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-06-17",
+        "page": 1,
+        "quote": "17 июня 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 14,
+        "quote": "удовлетворить частично"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-65278.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-65278.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-574516",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-459/2026",
+        "page": 1,
+        "quote": "2-459/2026"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2026-04-14",
+        "page": 1,
+        "quote": "14 апреля 2026"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 9,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 3000.0,
+        "page": 9,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Восток- Запад\" (ИНН 8903034291) государственную пошлину в размере 3 000 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-574516.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-574516.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-134685",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-2026/2018",
+        "page": 1,
+        "quote": "2-2026/2018"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2018-09-13",
+        "page": 1,
+        "quote": "13 сентября 2018"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-134685.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-134685.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-335417",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-09-05",
+        "page": 1,
+        "quote": "5 сентября 2022"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 3,
+        "quote": "Взыскать с ООО \"Теплосеть\" в доход местного бюджета муниципального образования г. Ачинск государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-335417.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-335417.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-87563",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-484/17",
+        "page": 1,
+        "quote": "2-484/17"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2017-01-17",
+        "page": 1,
+        "quote": "17 января 2017"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-87563.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-87563.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-116/2016",
+        "page": 1,
+        "quote": "2-116/2016"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-03-01",
+        "page": 1,
+        "quote": "01 марта 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 6,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 6,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Партнер\" государственную пошлину в доход бюджета Кизеловского муниципального района в сумме 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-54480.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-54480.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-53100",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "33-946/16",
+        "page": 1,
+        "quote": "33-946/16"
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "present",
+        "value": "upheld",
+        "page": 7,
+        "quote": "оставить без изменения"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-53100.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-53100.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать С Муниципального унитарного предприятия Жилищно-коммунальное ХОЗЯЙСТВО {Красноярскоех B бюджет MO <Чердаклинский районх государственную пошлину в размере 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-64422.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-64422.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-65278",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-06-17",
+        "page": 1,
+        "quote": "17 июня 2016"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-65278.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-65278.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-574516",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-459/2026",
+        "page": 1,
+        "quote": "2-459/2026"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2026-04-14",
+        "page": 1,
+        "quote": "14 апреля 2026"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-574516.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-574516.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-134685",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-2026/2018",
+        "page": 1,
+        "quote": "2-2026/2018"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2018-09-13",
+        "page": 1,
+        "quote": "13 сентября 2018"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-134685.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-134685.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-335417",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-335417.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-335417.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-87563",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-484/17",
+        "page": 1,
+        "quote": "2-484/17"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2017-01-17",
+        "page": 1,
+        "quote": "17 января 2017"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-87563.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-87563.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-116/2016",
+        "page": 1,
+        "quote": "2-116/2016"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-03-01",
+        "page": 1,
+        "quote": "01 марта 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 6,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 6,
+        "quote": "Взыскать с Общества с ограниченной ответственностью <Партнерэ государственную пошлину в доход бюджета Кизеловского муниципального района в сумме 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-54480.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-54480.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-53100",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "33-946/16",
+        "page": 1,
+        "quote": "33-946/16"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-02-24",
+        "page": 1,
+        "quote": "24 февраля 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "upheld",
+        "page": 7,
+        "quote": "оставить без изменения"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-53100.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-53100.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-1271/2015",
+        "page": 1,
+        "quote": "2 - 1271/2015"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать с Муниципального унитарного предприятия \"Жилищно-коммунальное хозяйство \"Красноярское\" в бюджет МО \"Чердаклинский район\" государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-64422.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-64422.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-65278",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-06-17",
+        "page": 1,
+        "quote": "17 июня 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 14,
+        "quote": "удовлетворить частично"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-65278.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-65278.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-574516",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-459/2026",
+        "page": 1,
+        "quote": "2-459/2026"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2026-04-14",
+        "page": 1,
+        "quote": "14 апреля 2026"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 9,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 3000.0,
+        "page": 9,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Восток- Запад\" (ИНН 8903034291) государственную пошлину в размере 3 000 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-574516.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-574516.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-134685",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2018-09-13",
+        "page": 1,
+        "quote": "13 сентября 2018"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-134685.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-134685.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-335417",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-09-05",
+        "page": 1,
+        "quote": "5 сентября 2022"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 3,
+        "quote": "Взыскать с ООО \"Теплосеть\" в доход местного бюджета муниципального образования г.Ачинск государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-335417.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-335417.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-87563",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-484/17",
+        "page": 1,
+        "quote": "2-484/17"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2017-01-17",
+        "page": 1,
+        "quote": "17 января 2017"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-87563.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-87563.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "tesseract-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-116/2016",
+        "page": 1,
+        "quote": "2-116/2016"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-03-01",
+        "page": 1,
+        "quote": "01 марта 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 6,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 6,
+        "quote": "Взыскать с Общества с ограниченной ответственностью \"Партнер\" государственную пошлину в доход бюджета Кизеловского муниципального района в сумме 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-54480.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-54480.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-53100",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "33-946/16",
+        "page": 1,
+        "quote": "33-946/16"
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "disposition": {
+        "state": "present",
+        "value": "upheld",
+        "page": 7,
+        "quote": "оставить без изменения"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-53100.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-53100.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-64422",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2015-12-08",
+        "page": 1,
+        "quote": "08 декабря 2015"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 4,
+        "quote": "Взыскать С Муниципального унитарного предприятия Жилищно-коммунальное ХОЗЯЙСТВО {Красноярскоех B бюджет MO <Чердаклинский районх государственную пошлину в размере 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-64422.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-64422.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-65278",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-06-17",
+        "page": 1,
+        "quote": "17 июня 2016"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-65278.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-65278.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-574516",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-459/2026",
+        "page": 1,
+        "quote": "2-459/2026"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2026-04-14",
+        "page": 1,
+        "quote": "14 апреля 2026"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-574516.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-574516.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-134685",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-2026/2018",
+        "page": 1,
+        "quote": "2-2026/2018"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2018-09-13",
+        "page": 1,
+        "quote": "13 сентября 2018"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "grant",
+        "page": 3,
+        "quote": "удовлетворить"
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "unknown",
+      "fields": {
+        "Файл": {
+          "value": "zpp-134685.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-134685.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-335417",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-05-12",
+        "page": 1,
+        "quote": "12 Мая 2022"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 3,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 3,
+        "quote": "Взыскать ' ООО <Теплосеть # даход MестHoru бюджста муниципальнога образования г Ачинск государственную пошлину в размере 300 рублей."
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-335417.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-335417.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-87563",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-484/17",
+        "page": 1,
+        "quote": "2-484/17"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2017-01-17",
+        "page": 1,
+        "quote": "17 января 2017"
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_fee_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      },
+      "awarded_principal_rub": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [
+      "operative_heading_missing"
+    ],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-87563.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-87563.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  },
+  {
+    "document_id": "zpp-54480",
+    "engine": "easyocr-osd",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-116/2016",
+        "page": 1,
+        "quote": "2-116/2016"
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2016-03-01",
+        "page": 1,
+        "quote": "01 марта 2016"
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 6,
+        "quote": "Обязать"
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 300.0,
+        "page": 6,
+        "quote": "Взыскать с Общества с ограниченной ответственностью <Партнерэ государственную пошлину в доход бюджета Кизеловского муниципального района в сумме 300 рублей"
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": ""
+      }
+    },
+    "diagnostics": [],
+    "production": {
+      "document_type": "legal_act",
+      "fields": {
+        "Файл": {
+          "value": "zpp-54480.pdf",
+          "confidence": 0.94,
+          "status": "extracted",
+          "evidence": {
+            "page": null,
+            "quote": "zpp-54480.pdf",
+            "locator": null,
+            "method": "metadata"
+          }
+        }
+      },
+      "markers": []
+    }
+  }
+]

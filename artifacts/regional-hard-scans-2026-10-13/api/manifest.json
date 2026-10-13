@@ -1,0 +1,80 @@
+{
+  "schema": "energo-hard-api-run/1",
+  "state": "halted",
+  "created_at": "2026-10-13T14:06:55.478402+00:00",
+  "protocol_sha256": "de23ac35ed634c1c45c796df81a0ca9fb6fc88005962ae22721194d462aa39bd",
+  "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+  "source_sha256": "32e52476c1f8f28771ce1635f4d3e5f783e1d069e3fbdcad1fa6d4ab12e8f754",
+  "selection": {
+    "ranking": [
+      {
+        "document_id": "zpp-64422",
+        "mean_disagreement": 0.14031323634541165
+      },
+      {
+        "document_id": "zpp-54480",
+        "mean_disagreement": 0.09637343270978282
+      },
+      {
+        "document_id": "zpp-335417",
+        "mean_disagreement": 0.05298135645906685
+      },
+      {
+        "document_id": "zpp-53100",
+        "mean_disagreement": 0.04902132305992239
+      },
+      {
+        "document_id": "zpp-65278",
+        "mean_disagreement": 0.04756369262506446
+      },
+      {
+        "document_id": "zpp-87563",
+        "mean_disagreement": 0.031465202975130814
+      },
+      {
+        "document_id": "zpp-574516",
+        "mean_disagreement": 0.014789955069196944
+      },
+      {
+        "document_id": "zpp-134685",
+        "mean_disagreement": 0.010148012446127267
+      }
+    ],
+    "selected": [
+      "zpp-64422",
+      "zpp-54480"
+    ],
+    "rule": "Frozen protocol; no annotation access; empty OCR pair excluded, no visual blank label read."
+  },
+  "settings": {
+    "model": "qwen/qwen3.5-122b-a10b",
+    "reasoning": "low",
+    "temperature": 0,
+    "retries": 0,
+    "timeout": 120
+  },
+  "inputs": [
+    {
+      "document_id": "zpp-64422",
+      "engine": "tesseract",
+      "ocr_predictions_sha256": "e7ce661e499b0f37e0105fd1f1c17e136e41a299adf376b49c7641823f93cd06"
+    },
+    {
+      "document_id": "zpp-64422",
+      "engine": "apple-vision",
+      "ocr_predictions_sha256": "00b111462b8dcc2c60d07aba44048fde0743dae47ec98e82127d376dc516bb6e"
+    },
+    {
+      "document_id": "zpp-54480",
+      "engine": "tesseract",
+      "ocr_predictions_sha256": "e7ce661e499b0f37e0105fd1f1c17e136e41a299adf376b49c7641823f93cd06"
+    },
+    {
+      "document_id": "zpp-54480",
+      "engine": "apple-vision",
+      "ocr_predictions_sha256": "00b111462b8dcc2c60d07aba44048fde0743dae47ec98e82127d376dc516bb6e"
+    }
+  ],
+  "predictions_sha256": "f2b9dc3d54d27cc9027bc4a04fbde636bae8a585a8170762e06989cd8892add0",
+  "ledger_sha256": "7f4545e0b0aafdca53651edead8843492a25aad6519d5a714457ca3f107c0222"
+}
