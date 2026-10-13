@@ -9,6 +9,7 @@ import UploadDialog from "./UploadDialog";
 import QualityView from "./QualityView";
 import MailView from "./MailView";
 import SettingsView from "./SettingsView";
+import LegalWorkspace from "./LegalWorkspace";
 import { messageOf } from "./ui";
 import type { Batch, MailItem, Overview, PageName } from "./types";
 
@@ -27,6 +28,7 @@ export default function App() {
     null,
   );
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [legalDocumentId, setLegalDocumentId] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
 
   const notify = useCallback(
@@ -170,6 +172,14 @@ export default function App() {
           )}
           {view === "quality" && <QualityView onOpen={setOpenDocumentId} />}
           {view === "settings" && <SettingsView overview={overview} />}
+          {view === "legal" && (
+            <LegalWorkspace
+              lastUpdate={lastUpdate}
+              initialDocumentId={legalDocumentId}
+              onOpen={setOpenDocumentId}
+              notify={notify}
+            />
+          )}
         </div>
       </main>
 
@@ -185,6 +195,11 @@ export default function App() {
             setCopilotDocumentId(openDocumentId);
             setOpenDocumentId(null);
             navigate("copilot");
+          }}
+          onLegal={() => {
+            setLegalDocumentId(openDocumentId);
+            setOpenDocumentId(null);
+            navigate("legal");
           }}
         />
       )}

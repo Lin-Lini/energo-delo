@@ -1,5 +1,7 @@
 # ЭнергоДело
 
+Продуктовая доработка: [рабочая очередь юриста](docs/legal-workspace-2026-10-14.md) — поручения, сроки, приоритеты, свои списки проверки, связанные документы и поиск по реквизитам.
+
 Проект развивается как личная исследовательская лаборатория OCR и анализа судебных документов. Текущая разработка — в приватном [GitHub-репозитории](https://github.com/Lin-Lini/energo-delo). [Подробный план](docs/research-roadmap.md), [инструменты и исследования](docs/research-sources.md), [запуск экспериментов и сравнение результатов](docs/research-cli.md).
 
 Новый независимый пилот: [8 судебных актов и предварительная разметка](data/benchmarks/vsrf-pilot-v1/README.md), [сравнение Tesseract, Apple Vision и EasyOCR](docs/independent-ocr-results-2026-10-13.md), [воспроизведение на Mac](docs/independent-ocr-guide.md).

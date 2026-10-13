@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-14",
+  "created_at_utc": "2026-10-13T22:34:53.524945+00:00",
+  "backend_base_commit": "c8323ea3a1449138e6c38b7641a9096dd1a1a150",
+  "tested_source_sha256": {
+    "backend/app/legal_workspace.py": "337990829420bf816baacbf76fd295913bfb6c794f939e6385cd6876a93486f3",
+    "backend/app/main.py": "165b1500b98601c05d5a4bbaf8ce5924a583782f95905e8cc78c18152d6bedde",
+    "backend/app/store.py": "5e95cbe5ed9ade3c04eb6d279202d5f6e5b6393f4f4786408ab1aaa78d90e13f",
+    "backend/app/work_items.py": "deb931c734253de12987a0e55e12f65c17d102117c2022a99fde2acd1d90ccdc",
+    "backend/tests/test_legal_workspace.py": "8145607c83dba62f3ae928052b8be67b6e36daea43eaa67e7ebe55222473743e",
+    "backend/tests/test_product_workflow.py": "6a5e57386150b034fcc693f5d62090aad04ec4482c81c3e292c729a08bc04bbe",
+    "frontend/src/App.tsx": "fe356e7c5e8e65d6cf5adbe46001c379e472d9c87b970bab453c1c2e633ba3a1",
+    "frontend/src/DocumentViewer.tsx": "214d32cd7812083f226b5787e72226b2ed5ef668e300eb5d6b54e827668aa412",
+    "frontend/src/Navigation.tsx": "39560fcebce56e0933978487c2db848ae7606bf8b56d9c80b6cc60cebc68bfa3",
+    "frontend/src/RegistryView.tsx": "f8c4dc20f5eda80c7bf1af29a9fd6766253333320def3e68cbd460e0b6858b01",
+    "frontend/src/styles/index.css": "e4fc45f3647171355a3e08c72c4c3340c7077d2afd90248bfbfa57d72d406814",
+    "frontend/src/styles/layout.css": "6ef9489bf6e3453b2eaaef182758efd241b2e3001f178962e1bb2c687e72a2c0",
+    "frontend/src/types.ts": "05f5bcf919bbafb15e9e47b674368fa9748fc3dee0ae60c3a2b388e3ca137aca",
+    "frontend/src/LegalWorkspace.test.tsx": "2bc3562352b2863cd1970ff3172ed46bdfbe5fce42cb5b70421df57c90a63bf3",
+    "frontend/src/LegalTaskEditor.tsx": "1cdbcc6bc7b7fd35cfa1155032dab86e8080d917ba2d6a7766ea8b02cf549fc2",
+    "frontend/src/legalDates.ts": "2fecb2b0366dbfa1574afd9dc312a434cfa696592a1ba1baa520f31b75b67e87",
+    "frontend/src/LegalCasePanel.tsx": "3a1059037ea66ef1709d66186ca25a6cbdcaf3148f8f3e6093d2db0a3223f60a",
+    "frontend/src/LegalWorkspace.tsx": "1832afa258e9f417086351f60a2a0d3e64b1822ba5d784a739567146bc26ed9e",
+    "frontend/src/legalTypes.ts": "bc180dbf4aee3a19ed01b9dbf9ae785f12d4c089b6aa50d91cb5a1466bc8fa03",
+    "frontend/src/styles/legal.css": "3fdb6d39473ac93d7b28ce74ba10578e2d9c2f32d18aad4e510167ce1fc49177",
+    "scripts/verify_legal_workspace.py": "0fa810fc842fc26065030918f1b47b8309e6abcc2e784f5a0a9fe148bb805d10"
+  },
+  "docker": {
+    "project": "energo-law-workspace",
+    "url": "http://127.0.0.1:8876",
+    "image_id": "sha256:7c37802ecaf3762103e449c86b574bf05192d0f39a7c0ba6b9eb2207326bac78",
+    "backend_hashes_match": {
+      "backend/app/legal_workspace.py": "337990829420bf816baacbf76fd295913bfb6c794f939e6385cd6876a93486f3",
+      "backend/app/main.py": "165b1500b98601c05d5a4bbaf8ce5924a583782f95905e8cc78c18152d6bedde",
+      "backend/app/store.py": "5e95cbe5ed9ade3c04eb6d279202d5f6e5b6393f4f4786408ab1aaa78d90e13f",
+      "backend/app/work_items.py": "deb931c734253de12987a0e55e12f65c17d102117c2022a99fde2acd1d90ccdc"
+    },
+    "frontend_assets_match": {
+      "frontend/dist/index.html": "b93efef97f7ee60545a14eec6941c1b50f9cff724e1889ef3a6eeabc82d7c574",
+      "frontend/dist/favicon.svg": "90206910d36216a70f75e1ff25b91c537ce6f3d268527889d042bf1f5f820c90",
+      "frontend/dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2": "9a69d0aa4734c4022224c002a3d944a702e0204972a49d892789f5668b922c2a",
+      "frontend/dist/assets/index-DGQ8Vo-U.js": "6f4b94e2ed56408f82792562375f6aa76eb443e6985685c2ac2057738526d907",
+      "frontend/dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2": "17d048ca05cb1218af3c0d6dcdf882989e6d1cc5dcb598ea50eaf54850ff7229",
+      "frontend/dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2": "70cf502d77aa23c8a573db8853f20a8db705d18414d170f257a9e939113aad47",
+      "frontend/dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2": "05befabe4813f41238ce6ea4f5ecd6b758591e9ef2f303a9932bff68ba66dc66",
+      "frontend/dist/assets/index-DKhsvdcG.css": "0426e7c44efb0c4f01777b80b18d14225f6c2205143eb3aa4696e8a1d17e2e1a"
+    },
+    "health": "ok",
+    "restart_persistence": "passed; see restart-report.json",
+    "full_pipeline_linux": "passed; see pipeline-linux.json"
+  },
+  "tests": {
+    "python": 374,
+    "frontend": 56,
+    "ruff": "passed",
+    "typescript_vite": "passed",
+    "full_pipeline_macos": "passed",
+    "corpus_documents": 76,
+    "corpus_inference_errors": 0
+  },
+  "browser": {
+    "required_checklist_block": "passed",
+    "completion_saved": "passed",
+    "completed_task_revision": 2,
+    "case_comparison": "passed; artificial educational link",
+    "original_image_loaded": true,
+    "csv_download_rows": 3,
+    "responsive_390px_no_horizontal_overflow": true,
+    "viewport_reset": true,
+    "console_unexpected_errors": 0,
+    "csv_download_sha256": "bee85626fe2fdd1aff2d3175b06df0341a119d6d174df36c6b9a09e7025c1e53",
+    "csv_download_archive": "queue-ui.zip; exact original CRLF bytes preserved"
+  },
+  "secrets": {
+    "active_proxyapi_key_scanned": true,
+    "matches": 0
+  },
+  "paid_requests": 0,
+  "limits": [
+    "Local UI has no login form; named roles are supported by API",
+    "Deadlines are manually supplied; no procedural deadline calculation",
+    "Educational document links are artificial; no real case identity assertion",
+    "Previous OCR research results remain separate; extraction engines unchanged"
+  ],
+  "artifacts_sha256": {
+    "python-tests.txt": "801be0f61a9542bcd4f2216419d0d9ddeea45ae2b2ac8a2d393fbc16e5a0bb34",
+    "restart-report.json": "bdf2f1c994fb995906401d9cb449977daa8b11fa2d7bd6c495bb81853c63d975",
+    "ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "frontend-tests.txt": "da188bf11b9cae998002eec843af1ec2ab4f467973da0e723f295c00cfdf1e19",
+    "pipeline-linux.json": "f99c31b24ce37b8bd6bbb622957ca9eaf2b400c4b4741a16ce1a601a0ed31831",
+    "queue-ui.zip": "0d34fc5d2994ba67f1cc7f759e17475bfad851bcc7b595cc1196ec89253afd8e",
+    "seed-report.json": "37513d6172ea62238b1f4df73f0e9da67a14a838229fa66cfdddcdbe0ce0b605",
+    "frontend-build.txt": "5e318c77ec27865aa4fb7e9070959882802968161d54173da200fd8bee3a6d99",
+    "workspace-desktop.jpg": "f87b64071c3dfb3844f73d1ca923f4f27db3ec13dc0dc51694a4f9be59277b28",
+    "pipeline-macos.json": "d56606be7fa9bb35ca0f4851a5b417c9c72839aa2b1496f5b22d770b9131e93f",
+    "evaluation.json": "dc76dba7dae13ba0e5c9177a91cc17a00e063726c867b31832992b559b7aaecc"
+  }
+}

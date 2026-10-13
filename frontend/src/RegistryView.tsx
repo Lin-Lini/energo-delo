@@ -291,8 +291,8 @@ export default function RegistryView({
               <Search size={16} aria-hidden="true" />
               <input
                 type="search"
-                aria-label="Поиск по названию документа"
-                placeholder="Поиск по названию"
+                aria-label="Поиск по файлу, делу или должнику"
+                placeholder="Файл, номер дела, должник или ИНН"
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);

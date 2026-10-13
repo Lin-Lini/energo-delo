@@ -16,6 +16,7 @@ import {
   Save,
   Scale,
   X,
+  ClipboardList,
 } from "lucide-react";
 import { documentFile, request } from "./api";
 import {
@@ -58,6 +59,7 @@ type Props = {
   onChange: () => void;
   notify: (message: string, error?: boolean) => void;
   onCopilot: () => void;
+  onLegal?: () => void;
 };
 
 export default function DocumentViewer({
@@ -66,6 +68,7 @@ export default function DocumentViewer({
   onChange,
   notify,
   onCopilot,
+  onLegal,
 }: Props) {
   const [document, setDocument] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
@@ -234,6 +237,16 @@ export default function DocumentViewer({
             )}
           </div>
           <div className="viewer-actions">
+            {onLegal && (
+              <button
+                className="button secondary"
+                onClick={onLegal}
+                disabled={!result || inProgress || document?.status === "error"}
+              >
+                <ClipboardList size={16} />
+                <span className="hide-on-mobile">Поручение юристу</span>
+              </button>
+            )}
             <button
               className="button secondary"
               onClick={onCopilot}

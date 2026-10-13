@@ -1,0 +1,14 @@
+{
+  "documents": 3,
+  "tasks": 3,
+  "overdue": 1,
+  "waiting": 1,
+  "required_checklist_block": 422,
+  "stale_revision": 409,
+  "csv_rows": 3,
+  "linked_case_documents": 2,
+  "registry_case_search": true,
+  "paid_calls": 0,
+  "artificial_test_links": true,
+  "elapsed_seconds": 9.27
+}
