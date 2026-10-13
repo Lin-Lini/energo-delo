@@ -57,8 +57,9 @@ class Trace:
 
 
 class DocumentWorkflow:
-    def __init__(self, config: Settings):
+    def __init__(self, config: Settings, *, pdf_reader=None):
         self.config = config
+        self.pdf_reader = pdf_reader or read_pdf
 
     def run(self, path: Path, filename: str) -> ExtractionResult:
         trace = Trace()
@@ -66,7 +67,7 @@ class DocumentWorkflow:
             raw = path.read_bytes()
             event["source_sha256"] = hashlib.sha256(raw).hexdigest()
             if path.suffix.lower() == ".pdf":
-                pages = read_pdf(path, self.config.cache_dir)
+                pages = self.pdf_reader(path, self.config.cache_dir)
             elif path.suffix.lower() == ".xml":
                 pages = []
             else:

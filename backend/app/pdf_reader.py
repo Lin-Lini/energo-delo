@@ -11,7 +11,8 @@ from pathlib import Path
 
 import pymupdf
 import pytesseract
-from PIL import Image
+from PIL import Image, ImageOps
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain import PageText
 
@@ -19,6 +20,28 @@ CACHE_VERSION = "pdf-v5-rus-eng-300-heading"
 MAX_PAGES = 150
 os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 PDF_LOCK = threading.RLock()
+
+
+class OcrOptions(BaseModel):
+    """Explicit experimental controls; omitted options preserve the production reader."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    dpi: int = Field(default=300, ge=150, le=400)
+    psm: int = Field(default=3, ge=3, le=6)
+    repeat_heading: bool = True
+    autocontrast: bool = False
+
+
+def ocr_cache_path(path: Path, cache_dir: Path | None, force_ocr: bool, options=None):
+    if cache_dir is None:
+        return None
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    suffix = "-forced" if force_ocr else ""
+    if options is not None:
+        # The research caller additionally namespaces by engine/traineddata fingerprint.
+        fingerprint = hashlib.sha256(options.model_dump_json().encode()).hexdigest()[:20]
+        suffix += "-options-" + fingerprint
+    return cache_dir / f"{digest}-{CACHE_VERSION}{suffix}.json"
 
 
 def serialized_pdf(function):
@@ -33,11 +56,11 @@ def serialized_pdf(function):
 
 
 @serialized_pdf
-def read_pdf(path: Path, cache_dir: Path | None = None, force_ocr: bool = False) -> list[PageText]:
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    cache_path = (
-        cache_dir / f"{digest}-{CACHE_VERSION}{'-forced' if force_ocr else ''}.json" if cache_dir else None
-    )
+def read_pdf(
+    path: Path, cache_dir: Path | None = None, force_ocr: bool = False, *, options: OcrOptions | None = None
+) -> list[PageText]:
+    cache_path = ocr_cache_path(path, cache_dir, force_ocr, options)
+    selected = options or OcrOptions()
     if cache_path and cache_path.exists():
         try:
             return [PageText.model_validate(p) for p in json.loads(cache_path.read_text())]
@@ -61,10 +84,15 @@ def read_pdf(path: Path, cache_dir: Path | None = None, force_ocr: bool = False)
                 raise RuntimeError("Для сканов нужен Tesseract с языками rus и eng. См. README.")
             if page.rect.width * page.rect.height > 2_500_000:
                 raise ValueError("Слишком большой размер страницы PDF.")
-            pix = page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY)
+            if page.rect.width * page.rect.height * (selected.dpi / 72) ** 2 > 50_000_000:
+                raise ValueError("Слишком большой растр страницы PDF для выбранного DPI.")
+            pix = page.get_pixmap(dpi=selected.dpi, colorspace=pymupdf.csGRAY)
             image = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+            if selected.autocontrast:
+                image = ImageOps.autocontrast(image)
             data = pytesseract.image_to_data(
-                image, lang="rus+eng", config="--psm 3", output_type=pytesseract.Output.DICT, timeout=90
+                image, lang="rus+eng", config=f"--psm {selected.psm}",
+                output_type=pytesseract.Output.DICT, timeout=90
             )
             lines: dict[tuple, list[str]] = {}
             confidences = []
@@ -77,7 +105,7 @@ def read_pdf(path: Path, cache_dir: Path | None = None, force_ocr: bool = False)
                 if confidence >= 0:
                     confidences.append(confidence / 100)
             text = "\n".join(" ".join(words) for words in lines.values())
-            if i == 0 and len(text.strip()) > 50:
+            if selected.repeat_heading and i == 0 and len(text.strip()) > 50:
                 heading = image.crop((0, 0, image.width, int(image.height * 0.35)))
                 alternate = pytesseract.image_to_string(
                     heading, lang="rus+eng", config="--psm 6", timeout=45
