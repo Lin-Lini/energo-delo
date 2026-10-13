@@ -5,6 +5,7 @@ import {
   MessageSquare,
   Settings2,
   Zap,
+  ClipboardList,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Overview, PageName } from "./types";
@@ -17,6 +18,12 @@ type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
+  {
+    page: "legal",
+    label: "Рабочая очередь юриста",
+    shortLabel: "Работа",
+    icon: ClipboardList,
+  },
   {
     page: "registry",
     label: "Реестр документов",

@@ -1,4 +1,5 @@
-export type PageName = "registry" | "mail" | "quality" | "settings" | "copilot";
+export type PageName =
+  "registry" | "mail" | "quality" | "settings" | "copilot" | "legal";
 export type DocumentType =
   | "court_order"
   | "execution_writ"
