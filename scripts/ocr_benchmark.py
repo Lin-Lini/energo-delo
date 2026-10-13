@@ -326,6 +326,8 @@ def aggregate(rows):
 
 def evaluate(corpus, runs, output):
     manifest, protocol, _ = load_corpus(corpus)
+    if protocol.get("annotation_scope", "full-page") != "full-page":
+        raise ValueError("CER/WER require full-page transcription annotations")
     annotations, labels = load_annotations(corpus, manifest, protocol)
     if output.exists():
         raise ValueError("Output already exists; evaluations are immutable")

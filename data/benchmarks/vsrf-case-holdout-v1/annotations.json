@@ -1,0 +1,169 @@
+{
+  "schema": "energo-ocr-annotations/1",
+  "provenance": "assistant-visual-reviewed-case-fields-only",
+  "human_review": "pending",
+  "version": 1,
+  "reference_scope": "Verified excerpts only; NOT full-page transcriptions; CER/WER prohibited",
+  "pages": [
+    {
+      "id": "vsrf-2377398-p1",
+      "reference": "references/vsrf-2377398-p1.txt",
+      "reference_sha256": "97243a1c239c894271d154a03dc4bbca15f343ecffeae54dd9962f3fca4ea177",
+      "preview": "previews/vsrf-2377398-p1.png",
+      "preview_sha256": "44fa91aa45d740b9d44054a25c8e62c25fb7f164ed1b71e5036b9140cf7033e2",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "АПЛ24-224",
+          "surface": "АПЛ24-224",
+          "quote": "АПЛ24-224",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2377398-p11",
+      "reference": "references/vsrf-2377398-p11.txt",
+      "reference_sha256": "7fc1cc670dbbfff0d742ec25e7a01e9ea2d961b87d74e929b1002c419e49b323",
+      "preview": "previews/vsrf-2377398-p11.png",
+      "preview_sha256": "e85b545a343777c7c59c30dc7320b543508d16cf2e6fc401c54c850da47e2491",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2445322-p1",
+      "reference": "references/vsrf-2445322-p1.txt",
+      "reference_sha256": "acf690d554b6d6c752d09ef3bba35a675182e56f56d28def02546233a0b235c9",
+      "preview": "previews/vsrf-2445322-p1.png",
+      "preview_sha256": "f54728ebacff8c8703110e15fb6c2e07cb56696b35b5a5485833046ce13def65",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "АПЛ24-510",
+          "surface": "АПЛ24-510",
+          "quote": "АПЛ24-510",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2445322-p9",
+      "reference": "references/vsrf-2445322-p9.txt",
+      "reference_sha256": "7fc1cc670dbbfff0d742ec25e7a01e9ea2d961b87d74e929b1002c419e49b323",
+      "preview": "previews/vsrf-2445322-p9.png",
+      "preview_sha256": "c9fe386508fe61ae3c251393db5f30576f2d1787d01d3cacae5b73e861eeae83",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2460310-p1",
+      "reference": "references/vsrf-2460310-p1.txt",
+      "reference_sha256": "fa1b5ebc5dd5c3d19ff542f263353eb7fa8ad71d3ffce1b11e77c9e3351e88e7",
+      "preview": "previews/vsrf-2460310-p1.png",
+      "preview_sha256": "b30ebfebb3e7d61dcea1e185b552021ff340124d2fba365a36f0d019fdca6924",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А69-1429/2023",
+          "surface": "А69-1429/2023",
+          "quote": "А69-1429/2023",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2460310-p11",
+      "reference": "references/vsrf-2460310-p11.txt",
+      "reference_sha256": "fa1b5ebc5dd5c3d19ff542f263353eb7fa8ad71d3ffce1b11e77c9e3351e88e7",
+      "preview": "previews/vsrf-2460310-p11.png",
+      "preview_sha256": "893cc1c4dcee5074620b0528c91d9407f0b3d0118a13979bdb7e4caae4df477b",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А69-1429/2023",
+          "surface": "А69-1429/2023",
+          "quote": "А69-1429/2023",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2458274-p1",
+      "reference": "references/vsrf-2458274-p1.txt",
+      "reference_sha256": "af4f7584088a931f986e502bc5e6e4ad59326b22718562abc1321f614bfb3e14",
+      "preview": "previews/vsrf-2458274-p1.png",
+      "preview_sha256": "a9c90db4eb3c0ccf24db06a63e22951a461b8bb52b3afb0eb730b53a9af0ae79",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-85715/2023",
+          "surface": "А56-85715/2023",
+          "quote": "А56-85715/2023",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    },
+    {
+      "id": "vsrf-2458274-p17",
+      "reference": "references/vsrf-2458274-p17.txt",
+      "reference_sha256": "af4f7584088a931f986e502bc5e6e4ad59326b22718562abc1321f614bfb3e14",
+      "preview": "previews/vsrf-2458274-p17.png",
+      "preview_sha256": "b1ba2faf80a2b7ff0482f433ce5f9d6e0bba9ab2c2529148421f0f9c799fd80d",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-85715/2023",
+          "surface": "А56-85715/2023",
+          "quote": "А56-85715/2023",
+          "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ],
+      "note": "Whole rendered page visually checked for current-case presence; excerpt is not full transcription. Related earlier case is excluded."
+    }
+  ]
+}
