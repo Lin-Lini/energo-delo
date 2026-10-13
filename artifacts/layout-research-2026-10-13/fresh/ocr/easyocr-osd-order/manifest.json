@@ -1,0 +1,149 @@
+{
+  "schema": "energo-page-ocr-run/1",
+  "state": "completed",
+  "started_at": "2026-10-13T15:13:07.455217+00:00",
+  "engine": {
+    "engine": "easyocr-osd-order",
+    "base": {
+      "engine": "easyocr-osd",
+      "base": {
+        "engine": "easyocr",
+        "packages": {
+          "pymupdf": "1.27.2.3",
+          "pillow": "12.3.0",
+          "pytesseract": "0.3.13",
+          "easyocr": "1.7.2",
+          "torch": "2.14.1",
+          "torchvision": "0.29.1",
+          "numpy": "2.5.4",
+          "opencv-python-headless": "5.0.0.93"
+        },
+        "settings": {
+          "lang": [
+            "ru",
+            "en"
+          ],
+          "gpu": false,
+          "threads": 4,
+          "decoder": "greedy",
+          "canvas_size": 2560,
+          "mag_ratio": 1,
+          "paragraph": false,
+          "batch_size": 1
+        },
+        "weights": {
+          "craft_mlt_25k.pth": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+          "cyrillic_g2.pth": "48d0f3b58f28aa64651ab1032cc2d498c4de25135829668e87c14e7a07529f29"
+        }
+      },
+      "orientation": {
+        "base": "tesseract",
+        "detector": "Tesseract OSD",
+        "minimum_orientation_confidence": 5.0,
+        "rotation": "reported clockwise Rotate, only 90/180/270; else keep base; no manual angle input; re-OCR only rotated pages with same PSM3",
+        "blank_or_osd_failure": "retain base and log"
+      }
+    },
+    "layout_mode": "order"
+  },
+  "setup_seconds": 10.351049292003154,
+  "protocol": {
+    "schema": "energo-ocr-protocol/1",
+    "frozen_at": "2026-10-13T15:03:57.433905+00:00",
+    "corpus_sha256": "b5e1bb4b47d94ba98ff8058a10ac2caec9e1a81fff33211c2ad87ad58661497f",
+    "annotations_sha256": "89ee0411c1aad24a2e363175de5f0dfd1512900fbcccc7f1e683f95ede2cbd5d",
+    "annotation_scope": "document-fields-only",
+    "inference_policy_path": "artifacts/layout-research-2026-10-13/policy-v3.json",
+    "inference_policy_sha256": "ba5ec5cd2840b8f9ce16be048cf513b0d6219fbe51fa9096ee135cf2036a3abe",
+    "ocr_policy": "All three original fullpage engines at 300dpi gray; Tesseract PSM3, Apple accurate3, EasyOCR1.7.2 CPU ru/en greedy. Never read text layer or gold in inference.",
+    "orientation_ablation": {
+      "base": "tesseract",
+      "detector": "Tesseract OSD",
+      "minimum_orientation_confidence": 5.0,
+      "rotation": "reported clockwise Rotate, only 90/180/270; else keep base; no manual angle input; re-OCR only rotated pages with same PSM3",
+      "blank_or_osd_failure": "retain base and log"
+    },
+    "analysis_fields": [
+      "case_number",
+      "act_date",
+      "disposition",
+      "awarded_fee_rub",
+      "awarded_principal_rub"
+    ],
+    "metrics": "Strict per-field outcome; unreadable gold correct only with uncertain prediction. All failures retained. No CER/WER on excerpts.",
+    "independence_audit": {
+      "old_unique_pdf_hashes": 81,
+      "duplicates": [],
+      "new_courts": 3,
+      "repeated_courts": 1,
+      "training_overlap": "unknown"
+    },
+    "paid_calls": 0,
+    "limitations": [
+      "Assistant-only labels; independent review pending",
+      "No fresh spread positive: fresh sample checks gate negatives, not spread generalization",
+      "No positive principal debt cases",
+      "Two digital controls, two natural scans; do not pool as four complex scans",
+      "Single publisher; same Achinsk subject family; no random/sufficient-power claim"
+    ]
+  },
+  "protocol_sha256": "3c761a3aa36513fc1bd203d4f14d656aadbacb9359f6a96a96d17242049813d6",
+  "corpus_sha256": "b5e1bb4b47d94ba98ff8058a10ac2caec9e1a81fff33211c2ad87ad58661497f",
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "source_sha256": "9e78533db217ac5cfeb8d50788d14d8aaded0bfc6e93325b625b8fe137662aa8",
+  "commit": "a59e6b58ce2a44206476c3c5f3c69a37334464dd",
+  "source_files": {
+    "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+    "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+    "config/requirements-ocr-macos-arm64.txt": "20e54faedc229b9356189b568030b015a20ba0c7144ff579948fcb410e9e2f1c",
+    "config/requirements-ocr-regional-macos-arm64.txt": "c74d2862f64fca2f82b43ffdde3524c98bbbeeb09915ee83731814da9ebcc92a"
+  },
+  "coordinate_system": "pixels, top-left origin; [x0,y0,x1,y1]",
+  "page_ids": [
+    "zpp-324927-p1",
+    "zpp-324927-p8",
+    "zpp-137516-p1",
+    "zpp-137516-p4",
+    "zpp-137516-p5",
+    "zpp-336167-p1",
+    "zpp-336167-p5",
+    "zpp-336167-p6",
+    "zpp-96042-p1",
+    "zpp-96042-p8"
+  ],
+  "api_calls": 0,
+  "elapsed_seconds": 0.003911332998541184,
+  "predictions_sha256": "438b4188f69531691af759b8b3e2e9c34600eb7256361b526072ea24964f80cc",
+  "exploratory_plan": {
+    "frozen_at": "2026-10-13T15:13:00.194985+00:00",
+    "baseline_manifest_sha256": "0534b50efa69ee82e076df88fb49dbd54a875dee7ec5658dafc33dbc3838a159",
+    "decisions_manifest_sha256": "e0e1b142013bdd79f06448a69da9cba43aedb6e9d65d612349d942271821c039",
+    "script_sha256": "700372bac16f26e3ddb6789e661041b35d05216c3ed782bef50c5c102db44d40",
+    "rule": "Apply same prespecified OSD decisions to EasyOCR, no gold selection; fresh inference policy predated OCR."
+  },
+  "exploratory_plan_sha256": "485cccb13728086632b7871c6927699e3b12d1717676cf5ed1b15114e5c045cc",
+  "baseline_manifest_sha256": "65515f41fb12a7df038f2ffc30696059fecc08acdb53b689e95517e29535786f",
+  "decisions_manifest_sha256": "e0e1b142013bdd79f06448a69da9cba43aedb6e9d65d612349d942271821c039",
+  "policy": {
+    "schema": "energo-layout-policy/1",
+    "frozen_at": "2026-10-13T15:02:53.901829+00:00",
+    "source_sha256": {
+      "scripts/scan_layout_research.py": "6612f88304a4df5b7fa2c46ccc22d439d3e41326fe37919da662f90182f1893f",
+      "scripts/hard_scan_analysis.py": "fa42930a40dfae6809ebdf0c9ab5299113e8cfb4a124db5419b19c720d37bde3",
+      "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+      "backend/app/extraction/court.py": "9da972b50e7f79ddbfcbd643e1b493e512ea9a4e529f7d6263462274d49b5ccb"
+    },
+    "development": "regional-hard-scans-v1 is exposed. No independent improvement claim.",
+    "fresh_validation": "Unseen PDF contents from GIS ZPP 324927, 137516, 336167; additional candidates may be selected by scan/topic before OCR. Freeze PDFs, gold, pages before inference. Same Achinsk court is a template transfer probe, not court-held-out. No policy changes after evaluation.",
+    "fields": "v2 case boundary before NFKC; only scoped Latin a suffix; join year spaces without digit repair; unique header case/date; explicit title and narrative boundary; suppress obligation fallback after unreadable explicit claims disposition. v1 paired comparator.",
+    "layout": "After frozen OSD confidence >=5; landscape ratio >=1.25; central 45-55% cut minimizing 8-bit column ink average then distance to center. Gray<180, y8-92%, strip radius .008W, ink <=.015, overall ink >=.001, no OCR box crossing strip. No labels/manual angles. Compare original order, left-right bbox reorder, separate crop OCR. This heuristic is not table/layout classifier.",
+    "engines": "Existing Tesseract5.5.3 PSM3 and Apple accurate3; EasyOCR1.7.2 CPU ru/en greedy canvas2560. Dev layout ablation on EasyOCR-OSD; fresh baseline all3, fresh split/order EasyOCR-OSD.",
+    "metrics": "Strict five fields per document; present correct, absence correct, abstain, wrong, failed; mechanically supported quotes; selected pages only. Paired field deltas not significance. No CER/WER without full transcription.",
+    "paid_calls": 0,
+    "training_overlap": "unknown",
+    "annotation_review": "assistant visual, human reviewer pending",
+    "supersedes": "policy-v2.json; evaluation-only addition for new visually redacted date: unreadable/ambiguous gold requires uncertain prediction. Inference policy unchanged. Before fresh OCR and all scoring."
+  },
+  "policy_sha256": "ba5ec5cd2840b8f9ce16be048cf513b0d6219fbe51fa9096ee135cf2036a3abe"
+}

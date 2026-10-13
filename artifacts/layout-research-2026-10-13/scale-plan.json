@@ -1,0 +1,10 @@
+{
+  "schema": "energo-scale-ablation/1",
+  "frozen_at": "2026-10-13T15:05:41.740975+00:00",
+  "script_sha256": "3f9908004b846031be639ae895b72fdbcf1e05234e60d2fd3284d5a0445b095a",
+  "baseline_sha256": "5bb125bd53afb12f87f1b7374d7f98a17242e1cd7a98c82cc6dd8aa2b195740a",
+  "decisions_sha256": "13b02b9e45f8f1d7c4c0c9301c53013a6bde98ee0f48f77dc85f6ef5996f528f",
+  "hypothesis": "Splitting reduces downscaling because max dimension falls below EasyOCR canvas2560. Isolate fullpage canvas4096 without changing weights/decoder/reading order; then apply identical frozen gutter reorder as separate arm. Existing exposed development only; not preregistered fresh validation. Decisions use image/boxes, no labels.",
+  "source": "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/easyocr/imgproc.py",
+  "paid_calls": 0
+}

@@ -1,0 +1,299 @@
+{
+  "schema": "energo-ocr-corpus/1",
+  "id": "layout-transfer-v1",
+  "created_at": "2026-10-13T15:03:57.149471+00:00",
+  "selection_rule": "Four newly downloaded cases after policy freeze: two natural scans and two digital raster controls. Four courts, three absent from development. First and all operative-ending pages selected by visual inspection before OCR; extra certification page included. One publisher; convenience sample. Same Achinsk template/topic is an explicit transfer probe.",
+  "render": {
+    "dpi": 300,
+    "colorspace": "gray",
+    "alpha": false
+  },
+  "documents": [
+    {
+      "id": "zpp-324927",
+      "path": "documents/zpp-324927.pdf",
+      "sha256": "06810c8cbc4e5ef5f92b9e8b947d93c13706d5d5dc303d56b4ca00cf1918e2ee",
+      "pages": 9,
+      "selected_pages": [
+        1,
+        8
+      ],
+      "group_id": "court-case:zpp-324927",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control",
+      "court": "Тарногский районный суд Вологодской области",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/324927",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/47993",
+          "file": "zpp-324927-1.pdf",
+          "sha256": "06810c8cbc4e5ef5f92b9e8b947d93c13706d5d5dc303d56b4ca00cf1918e2ee",
+          "pages": 9,
+          "text_chars": [
+            2593,
+            3713,
+            3382,
+            3190,
+            3539,
+            3695,
+            3333,
+            2532,
+            66
+          ],
+          "page_images": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "documents/zpp-324927.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T15:00:43.627774+00:00",
+      "defects": [
+        "split-date-line"
+      ],
+      "note": "Final text dated 16 December differs from act date. Digital source forced to OCR; not a natural scan.",
+      "rights": "Public judicial act; private research copy; no blanket licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-137516",
+      "path": "documents/zpp-137516.pdf",
+      "sha256": "6f6fc1a70b5575423965e137bd639719267e2ef696d4c8a73c00220e92a0b654",
+      "pages": 5,
+      "selected_pages": [
+        1,
+        4,
+        5
+      ],
+      "group_id": "court-case:zpp-137516",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control",
+      "court": "Ростовский районный суд Ярославской области",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/137516",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/34199",
+          "file": "zpp-137516-1.pdf",
+          "sha256": "6f6fc1a70b5575423965e137bd639719267e2ef696d4c8a73c00220e92a0b654",
+          "pages": 5,
+          "text_chars": [
+            3415,
+            3740,
+            3631,
+            3504,
+            1444
+          ],
+          "page_images": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "documents/zpp-137516.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T15:00:44.184010+00:00",
+      "defects": [
+        "motivated-date-above-main-date"
+      ],
+      "note": "Visible case year is /18; card expands to /2018. Gold uses visible source. Digital source forced to OCR; not a natural scan.",
+      "rights": "Public judicial act; private research copy; no blanket licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-336167",
+      "path": "documents/zpp-336167.pdf",
+      "sha256": "9fdc370410fb3ea94b2082b3536ea597ca67139af29bfdb4adeb5953822c6269",
+      "pages": 6,
+      "selected_pages": [
+        1,
+        5,
+        6
+      ],
+      "group_id": "court-case:zpp-336167",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan",
+      "court": "Ачинский городской суд Красноярского края",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/336167",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/49897",
+          "file": "zpp-336167-1.pdf",
+          "sha256": "9fdc370410fb3ea94b2082b3536ea597ca67139af29bfdb4adeb5953822c6269",
+          "pages": 6,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "documents/zpp-336167.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T15:00:44.874024+00:00",
+      "defects": [
+        "stamps",
+        "skew",
+        "fold-lines",
+        "certification-only-page"
+      ],
+      "note": "Same court and parties/topic family as development Achinsk; template transfer probe, not independent court. Page6 only certification. Motivated date 10 November.",
+      "rights": "Public judicial act; private research copy; no blanket licence or anonymization claimed."
+    },
+    {
+      "id": "zpp-96042",
+      "path": "documents/zpp-96042.pdf",
+      "sha256": "be00545ca9c15554b9ec22d61bf673e2175a2340f00834448895f45d841b0bfd",
+      "pages": 8,
+      "selected_pages": [
+        1,
+        8
+      ],
+      "group_id": "court-case:zpp-96042",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan",
+      "court": "Балахтинский районный суд Красноярского края",
+      "publisher": "ГИС ЗПП Роспотребнадзора",
+      "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/96042",
+      "components": [
+        {
+          "url": "https://zpp.rospotrebnadzor.ru/Show/File/26821",
+          "file": "zpp-96042-1.pdf",
+          "sha256": "be00545ca9c15554b9ec22d61bf673e2175a2340f00834448895f45d841b0bfd",
+          "pages": 8,
+          "text_chars": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "page_images": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "path": "documents/zpp-96042.pdf"
+        }
+      ],
+      "downloaded_at": "2026-10-13T15:01:42.695349+00:00",
+      "defects": [
+        "redactions",
+        "missing-date-year",
+        "uneven-background",
+        "stamps"
+      ],
+      "note": "Main date year is redacted. Attorney date 10.02.2017 remains visible. Do not infer act year from case or publication card. No explicit grant in visible operative portion.",
+      "rights": "Public judicial act; private research copy; no blanket licence or anonymization claimed."
+    }
+  ],
+  "pages": [
+    {
+      "id": "zpp-324927-p1",
+      "document_id": "zpp-324927",
+      "page": 1,
+      "group_id": "court-case:zpp-324927",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control"
+    },
+    {
+      "id": "zpp-324927-p8",
+      "document_id": "zpp-324927",
+      "page": 8,
+      "group_id": "court-case:zpp-324927",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control"
+    },
+    {
+      "id": "zpp-137516-p1",
+      "document_id": "zpp-137516",
+      "page": 1,
+      "group_id": "court-case:zpp-137516",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control"
+    },
+    {
+      "id": "zpp-137516-p4",
+      "document_id": "zpp-137516",
+      "page": 4,
+      "group_id": "court-case:zpp-137516",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control"
+    },
+    {
+      "id": "zpp-137516-p5",
+      "document_id": "zpp-137516",
+      "page": 5,
+      "group_id": "court-case:zpp-137516",
+      "split": "fresh-layout-transfer",
+      "stratum": "born-digital-raster-control"
+    },
+    {
+      "id": "zpp-336167-p1",
+      "document_id": "zpp-336167",
+      "page": 1,
+      "group_id": "court-case:zpp-336167",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-336167-p5",
+      "document_id": "zpp-336167",
+      "page": 5,
+      "group_id": "court-case:zpp-336167",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-336167-p6",
+      "document_id": "zpp-336167",
+      "page": 6,
+      "group_id": "court-case:zpp-336167",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-96042-p1",
+      "document_id": "zpp-96042",
+      "page": 1,
+      "group_id": "court-case:zpp-96042",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan"
+    },
+    {
+      "id": "zpp-96042-p8",
+      "document_id": "zpp-96042",
+      "page": 8,
+      "group_id": "court-case:zpp-96042",
+      "split": "fresh-layout-transfer",
+      "stratum": "natural-scan"
+    }
+  ]
+}

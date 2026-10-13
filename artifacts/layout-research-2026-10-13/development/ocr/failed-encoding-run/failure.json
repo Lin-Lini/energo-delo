@@ -1,0 +1,7 @@
+{
+  "state": "failed",
+  "stage": "PNG integrity before first OCR",
+  "predictions_written": 0,
+  "reason": "Unrotated raster reencoded by Pillow; see policy-v2.json",
+  "cost": 0
+}

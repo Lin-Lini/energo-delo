@@ -1,0 +1,62 @@
+{
+  "schema": "energo-layout-analysis/1",
+  "created_at": "2026-10-13T15:06:09.305228+00:00",
+  "state": "completed",
+  "source_sha256": "9e78533db217ac5cfeb8d50788d14d8aaded0bfc6e93325b625b8fe137662aa8",
+  "policy": {
+    "schema": "energo-layout-policy/1",
+    "frozen_at": "2026-10-13T15:02:53.901829+00:00",
+    "source_sha256": {
+      "scripts/scan_layout_research.py": "6612f88304a4df5b7fa2c46ccc22d439d3e41326fe37919da662f90182f1893f",
+      "scripts/hard_scan_analysis.py": "fa42930a40dfae6809ebdf0c9ab5299113e8cfb4a124db5419b19c720d37bde3",
+      "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+      "backend/app/extraction/court.py": "9da972b50e7f79ddbfcbd643e1b493e512ea9a4e529f7d6263462274d49b5ccb"
+    },
+    "development": "regional-hard-scans-v1 is exposed. No independent improvement claim.",
+    "fresh_validation": "Unseen PDF contents from GIS ZPP 324927, 137516, 336167; additional candidates may be selected by scan/topic before OCR. Freeze PDFs, gold, pages before inference. Same Achinsk court is a template transfer probe, not court-held-out. No policy changes after evaluation.",
+    "fields": "v2 case boundary before NFKC; only scoped Latin a suffix; join year spaces without digit repair; unique header case/date; explicit title and narrative boundary; suppress obligation fallback after unreadable explicit claims disposition. v1 paired comparator.",
+    "layout": "After frozen OSD confidence >=5; landscape ratio >=1.25; central 45-55% cut minimizing 8-bit column ink average then distance to center. Gray<180, y8-92%, strip radius .008W, ink <=.015, overall ink >=.001, no OCR box crossing strip. No labels/manual angles. Compare original order, left-right bbox reorder, separate crop OCR. This heuristic is not table/layout classifier.",
+    "engines": "Existing Tesseract5.5.3 PSM3 and Apple accurate3; EasyOCR1.7.2 CPU ru/en greedy canvas2560. Dev layout ablation on EasyOCR-OSD; fresh baseline all3, fresh split/order EasyOCR-OSD.",
+    "metrics": "Strict five fields per document; present correct, absence correct, abstain, wrong, failed; mechanically supported quotes; selected pages only. Paired field deltas not significance. No CER/WER without full transcription.",
+    "paid_calls": 0,
+    "training_overlap": "unknown",
+    "annotation_review": "assistant visual, human reviewer pending",
+    "supersedes": "policy-v2.json; evaluation-only addition for new visually redacted date: unreadable/ambiguous gold requires uncertain prediction. Inference policy unchanged. Before fresh OCR and all scoring."
+  },
+  "policy_sha256": "ba5ec5cd2840b8f9ce16be048cf513b0d6219fbe51fa9096ee135cf2036a3abe",
+  "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+  "protocol_sha256": "de23ac35ed634c1c45c796df81a0ca9fb6fc88005962ae22721194d462aa39bd",
+  "runs": {
+    "tesseract": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/tesseract",
+      "manifest_sha256": "75ddf5649f5ca045657f76efb285d97ba01af23122cfa4ea7ae69d6e8ea92240",
+      "predictions_sha256": "e7ce661e499b0f37e0105fd1f1c17e136e41a299adf376b49c7641823f93cd06"
+    },
+    "apple-vision": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/apple-vision",
+      "manifest_sha256": "000f791183e2f5ec328411baccfc90f8c969bc7b75cd391b047bf9385ec064f3",
+      "predictions_sha256": "00b111462b8dcc2c60d07aba44048fde0743dae47ec98e82127d376dc516bb6e"
+    },
+    "easyocr": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/easyocr",
+      "manifest_sha256": "5129dfec4086fb5ebac4e394ba15ba66e2879bacd74d79a11abb0eb7bfca2c06",
+      "predictions_sha256": "55da83ca9e181adc80341b554abf82b12a1bfa926802b509df50181ed6167bcf"
+    },
+    "tesseract-osd": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/tesseract-osd",
+      "manifest_sha256": "ea61c393ca2c187154373f1ecca8413a5d402cbc54c949a44299f33594693b63",
+      "predictions_sha256": "3bfb63c45d2966f84f6c5cb12be20a5a48ede6d129ef35ef6cb4c9a85692e35e"
+    },
+    "easyocr-osd": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/easyocr-osd",
+      "manifest_sha256": "5bb125bd53afb12f87f1b7374d7f98a17242e1cd7a98c82cc6dd8aa2b195740a",
+      "predictions_sha256": "590a7a3740b19802f41af0fe4dbfbce8f469dac0ee39c6202d8488ad60a6ab1d"
+    },
+    "easyocr-osd-order": {
+      "path": "artifacts/layout-research-2026-10-13/development/ocr/easyocr-osd-order",
+      "manifest_sha256": "13b02b9e45f8f1d7c4c0c9301c53013a6bde98ee0f48f77dc85f6ef5996f528f",
+      "predictions_sha256": "0c275641d640296a2d9d39dcd0c29c3d7d79062050d92a30fae4fb46e4c1e15b"
+    }
+  },
+  "predictions_sha256": "a383981b4f8589b6aa248b21c0eef80398b48d7b14264dcd4efd4271945a81e2"
+}

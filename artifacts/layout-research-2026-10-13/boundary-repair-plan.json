@@ -1,0 +1,8 @@
+{
+  "schema": "energo-case-boundary-plan/1",
+  "frozen_at": "2026-10-13T15:09:59.838910+00:00",
+  "script_sha256": "f93f901e932718f45b1846ea7f069e9c8d85537081b8c073e20314c1c59ac9e3",
+  "v2_sha256": "6612f88304a4df5b7fa2c46ccc22d439d3e41326fe37919da662f90182f1893f",
+  "hypothesis": "Preserve newline when checking numeric year continuation; a UID/date on the next line must not be interpreted as extra year digits. No new digits, no narrative fallback. Developed after exposed dev v2 results; fresh OCR already running. Treat all repaired scores as exploratory, not preregistered validation.",
+  "paid_calls": 0
+}

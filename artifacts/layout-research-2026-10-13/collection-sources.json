@@ -1,0 +1,126 @@
+[
+  {
+    "id": "zpp-324927",
+    "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/324927",
+    "attachments": [
+      {
+        "url": "https://zpp.rospotrebnadzor.ru/Show/File/47993",
+        "file": "zpp-324927-1.pdf",
+        "sha256": "06810c8cbc4e5ef5f92b9e8b947d93c13706d5d5dc303d56b4ca00cf1918e2ee",
+        "pages": 9,
+        "text_chars": [
+          2593,
+          3713,
+          3382,
+          3190,
+          3539,
+          3695,
+          3333,
+          2532,
+          66
+        ],
+        "page_images": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "downloaded_at": "2026-10-13T15:00:43.627774+00:00"
+  },
+  {
+    "id": "zpp-137516",
+    "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/137516",
+    "attachments": [
+      {
+        "url": "https://zpp.rospotrebnadzor.ru/Show/File/34199",
+        "file": "zpp-137516-1.pdf",
+        "sha256": "6f6fc1a70b5575423965e137bd639719267e2ef696d4c8a73c00220e92a0b654",
+        "pages": 5,
+        "text_chars": [
+          3415,
+          3740,
+          3631,
+          3504,
+          1444
+        ],
+        "page_images": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "downloaded_at": "2026-10-13T15:00:44.184010+00:00"
+  },
+  {
+    "id": "zpp-336167",
+    "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/336167",
+    "attachments": [
+      {
+        "url": "https://zpp.rospotrebnadzor.ru/Show/File/49897",
+        "file": "zpp-336167-1.pdf",
+        "sha256": "9fdc370410fb3ea94b2082b3536ea597ca67139af29bfdb4adeb5953822c6269",
+        "pages": 6,
+        "text_chars": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "page_images": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "downloaded_at": "2026-10-13T15:00:44.874024+00:00"
+  },
+  {
+    "id": "zpp-96042",
+    "card_url": "https://zpp.rospotrebnadzor.ru/adjudications/regional/96042",
+    "attachments": [
+      {
+        "url": "https://zpp.rospotrebnadzor.ru/Show/File/26821",
+        "file": "zpp-96042-1.pdf",
+        "sha256": "be00545ca9c15554b9ec22d61bf673e2175a2340f00834448895f45d841b0bfd",
+        "pages": 8,
+        "text_chars": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "page_images": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "downloaded_at": "2026-10-13T15:01:42.695349+00:00"
+  }
+]
