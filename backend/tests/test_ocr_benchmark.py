@@ -35,6 +35,7 @@ def test_metrics_include_failed_pages_and_do_not_repair_critical_digits():
     assert metrics["digit_error_rate"]["rate"] == 1
     assert bench.contains_value("Итого: 80 000 рублей", "80000")
     assert bench.contains_value("Дата 7 октября 2021 года.", "7 октября 2021 года")
+    assert bench.contains_value("Дело №АКПИ18-67", "АКПИ18-67")
     assert not bench.contains_value("ИНН: 00123", "123")
     assert not bench.contains_value("Дело A50-001/2024", "А50-001/2024")
     assert bench.page_metrics("12", "1234")["digit_error_rate"]["rate"] == 1

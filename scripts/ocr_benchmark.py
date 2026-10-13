@@ -146,7 +146,8 @@ def distance(a, b):
 
 def contains_value(text, value):
     # Ignore spacing only; do not convert Latin A to Cyrillic А or repair digits.
-    text, value = normalize(text), normalize(value).replace(" ", "")
+    # NFKC expands № to letters "No"; retain the original symbol's token boundary.
+    text, value = normalize(text.replace("№", "№ ")), normalize(value).replace(" ", "")
     pattern = r"\s*".join(re.escape(char) for char in value)
     return bool(value and re.search(r"(?<!\w)" + pattern + r"(?!\w)", text))
 
@@ -330,6 +331,7 @@ def evaluate(corpus, runs, output):
         raise ValueError("Output already exists; evaluations are immutable")
     pages = {p["id"]: p for p in manifest["pages"]}
     report = {"schema": "energo-page-ocr-evaluation/1", "corpus_sha256": sha(corpus / "manifest.json"),
+              "created_at": datetime.now(timezone.utc).isoformat(), "evaluator_sha256": sha(__file__),
               "protocol_sha256": sha(corpus / "protocol.json"),
               "annotations_sha256": sha(corpus / "annotations.json"),
               "reference_provenance": annotations["provenance"], "human_review": annotations["human_review"],
@@ -358,6 +360,9 @@ def evaluate(corpus, runs, output):
                                    "strata": {s: aggregate([r for r in rows if r["stratum"] == s])
                                               for s in sorted({r["stratum"] for r in rows})}}
     output.mkdir(parents=True)
+    with zipfile.ZipFile(output / "evaluator-source.zip", "x", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(__file__, "scripts/ocr_benchmark.py")
+    report["evaluator_archive_sha256"] = sha(output / "evaluator-source.zip")
     save(output / "evaluation.json", report)
     return report
 
