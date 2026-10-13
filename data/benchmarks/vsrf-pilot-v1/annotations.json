@@ -1,0 +1,840 @@
+{
+  "schema": "energo-ocr-annotations/1",
+  "provenance": "assistant-visual-reviewed-from-publisher-text-layer",
+  "human_review": "pending",
+  "version": 1,
+  "pages": [
+    {
+      "id": "vsrf-2471676-p1",
+      "reference": "references/vsrf-2471676-p1.txt",
+      "reference_sha256": "2ec0a9640fc5ca1a6590752253866c5a32508421d300b43105d1fb5afb923c96",
+      "preview": "previews/vsrf-2471676-p1.png",
+      "preview_sha256": "c186631c82b6ddd73ed5e2f93c5120f060a3f08b7af9b0099eff2fdd2dd2660a",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "АКПИ25-215",
+          "surface": "АКПИ25-215",
+          "quote": "АКПИ25-215",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2025-06-25",
+          "surface": "25 июня 2025 г.",
+          "quote": "25 июня 2025 г.",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2471676-p12",
+      "reference": "references/vsrf-2471676-p12.txt",
+      "reference_sha256": "ab74a683a3442edc0c54776475b59c17094347bd8e9bc3339993a4b278eabd30",
+      "preview": "previews/vsrf-2471676-p12.png",
+      "preview_sha256": "bfb3786210c7047a1ec188e1e29137ea6a5837239681b8b39d5ee5bf1337257a",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-1645938-p1",
+      "reference": "references/vsrf-1645938-p1.txt",
+      "reference_sha256": "2b8f99d0cfe0bff27d2bfeaf7ba76f9b7ca6c5141301120095956e58b5053039",
+      "preview": "previews/vsrf-1645938-p1.png",
+      "preview_sha256": "32666bece37d1161454f1e8bd6a54e55f509202e303ec655a741e8af640ec3d9",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "АКПИ18-67",
+          "surface": "АКПИ18-67",
+          "quote": "АКПИ18-67",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2018-04-16",
+          "surface": "16 апреля 2018 г.",
+          "quote": "16 апреля 2018 г.",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-1645938-p13",
+      "reference": "references/vsrf-1645938-p13.txt",
+      "reference_sha256": "b8df97a53c4a585312c19941c7fddaf50df93e3377a42b725f08b5f62b54e74e",
+      "preview": "previews/vsrf-1645938-p13.png",
+      "preview_sha256": "d19ab693df4d5d8f39c7313d1f47973b226033717e1e30c42feccd4ff72c0372",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2515510-p1",
+      "reference": "references/vsrf-2515510-p1.txt",
+      "reference_sha256": "a6dacb4a7a595d4d2ca85143b45621f493566fd521c2cbbeec57e9854223b863",
+      "preview": "previews/vsrf-2515510-p1.png",
+      "preview_sha256": "86a2053bffbdcf66e6bb0d2d9664d6e2319fa2d3ec4c6482e69802847f923f1f",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А40-4071/2024",
+          "surface": "А40-4071/2024",
+          "quote": "А40-4071/2024",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2026-01-20",
+          "surface": "20 января 2026 г.",
+          "quote": "20 января 2026 г.",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2515510-p7",
+      "reference": "references/vsrf-2515510-p7.txt",
+      "reference_sha256": "abb4a56441a27e65f1a3e0d530a0d0fed59a36f6336571ca7974104bdc2a2038",
+      "preview": "previews/vsrf-2515510-p7.png",
+      "preview_sha256": "e396c3813e56ed6c3685d65d9424fc19358c45a1aeeb7c79f583fdf08e9010d4",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2130048-p1",
+      "reference": "references/vsrf-2130048-p1.txt",
+      "reference_sha256": "2399a56312b1ad25c0854673d2759ce9ff109ac1a118034ba47ab8cff584f76e",
+      "preview": "previews/vsrf-2130048-p1.png",
+      "preview_sha256": "01edbcc8a4065a7d62a887f4fdf104aef51e0d9502eb3a8cc4e9a1ac80f8fdc8",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-3762/2020",
+          "surface": "А56-3762/2020",
+          "quote": "А56-3762/2020",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2022-06-17",
+          "surface": "17.06.2022",
+          "quote": "17.06.2022",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2130048-p6",
+      "reference": "references/vsrf-2130048-p6.txt",
+      "reference_sha256": "9b9b8b1ce69d402f1f14504351bd5bbf0bd4bb7dbd9b2ef5d46210386211e8ce",
+      "preview": "previews/vsrf-2130048-p6.png",
+      "preview_sha256": "30e89aad6b021ee8f38ab48ed70c58bb704168d16b3ba9383e9a9360dae5546d",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-3762/2020",
+          "surface": "А56-3762/2020",
+          "quote": "А56-3762/2020",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2332242-p1",
+      "reference": "references/vsrf-2332242-p1.txt",
+      "reference_sha256": "5fdc7eb9be9d4ce2a29a37483f14aabcda3d4ab702563bee32c5b69185a59370",
+      "preview": "previews/vsrf-2332242-p1.png",
+      "preview_sha256": "af96a1b1740516507f3bb92c9d6a7024d21327745dd29710bc285d7a39b8461c",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-52721/2022",
+          "surface": "А56-52721/2022",
+          "quote": "А56-52721/2022",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2024-01-30",
+          "surface": "30.01.2024",
+          "quote": "30.01.2024",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2332242-p5",
+      "reference": "references/vsrf-2332242-p5.txt",
+      "reference_sha256": "beed633cc5e1dd0b4e7459ce451ddda815ae29826d7f87aec589d43bb5735462",
+      "preview": "previews/vsrf-2332242-p5.png",
+      "preview_sha256": "f2984b26f2e57370f0bf8b48334d3020e46e36c2f95ec1787a1fd2e0745711ac",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А56-52721/2022",
+          "surface": "А56-52721/2022",
+          "quote": "А56-52721/2022",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2045174-p1",
+      "reference": "references/vsrf-2045174-p1.txt",
+      "reference_sha256": "c9a4f2a31da9a41a96f9d82384c2d208872ca8ae97d4ba223e1f178b83c0f347",
+      "preview": "previews/vsrf-2045174-p1.png",
+      "preview_sha256": "0188c1bddac3f423f779a5a4662080664741c6a48a7d1f6978d14f1e2b53a0de",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А28-2865/2016",
+          "surface": "А28-2865/2016",
+          "quote": "А28-2865/2016",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2021-10-07",
+          "surface": "7 октября 2021 года",
+          "quote": "7 октября 2021 года",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "present",
+          "value": "4324007892",
+          "surface": "4324007892",
+          "quote": "ИНН: 4324007892",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2045174-p9",
+      "reference": "references/vsrf-2045174-p9.txt",
+      "reference_sha256": "c6451a6bd542c7b6186f30e361ff7526facf7105c635b4ced74186f8ea6d1729",
+      "preview": "previews/vsrf-2045174-p9.png",
+      "preview_sha256": "6dcd1ce268b1f600d09e36d063d1431be71f5193f08347256affa7091b446ce5",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А28-2865/2016",
+          "surface": "А28-2865/2016",
+          "quote": "А28-2865/2016",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2455672-p1",
+      "reference": "references/vsrf-2455672-p1.txt",
+      "reference_sha256": "82625eb6906edb3d42881e2965ecd6632146499ba355f30139d55606f042626b",
+      "preview": "previews/vsrf-2455672-p1.png",
+      "preview_sha256": "1556e93f23906fe32aff567febd2b9cbd2e513dde2618861a266929dfbff2a8b",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А32-40054/2020",
+          "surface": "А32-40054/2020",
+          "quote": "А32-40054/2020",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2025-04-14",
+          "surface": "14 апреля 2025 г.",
+          "quote": "14 апреля 2025 г.",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2455672-p11",
+      "reference": "references/vsrf-2455672-p11.txt",
+      "reference_sha256": "71f833e1b95ef7e58d95120ee20df8c9df770eb43a2ec2ac9b2ebcb1254b78c6",
+      "preview": "previews/vsrf-2455672-p11.png",
+      "preview_sha256": "527214a726027f7cb6d40691f30222f58b47413774e702ae5c39d598ae20b100",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "present",
+          "value": "80000.00",
+          "surface": "80 000",
+          "quote": "80 000 (восемьдесят тысячи) рублей государственной пошлины",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2418848-p1",
+      "reference": "references/vsrf-2418848-p1.txt",
+      "reference_sha256": "1ac73efda130cf8b1c0502d9607a251557d0fb138dd7897b96faa46a6395ae97",
+      "preview": "previews/vsrf-2418848-p1.png",
+      "preview_sha256": "f5f3f7cd537d64356bc3bd2096e75a9fa65406eaa4069a7eb29b73403af3ec6b",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "present",
+          "value": "А50-18958/2023",
+          "surface": "А50-18958/2023",
+          "quote": "А50-18958/2023",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "present",
+          "value": "2024-10-31",
+          "surface": "31 октября 2024г.",
+          "quote": "31 октября 2024г.",
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "vsrf-2418848-p4",
+      "reference": "references/vsrf-2418848-p4.txt",
+      "reference_sha256": "3995658aeac9d98e3cef430f06c4940c01d92df5b006b0f02135ca76e2bea7c1",
+      "preview": "previews/vsrf-2418848-p4.png",
+      "preview_sha256": "67f753171c704473c9fa1f38dabb9d3c4eb133530b0ad62f6c6cbf6bf3210128",
+      "fields": [
+        {
+          "field": "case_number",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "document_date",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "organization_inn",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        },
+        {
+          "field": "awarded_fee",
+          "state": "absent",
+          "value": null,
+          "surface": null,
+          "quote": null,
+          "scope": "selected-page",
+          "reviewer": "assistant",
+          "human_review": "pending"
+        }
+      ]
+    }
+  ],
+  "corrections": {
+    "vsrf-2471676-p1": [
+      [
+        "Дело№АКПИ25-215",
+        "Дело № АКПИ25-215"
+      ],
+      [
+        "РЕ ШЕНИЕ",
+        "РЕШЕНИЕ"
+      ],
+      [
+        "2 5 июня 2 02 5 г.",
+        "25 июня 2025 г."
+      ],
+      [
+        "Кузьмичева СИ.",
+        "Кузьмичева С.И."
+      ],
+      [
+        "34 2",
+        "34²"
+      ],
+      [
+        "34 3",
+        "34³"
+      ]
+    ],
+    "vsrf-2471676-p12": [
+      [
+        "пункта 34 ,",
+        "пункта 34²,"
+      ],
+      [
+        "пункта 34 Основ",
+        "пункта 34³ Основ"
+      ],
+      [
+        "Н.уНефедов",
+        "О.Н. Нефедов"
+      ]
+    ],
+    "vsrf-1645938-p1": [
+      [
+        "пИр:/Ау\\у\\у.ргауо.§оу.ги",
+        "http://www.pravo.gov.ru"
+      ]
+    ]
+  }
+}

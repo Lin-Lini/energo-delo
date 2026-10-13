@@ -1,0 +1,328 @@
+{
+  "schema": "energo-ocr-corpus/1",
+  "id": "vsrf-pilot-v1",
+  "created_at": "2026-10-13T12:26:31.098272+00:00",
+  "selection_rule": "Eight distinct official VS RF acts discovered by energy/water/commercial queries; first and final page of every document, before model runs. Convenience sample, no random population claim.",
+  "split": "independent-pilot",
+  "render": {
+    "dpi": 300,
+    "colorspace": "gray",
+    "alpha": false
+  },
+  "documents": [
+    {
+      "id": "vsrf-2471676",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf/2471676",
+      "sha256": "929b3c5e088fff781180059338668619ed0c2ec46bd5edb854edb0430109c6d4",
+      "pages": 12,
+      "selected_pages": [
+        1,
+        12
+      ],
+      "page_images": [
+        1,
+        1
+      ],
+      "downloaded_at": "2026-10-13T12:23:53.643563+00:00",
+      "path": "documents/vsrf-2471676.pdf",
+      "group_id": "case:АКПИ25-215",
+      "case_number": "АКПИ25-215",
+      "document_date": "2025-06-25",
+      "split": "independent-pilot",
+      "stratum": "published-scan",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-1645938",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf/1645938",
+      "sha256": "5fdbeaa998c3b94212f90776c85aab86204215e3561725dd81629751953338d9",
+      "pages": 13,
+      "selected_pages": [
+        1,
+        13
+      ],
+      "page_images": [
+        1,
+        1
+      ],
+      "downloaded_at": "2026-10-13T12:23:56.578090+00:00",
+      "path": "documents/vsrf-1645938.pdf",
+      "group_id": "case:АКПИ18-67",
+      "case_number": "АКПИ18-67",
+      "document_date": "2018-04-16",
+      "split": "independent-pilot",
+      "stratum": "published-scan",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2515510",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2515510",
+      "sha256": "53f8a5c3f14b94b815699661be1d9e013eae4226afec2491d2995ba21905cca1",
+      "pages": 7,
+      "selected_pages": [
+        1,
+        7
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:23:57.418188+00:00",
+      "path": "documents/vsrf-2515510.pdf",
+      "group_id": "case:А40-4071/2024",
+      "case_number": "А40-4071/2024",
+      "document_date": "2026-01-20",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2130048",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2130048",
+      "sha256": "9c89dd63f71c3a65ae74abc81bc3511f02d63bc7671e5ab2ce9bd67110aef98d",
+      "pages": 6,
+      "selected_pages": [
+        1,
+        6
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:23:59.124216+00:00",
+      "path": "documents/vsrf-2130048.pdf",
+      "group_id": "case:А56-3762/2020",
+      "case_number": "А56-3762/2020",
+      "document_date": "2022-06-17",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2332242",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2332242",
+      "sha256": "1c1ffa5761d5c72b55434c6fcf79aa7b9750ac1c510762b1b2f15af48aff146e",
+      "pages": 5,
+      "selected_pages": [
+        1,
+        5
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:23:59.930183+00:00",
+      "path": "documents/vsrf-2332242.pdf",
+      "group_id": "case:А56-52721/2022",
+      "case_number": "А56-52721/2022",
+      "document_date": "2024-01-30",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2045174",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2045174",
+      "sha256": "2cc49c66e2bc654fe6f892749bffd8a0dba8a360e6e7335a9fafcbd15488fedc",
+      "pages": 9,
+      "selected_pages": [
+        1,
+        9
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:24:00.642530+00:00",
+      "path": "documents/vsrf-2045174.pdf",
+      "group_id": "case:А28-2865/2016",
+      "case_number": "А28-2865/2016",
+      "document_date": "2021-10-07",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2455672",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2455672",
+      "sha256": "8e3251d6426aa92d86143759b4f7300f449919ca1e2a8fea198e4111478093b1",
+      "pages": 11,
+      "selected_pages": [
+        1,
+        11
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:24:02.289159+00:00",
+      "path": "documents/vsrf-2455672.pdf",
+      "group_id": "case:А32-40054/2020",
+      "case_number": "А32-40054/2020",
+      "document_date": "2025-04-14",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2418848",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2418848",
+      "sha256": "9b8d59867c167fc28b43d2b68c5fb3d5c444c30565fca8b700bf4b7736fc7a0b",
+      "pages": 4,
+      "selected_pages": [
+        1,
+        4
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:24:04.052155+00:00",
+      "path": "documents/vsrf-2418848.pdf",
+      "group_id": "case:А50-18958/2023",
+      "case_number": "А50-18958/2023",
+      "document_date": "2024-10-31",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act; original publication retained in private research repo; no new license or anonymization claimed."
+    }
+  ],
+  "pages": [
+    {
+      "id": "vsrf-2471676-p1",
+      "document_id": "vsrf-2471676",
+      "page": 1,
+      "group_id": "case:АКПИ25-215",
+      "split": "independent-pilot",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2471676-p12",
+      "document_id": "vsrf-2471676",
+      "page": 12,
+      "group_id": "case:АКПИ25-215",
+      "split": "independent-pilot",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-1645938-p1",
+      "document_id": "vsrf-1645938",
+      "page": 1,
+      "group_id": "case:АКПИ18-67",
+      "split": "independent-pilot",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-1645938-p13",
+      "document_id": "vsrf-1645938",
+      "page": 13,
+      "group_id": "case:АКПИ18-67",
+      "split": "independent-pilot",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2515510-p1",
+      "document_id": "vsrf-2515510",
+      "page": 1,
+      "group_id": "case:А40-4071/2024",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2515510-p7",
+      "document_id": "vsrf-2515510",
+      "page": 7,
+      "group_id": "case:А40-4071/2024",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2130048-p1",
+      "document_id": "vsrf-2130048",
+      "page": 1,
+      "group_id": "case:А56-3762/2020",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2130048-p6",
+      "document_id": "vsrf-2130048",
+      "page": 6,
+      "group_id": "case:А56-3762/2020",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2332242-p1",
+      "document_id": "vsrf-2332242",
+      "page": 1,
+      "group_id": "case:А56-52721/2022",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2332242-p5",
+      "document_id": "vsrf-2332242",
+      "page": 5,
+      "group_id": "case:А56-52721/2022",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2045174-p1",
+      "document_id": "vsrf-2045174",
+      "page": 1,
+      "group_id": "case:А28-2865/2016",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2045174-p9",
+      "document_id": "vsrf-2045174",
+      "page": 9,
+      "group_id": "case:А28-2865/2016",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2455672-p1",
+      "document_id": "vsrf-2455672",
+      "page": 1,
+      "group_id": "case:А32-40054/2020",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2455672-p11",
+      "document_id": "vsrf-2455672",
+      "page": 11,
+      "group_id": "case:А32-40054/2020",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2418848-p1",
+      "document_id": "vsrf-2418848",
+      "page": 1,
+      "group_id": "case:А50-18958/2023",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2418848-p4",
+      "document_id": "vsrf-2418848",
+      "page": 4,
+      "group_id": "case:А50-18958/2023",
+      "split": "independent-pilot",
+      "stratum": "born-digital-forced-ocr"
+    }
+  ]
+}
