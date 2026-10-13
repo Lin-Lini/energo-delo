@@ -348,3 +348,42 @@ def test_unregistered_assignee_rejected(product):
         ).status_code
         == 422
     )
+
+
+def test_deadline_preview_all_roles_and_assignment_write_boundaries(product):
+    app, _, client, ids, headers = product
+    calculation = {
+        "rule_id": "gpk_order_objection",
+        "received_on": "2026-10-14",
+        "receipt_note": "Учебное уведомление",
+        "confirmed": True,
+    }
+    for role in ("admin", "lawyer", "operator"):
+        assert (
+            client.post("/api/deadlines/calculate", json=calculation, headers=headers[role]).status_code
+            == 200
+        )
+    assert client.post("/api/deadlines/calculate", json=calculation).status_code == 401
+    created = client.post(
+        "/api/legal-tasks",
+        json={"document_id": ids[0], "assignee": "lawyer", "deadline": calculation},
+        headers=headers["operator"],
+    )
+    assert created.status_code == 201
+    task = created.json()
+    url = f"/api/legal-tasks/{task['id']}"
+    assert (
+        client.patch(
+            url, json={"revision": 0, "deadline": calculation}, headers=headers["another-lawyer"]
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            url,
+            json={"revision": 0, "deadline": {**calculation, "received_on": "2026-10-15"}},
+            headers=headers["lawyer"],
+        ).status_code
+        == 200
+    )
+    assert app.state.store.get(ids[0])["audit"][-1]["payload"]["actor"] == "lawyer"

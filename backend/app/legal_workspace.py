@@ -196,6 +196,7 @@ class LegalWorkspace:
                 "resolution",
                 "due_at",
                 "due_note",
+                "deadline_calculation",
                 "revision",
                 "created_at",
                 "updated_at",
@@ -271,6 +272,7 @@ class LegalWorkspace:
                     "document_id": row["document_id"],
                     "tags": json.loads(row["tags"]),
                     "checklist": json.loads(row["checklist"]),
+                    "deadline_calculation": json.loads(row["deadline_calculation"]),
                 }
             items.append(
                 {
@@ -320,6 +322,12 @@ class LegalWorkspace:
                 "Метки",
                 "Рабочие заметки",
                 "Результат",
+                "Дата получения / исходного события",
+                "Правило расчёта",
+                "Последний день (местное время)",
+                "Часовой пояс суда / органа",
+                "Подтверждение получения",
+                "Версия расчёта",
             ]
         )
         for item in data["items"]:
@@ -342,6 +350,8 @@ class LegalWorkspace:
                 "",
             )
             checklist = task.get("checklist", [])
+            calculation = task.get("deadline_calculation") or {}
+            anchor = calculation.get("input", {})
             writer.writerow(
                 [
                     safe_cell(value)
@@ -361,6 +371,12 @@ class LegalWorkspace:
                         ", ".join(task.get("tags", [])),
                         task.get("comment", ""),
                         task.get("resolution", ""),
+                        anchor.get("received_on", ""),
+                        calculation.get("rule", {}).get("basis", ""),
+                        calculation.get("due_date", ""),
+                        anchor.get("timezone", ""),
+                        anchor.get("receipt_note", ""),
+                        calculation.get("version", ""),
                     ]
                 ]
             )

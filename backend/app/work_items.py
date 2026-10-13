@@ -2,11 +2,13 @@
 
 import json
 import uuid
+from datetime import datetime
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
+from app.deadlines import DeadlineInput, calculate_deadline
 from app.store import Store, now
 
 TaskStatus = Literal["open", "in_progress", "waiting", "completed"]
@@ -55,6 +57,7 @@ class TaskCreate(TaskFields):
     checklist: list[ChecklistItem] = Field(default_factory=list, max_length=30)
     reason: str = Field(default="", max_length=1500)
     due_note: str = Field(default="", max_length=500)
+    deadline: DeadlineInput | None = None
 
 
 class TaskUpdate(TaskFields):
@@ -71,6 +74,7 @@ class TaskUpdate(TaskFields):
     tags: list[str] | None = Field(default=None, max_length=12)
     checklist: list[ChecklistItem] | None = Field(default=None, max_length=30)
     due_note: str | None = Field(default=None, max_length=500)
+    deadline: DeadlineInput | None = None
 
 
 class LinkCreate(BaseModel):
@@ -107,6 +111,7 @@ class WorkService:
                 "checklist": "'[]'",
                 "reason": "''",
                 "due_note": "''",
+                "deadline_calculation": "'null'",
             }.items():
                 if name not in columns:
                     db.execute(f"ALTER TABLE legal_tasks ADD COLUMN {name} TEXT NOT NULL DEFAULT {default}")
@@ -115,7 +120,7 @@ class WorkService:
     @staticmethod
     def task_row(row):
         value = dict(row)
-        for key in ("tags", "checklist"):
+        for key in ("tags", "checklist", "deadline_calculation"):
             value[key] = json.loads(value[key])
         return value
 
@@ -170,8 +175,16 @@ class WorkService:
                 raise HTTPException(409, "Укажите основание ручного поручения юристу")
             task_id = uuid.uuid4().hex
             stamp = now()
+            calculation = calculate_deadline(payload.deadline, for_save=True) if payload.deadline else None
+            if calculation and payload.due_at is not None:
+                raise HTTPException(422, "Передайте либо автоматический расчёт, либо ручной срок")
+            due_at = (
+                calculation["due_at"]
+                if calculation
+                else (payload.due_at.isoformat() if payload.due_at else None)
+            )
             db.execute(
-                "INSERT INTO legal_tasks(id,document_id,assignee,status,comment,resolution,due_at,revision,created_at,updated_at,title,kind,priority,tags,checklist,reason,due_note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO legal_tasks(id,document_id,assignee,status,comment,resolution,due_at,revision,created_at,updated_at,title,kind,priority,tags,checklist,reason,due_note,deadline_calculation) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     task_id,
                     payload.document_id,
@@ -179,7 +192,7 @@ class WorkService:
                     "open",
                     "",
                     "",
-                    payload.due_at.isoformat() if payload.due_at else None,
+                    due_at,
                     0,
                     stamp,
                     stamp,
@@ -190,6 +203,7 @@ class WorkService:
                     json.dumps([item.model_dump() for item in payload.checklist], ensure_ascii=False),
                     payload.reason,
                     payload.due_note,
+                    json.dumps(calculation, ensure_ascii=False),
                 ),
             )
             self.audit(
@@ -197,7 +211,12 @@ class WorkService:
                 payload.document_id,
                 "task_created",
                 actor,
-                {"task_id": task_id, **payload.model_dump(mode="json", exclude={"document_id"})},
+                {
+                    "task_id": task_id,
+                    **payload.model_dump(mode="json", exclude={"document_id"}),
+                    "due_at": due_at,
+                    "deadline_calculation": calculation,
+                },
             )
             return self.task_row(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
 
@@ -208,6 +227,7 @@ class WorkService:
             "assignee",
             "due_at",
             "due_note",
+            "deadline",
             "title",
             "kind",
             "priority",
@@ -223,6 +243,22 @@ class WorkService:
                 raise HTTPException(403, "Доступно только собственное назначенное задание")
             if row["revision"] != payload.revision:
                 raise HTTPException(409, "Задание изменено другим сотрудником")
+            if "deadline" in changes:
+                changes.pop("deadline")
+                calculation = (
+                    calculate_deadline(payload.deadline, for_save=True) if payload.deadline else None
+                )
+                if calculation and "due_at" in changes:
+                    raise HTTPException(422, "Передайте либо автоматический расчёт, либо ручной срок")
+                changes["deadline_calculation"] = calculation
+                if calculation:
+                    changes["due_at"] = calculation["due_at"]
+            elif "due_at" in changes and row["deadline_calculation"] != "null":
+                old_due = datetime.fromisoformat(row["due_at"]) if row["due_at"] else None
+                new_due = datetime.fromisoformat(changes["due_at"]) if changes["due_at"] else None
+                if old_due != new_due:
+                    # Existing clients can still edit a manual deadline, with an audited mode change.
+                    changes["deadline_calculation"] = None
             updated = self.task_row(row) | changes
             self.valid_assignee(updated["assignee"])
             if any(
@@ -250,7 +286,7 @@ class WorkService:
             ):
                 raise HTTPException(422, "Завершите обязательные пункты проверки")
             db.execute(
-                "UPDATE legal_tasks SET assignee=?,status=?,comment=?,resolution=?,due_at=?,due_note=?,title=?,kind=?,priority=?,tags=?,checklist=?,revision=revision+1,updated_at=? WHERE id=?",
+                "UPDATE legal_tasks SET assignee=?,status=?,comment=?,resolution=?,due_at=?,due_note=?,title=?,kind=?,priority=?,tags=?,checklist=?,deadline_calculation=?,revision=revision+1,updated_at=? WHERE id=?",
                 (
                     updated["assignee"],
                     updated["status"],
@@ -263,6 +299,7 @@ class WorkService:
                     updated["priority"],
                     json.dumps(updated["tags"], ensure_ascii=False),
                     json.dumps(updated["checklist"], ensure_ascii=False),
+                    json.dumps(updated["deadline_calculation"], ensure_ascii=False),
                     now(),
                     task_id,
                 ),

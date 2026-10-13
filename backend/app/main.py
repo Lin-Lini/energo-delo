@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from app.access import AccessControl
 from app.config import ROOT, Settings, settings
 from app.copilot import CopilotError, CopilotRequest, CopilotService
+from app.deadlines import deadline_router
 from app.domain import Evidence, ExtractionResult
 from app.export import export_csv_zip, export_xlsx
 from app.integrations.a2a import attach_a2a
@@ -80,6 +81,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     app = FastAPI(title="ЭнергоДело", version="0.1.0", lifespan=lifespan)
     app.include_router(app_work_router)
+    app.include_router(deadline_router())
     app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
     app.state.store, app.state.mail = store, mail
     app.state.copilot = copilot
