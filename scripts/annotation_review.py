@@ -11,6 +11,8 @@ from pathlib import Path
 def build(corpus, output):
     manifest = json.loads((corpus / "manifest.json").read_text())
     annotation = json.loads((corpus / "annotations.json").read_text())
+    field_only = json.loads((corpus / "protocol.json").read_text()).get("annotation_scope") == "case-field-only"
+    reference_title = "Проверенная выдержка (эталон только поля)" if field_only else "Транскрипция"
     count_text = f"{len(manifest['pages'])} страниц · {len(manifest['documents'])} дел"
     base = {"corpus_sha256": hashlib.sha256((corpus / "manifest.json").read_bytes()).hexdigest(),
             "annotations_sha256": hashlib.sha256((corpus / "annotations.json").read_bytes()).hexdigest(),
@@ -24,7 +26,7 @@ def build(corpus, output):
         sections.append(f'''<article data-id="{html.escape(page['id'], quote=True)}">
 <h2>{html.escape(page['id'])} · {html.escape(page['stratum'])}</h2>
 <div class="grid"><img alt="Оригинальная страница" src="data:image/png;base64,{image}">
-<div><label>Транскрипция<textarea class="transcript" spellcheck="false">{html.escape(text)}</textarea></label>
+<div><label>{reference_title}<textarea class="transcript" spellcheck="false">{html.escape(text)}</textarea></label>
 <label>Поля: JSON с состояниями present / absent / unreadable / ambiguous
 <textarea class="fields" spellcheck="false">{html.escape(json.dumps(label['fields'], ensure_ascii=False, indent=2))}</textarea></label>
 <label>Результат проверки<select><option value="pending">Не проверено человеком</option>
@@ -65,6 +67,9 @@ document.querySelector('#export').addEventListener('click',()=>{
 </script></main></html>'''
     document = document.replace("BASE_FINGERPRINT", json.dumps(base))
     document = document.replace("PAGE_COUNTS", count_text)
+    if field_only:
+        document = document.replace("PDF слева, транскрипция и поля справа.",
+                                    "PDF слева, короткая выдержка и поле номера дела справа. Полной транскрипции нет; CER/WER по этому набору не считаются.")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(document, encoding="utf-8")
 

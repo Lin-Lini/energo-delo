@@ -79,7 +79,8 @@ def test_observation_errors_are_retained():
     assert "TimeoutError" in row["error"]
 
 
-def test_run_does_not_read_gold_and_evaluation_preserves_failures(tmp_path, monkeypatch):
+@pytest.mark.parametrize("field_state", ["present", "absent"])
+def test_run_does_not_read_gold_and_evaluation_preserves_failures(tmp_path, monkeypatch, field_state):
     from test_ocr_benchmark import corpus_fixture
 
     corpus = corpus_fixture(tmp_path / "corpus")
@@ -87,6 +88,8 @@ def test_run_does_not_read_gold_and_evaluation_preserves_failures(tmp_path, monk
     labels = case.bench.read(label_path)
     labels["pages"][0]["fields"][0].update(field="case_number", value="А40-123/2024",
                                          surface="А40-123/2024", quote="А40-123/2024")
+    if field_state == "absent":
+        labels["pages"][0]["fields"][0].update(state="absent", value=None, surface=None, quote=None)
     (corpus / "reference.txt").write_text("А40-123/2024")
     labels["pages"][0]["reference_sha256"] = case.bench.sha(corpus / "reference.txt")
     case.bench.save(label_path, labels)
@@ -109,7 +112,8 @@ def test_run_does_not_read_gold_and_evaluation_preserves_failures(tmp_path, monk
     case.run(corpus, tmp_path / "run", None)
     monkeypatch.setattr(case.bench, "read", reader)
     report = case.evaluate(corpus, tmp_path / "run", tmp_path / "evaluation")
-    assert report["summary"]["selective-apple-crop"]["abstained"] == 1
+    assert report["summary"]["selective-apple-crop"]["failed"] == 1
+    assert report["summary"]["selective-apple-crop"]["correct-absence"] == 0
     assert report["summary"]["selective-apple-crop"]["failed_calls"] == 2
     with pytest.raises(ValueError, match="full-page"):
         case.bench.evaluate(corpus, [], tmp_path / "invalid-cer")

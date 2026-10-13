@@ -1,0 +1,1893 @@
+{
+  "schema": "energo-case-evaluation/1",
+  "run": {
+    "schema": "energo-case-ocr/1",
+    "state": "completed",
+    "started_at": "2026-10-13T12:53:17.550785+00:00",
+    "corpus_sha256": "6a17dcab892837e29ab669dce27973b92627195199787006033ea001588a828c",
+    "protocol_sha256": "c562901afadf011a1df525550030155b942c4d343eef40c71c5a6340886b94fe",
+    "protocol": {
+      "schema": "energo-ocr-protocol/1",
+      "frozen_at": "2026-10-13T12:26:31.273190+00:00",
+      "corpus_sha256": "6a17dcab892837e29ab669dce27973b92627195199787006033ea001588a828c",
+      "annotations_sha256": "4d09779ee60c1d27798a9a442fa85ef047573f110be0f60e64ac3eab645c9b19",
+      "models": [
+        "tesseract-psm3-rus-eng",
+        "easyocr-1.7.2-ru-en-cpu",
+        "apple-vision-revision3-accurate-ru-en"
+      ],
+      "parameters": "Fixed defaults before predictions; one full-page raster at 300 dpi; no repeated heading in page transcription; language correction on for Apple; EasyOCR greedy, canvas_size=2560, mag_ratio=1, paragraph=False, gpu=False.",
+      "metrics": [
+        "micro/macro CER",
+        "micro/macro WER",
+        "compact CER",
+        "digit sequence error rate",
+        "annotated value retention (not field extraction accuracy)"
+      ],
+      "strata": [
+        "published-scan",
+        "born-digital-forced-ocr"
+      ],
+      "independence_audit": {
+        "development_inputs_checked": 76,
+        "duplicate_hash_or_case_found": [],
+        "scope": "SHA256 of old input PDFs/XML; exact case strings in existing CSV and saved research JSON; no model-training independence claim"
+      },
+      "limitations": [
+        "One publisher, convenience sample, only first/last pages",
+        "Assistant reviewed references; no independent human annotation",
+        "After this evaluation these pages are exposed; do not tune and claim fresh holdout performance",
+        "No unseen test reserve in this pilot",
+        "Six text PDFs are forced OCR, not real scans",
+        "Hidden OCR layer of scanned PDFs used only as annotation draft, not inference input"
+      ]
+    },
+    "settings": {
+      "dpi": 300,
+      "heading_fraction": 0.35,
+      "tesseract_languages": "rus+eng",
+      "tesseract_page_psm": 3,
+      "tesseract_heading_psm": 6,
+      "repeat_heading": "first page only, primary text > 50 characters, same as production reader",
+      "grammar": "arbitration А1..999-number/(19|20)yy; administrative АКПИyy-number or АПЛyy-number",
+      "normalization": "whitespace and dash typography; optionally leading Latin A -> Cyrillic А only",
+      "selection": "first-page administrative candidate in top 35% takes precedence; otherwise unique full-page candidate",
+      "fallback": "only on first page when canonical heading baseline abstains; disagreements remain abstentions",
+      "no_digit_repair": true,
+      "api_calls": 0
+    },
+    "engines": {
+      "apple": {
+        "engine": "apple-vision",
+        "packages": {
+          "pymupdf": "1.27.2.3",
+          "pillow": "12.3.0",
+          "pytesseract": "0.3.13"
+        },
+        "binary_sha256": "a957ca6688a3e9dadfd636e02f0e4f37c01c7c714ac53e56541f59e83c1a00be",
+        "source_sha256": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+        "settings": {
+          "revision": 3,
+          "level": "accurate",
+          "languages": [
+            "ru-RU",
+            "en-US"
+          ],
+          "language_correction": true
+        },
+        "os_build": "ProductName:\t\tmacOS\nProductVersion:\t\t26.5.2\nBuildVersion:\t\t25F84\n"
+      },
+      "tesseract": {
+        "engine": "tesseract",
+        "packages": {
+          "pymupdf": "1.27.2.3",
+          "pillow": "12.3.0",
+          "pytesseract": "0.3.13"
+        },
+        "version": "5.5.3",
+        "weights": {
+          "rus": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+          "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        },
+        "settings": {
+          "lang": "rus+eng",
+          "psm": 3,
+          "repeat_heading": false
+        }
+      }
+    },
+    "source_sha256": "b92c0b58414881828498d6b241478ab2f4813c75e5984da137790a85a444dc15",
+    "source_files": {
+      "scripts/case_ocr.py": "bd96fcc2fb86aa9e441658e7c7ae628d2ecb03598e105674fee4783ade6517d0",
+      "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+      "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+      "config/requirements-ocr-macos-arm64.txt": "20e54faedc229b9356189b568030b015a20ba0c7144ff579948fcb410e9e2f1c"
+    },
+    "commit": "3c734a6c5ab65e84028afa3dbb168774daa7e015",
+    "page_ids": [
+      "vsrf-2471676-p1",
+      "vsrf-2471676-p12",
+      "vsrf-1645938-p1",
+      "vsrf-1645938-p13",
+      "vsrf-2515510-p1",
+      "vsrf-2515510-p7",
+      "vsrf-2130048-p1",
+      "vsrf-2130048-p6",
+      "vsrf-2332242-p1",
+      "vsrf-2332242-p5",
+      "vsrf-2045174-p1",
+      "vsrf-2045174-p9",
+      "vsrf-2455672-p1",
+      "vsrf-2455672-p11",
+      "vsrf-2418848-p1",
+      "vsrf-2418848-p4"
+    ],
+    "api_calls": 0,
+    "predictions_sha256": "8cd62c014b66d83fc7ef2e8f24975b765a06cce2a49f4369a78aefd01c0703ac"
+  },
+  "annotations_sha256": "4d09779ee60c1d27798a9a442fa85ef047573f110be0f60e64ac3eab645c9b19",
+  "human_review": "pending",
+  "reference_provenance": "assistant-visual-reviewed-from-publisher-text-layer",
+  "evaluator_sha256": "75185c16a7be0109624f86fdd9dcc4995164f43acf5e4e4973b8e0c02c079307",
+  "pages": [
+    {
+      "id": "vsrf-2471676-p1",
+      "document_id": "vsrf-2471676",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "АКПИ25-215",
+        "surface": "АКПИ25-215",
+        "quote": "АКПИ25-215",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": true,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "abstained",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.7799096670005383,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "abstained",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.048512875000597,
+            "page_equivalents": 1.3499005964214712,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "abstained",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.048512875000597,
+            "page_equivalents": 1.3499005964214712,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "АКПИ25-215",
+          "status": "accepted",
+          "cost": {
+            "calls": 3,
+            "apple_calls": 1,
+            "seconds": 2.6305377920016326,
+            "page_equivalents": 1.6998011928429424,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "АКПИ25-215",
+          "status": "accepted",
+          "cost": {
+            "calls": 3,
+            "apple_calls": 1,
+            "seconds": 2.9381188330007717,
+            "page_equivalents": 2.349900596421471,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "АКПИ25-215",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8896059580001747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2471676-p12",
+      "document_id": "vsrf-2471676",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6747886659995856,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6747886659995856,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6747886659995856,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6747886659995856,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6747886659995856,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9520877499999187,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-1645938-p1",
+      "document_id": "vsrf-1645938",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "АКПИ18-67",
+        "surface": "АКПИ18-67",
+        "quote": "АКПИ18-67",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "abstained",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8607808749984542,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "АКПИ18-67",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1189057499977935,
+            "page_equivalents": 1.3499152063312607,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "АКПИ18-67",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1189057499977935,
+            "page_equivalents": 1.3499152063312607,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "АКПИ18-67",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1189057499977935,
+            "page_equivalents": 1.3499152063312607,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "АКПИ18-67",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1189057499977935,
+            "page_equivalents": 1.3499152063312607,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "АКПИ18-67",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8887425829998392,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-1645938-p13",
+      "document_id": "vsrf-1645938",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9117790000000241,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9117790000000241,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9117790000000241,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9117790000000241,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9117790000000241,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.7323025420009799,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2515510-p1",
+      "document_id": "vsrf-2515510",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А40-4071/2024",
+        "surface": "А40-4071/2024",
+        "quote": "А40-4071/2024",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6040814589996444,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.8582786260012654,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.8582786260012654,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.8582786260012654,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.8582786260012654,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А40-4071/2024",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.962987916000202,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2515510-p7",
+      "document_id": "vsrf-2515510",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.38557116700030747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.38557116700030747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.38557116700030747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.38557116700030747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.38557116700030747,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.546100417001071,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2130048-p1",
+      "document_id": "vsrf-2130048",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-3762/2020",
+        "surface": "А56-3762/2020",
+        "quote": "А56-3762/2020",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.718338374999803,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9716178750004474,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9716178750004474,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9716178750004474,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9716178750004474,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 1.0122777500000666,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2130048-p6",
+      "document_id": "vsrf-2130048",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-3762/2020",
+        "surface": "А56-3762/2020",
+        "quote": "А56-3762/2020",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.312693541000044,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.312693541000044,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.312693541000044,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.312693541000044,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.312693541000044,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-3762/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 1.1430011249995005,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2332242-p1",
+      "document_id": "vsrf-2332242",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-52721/2022",
+        "surface": "А56-52721/2022",
+        "quote": "А56-52721/2022",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.5069661249999626,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7578687080003874,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7578687080003874,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7578687080003874,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7578687080003874,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9600544169989007,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2332242-p5",
+      "document_id": "vsrf-2332242",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-52721/2022",
+        "surface": "А56-52721/2022",
+        "quote": "А56-52721/2022",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8478334579995135,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8478334579995135,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8478334579995135,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8478334579995135,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8478334579995135,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-52721/2022",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.982395084000018,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2045174-p1",
+      "document_id": "vsrf-2045174",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А28-2865/2016",
+        "surface": "А28-2865/2016",
+        "quote": "А28-2865/2016",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.5009292079994339,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7233551239987719,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7233551239987719,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7233551239987719,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7233551239987719,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8640091249999386,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2045174-p9",
+      "document_id": "vsrf-2045174",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А28-2865/2016",
+        "surface": "А28-2865/2016",
+        "quote": "А28-2865/2016",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.771868583999094,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.771868583999094,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.771868583999094,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.771868583999094,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.771868583999094,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А28-2865/2016",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9214418339997792,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2455672-p1",
+      "document_id": "vsrf-2455672",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А32-40054/2020",
+        "surface": "А32-40054/2020",
+        "quote": "А32-40054/2020",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "wrong",
+          "value": "A32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.7518935829994007,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "wrong",
+          "value": "A32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.0089267080002173,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.0089267080002173,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.0089267080002173,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.0089267080002173,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А32-40054/2020",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8976677909995487,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2455672-p11",
+      "document_id": "vsrf-2455672",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.059659707998435,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.059659707998435,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.059659707998435,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.059659707998435,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.059659707998435,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.6732399169995915,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2418848-p1",
+      "document_id": "vsrf-2418848",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А50-18958/2023",
+        "surface": "А50-18958/2023",
+        "quote": "А50-18958/2023",
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6430046249988663,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.905658832998597,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.905658832998597,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.905658832998597,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.905658832998597,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А50-18958/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8312545420012611,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2418848-p4",
+      "document_id": "vsrf-2418848",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "selected-page",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.1023867079984484,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.1023867079984484,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.1023867079984484,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.1023867079984484,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 2.1023867079984484,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 1.010599707999063,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "tesseract-page": {
+      "pages": 16,
+      "present": 11,
+      "correct": 8,
+      "abstained": 2,
+      "wrong": 1,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [
+        "vsrf-1645938-p1"
+      ],
+      "calls": 16,
+      "apple_calls": 0,
+      "seconds": 25.432484748991556,
+      "page_equivalents": 16.0,
+      "failed_calls": 0
+    },
+    "tesseract-heading": {
+      "pages": 16,
+      "present": 11,
+      "correct": 9,
+      "abstained": 1,
+      "wrong": 1,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 24,
+      "apple_calls": 0,
+      "seconds": 27.45970533099353,
+      "page_equivalents": 18.798447501726507,
+      "failed_calls": 0
+    },
+    "tesseract-heading-canonical": {
+      "pages": 16,
+      "present": 11,
+      "correct": 10,
+      "abstained": 1,
+      "wrong": 0,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 24,
+      "apple_calls": 0,
+      "seconds": 27.45970533099353,
+      "page_equivalents": 18.798447501726507,
+      "failed_calls": 0
+    },
+    "selective-apple-crop": {
+      "pages": 16,
+      "present": 11,
+      "correct": 11,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 25,
+      "apple_calls": 1,
+      "seconds": 28.041730247994565,
+      "page_equivalents": 19.148348098147977,
+      "failed_calls": 0
+    },
+    "selective-apple-page": {
+      "pages": 16,
+      "present": 11,
+      "correct": 11,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 25,
+      "apple_calls": 1,
+      "seconds": 28.349311288993704,
+      "page_equivalents": 19.798447501726507,
+      "failed_calls": 0
+    },
+    "apple-page-canonical": {
+      "pages": 16,
+      "present": 11,
+      "correct": 11,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 5,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 16,
+      "apple_calls": 16,
+      "seconds": 14.267768458999853,
+      "page_equivalents": 16.0,
+      "failed_calls": 0
+    }
+  },
+  "strata": {
+    "born-digital-forced-ocr": {
+      "tesseract-page": {
+        "pages": 12,
+        "present": 9,
+        "correct": 8,
+        "abstained": 0,
+        "wrong": 1,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 12,
+        "apple_calls": 0,
+        "seconds": 19.205226540992953,
+        "page_equivalents": 12.0,
+        "failed_calls": 0
+      },
+      "tesseract-heading": {
+        "pages": 12,
+        "present": 9,
+        "correct": 8,
+        "abstained": 0,
+        "wrong": 1,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 18,
+        "apple_calls": 0,
+        "seconds": 20.70571903999553,
+        "page_equivalents": 14.098631698973774,
+        "failed_calls": 0
+      },
+      "tesseract-heading-canonical": {
+        "pages": 12,
+        "present": 9,
+        "correct": 9,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 18,
+        "apple_calls": 0,
+        "seconds": 20.70571903999553,
+        "page_equivalents": 14.098631698973774,
+        "failed_calls": 0
+      },
+      "selective-apple-crop": {
+        "pages": 12,
+        "present": 9,
+        "correct": 9,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 18,
+        "apple_calls": 0,
+        "seconds": 20.70571903999553,
+        "page_equivalents": 14.098631698973774,
+        "failed_calls": 0
+      },
+      "selective-apple-page": {
+        "pages": 12,
+        "present": 9,
+        "correct": 9,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 18,
+        "apple_calls": 0,
+        "seconds": 20.70571903999553,
+        "page_equivalents": 14.098631698973774,
+        "failed_calls": 0
+      },
+      "apple-page-canonical": {
+        "pages": 12,
+        "present": 9,
+        "correct": 9,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 3,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 12,
+        "apple_calls": 12,
+        "seconds": 10.805029625998941,
+        "page_equivalents": 12.0,
+        "failed_calls": 0
+      }
+    },
+    "published-scan": {
+      "tesseract-page": {
+        "pages": 4,
+        "present": 2,
+        "correct": 0,
+        "abstained": 2,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [
+          "vsrf-1645938-p1"
+        ],
+        "calls": 4,
+        "apple_calls": 0,
+        "seconds": 6.227258207998602,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      },
+      "tesseract-heading": {
+        "pages": 4,
+        "present": 2,
+        "correct": 1,
+        "abstained": 1,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.753986290998,
+        "page_equivalents": 4.699815802752732,
+        "failed_calls": 0
+      },
+      "tesseract-heading-canonical": {
+        "pages": 4,
+        "present": 2,
+        "correct": 1,
+        "abstained": 1,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.753986290998,
+        "page_equivalents": 4.699815802752732,
+        "failed_calls": 0
+      },
+      "selective-apple-crop": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 7,
+        "apple_calls": 1,
+        "seconds": 7.336011207999036,
+        "page_equivalents": 5.049716399174203,
+        "failed_calls": 0
+      },
+      "selective-apple-page": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 7,
+        "apple_calls": 1,
+        "seconds": 7.643592248998175,
+        "page_equivalents": 5.699815802752732,
+        "failed_calls": 0
+      },
+      "apple-page-canonical": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 4,
+        "apple_calls": 4,
+        "seconds": 3.4627388330009126,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      }
+    }
+  },
+  "evaluator_archive_sha256": "ab1332e8474a9fa4cfffe395671e014576b6e26d0a860462e9c02eeee56e7597"
+}

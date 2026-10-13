@@ -223,10 +223,13 @@ def evaluate(corpus, run_path, output):
         for name, pred in row["policies"].items():
             value = pred["value"]
             status = field["state"]
+            cost = policy_cost(row, name)
             outcome = ("correct" if value == field["value"] else "abstained" if value is None else "wrong") if status == "present" else (
                 "correct-absence" if value is None else "false-positive") if status == "absent" else "unscored"
+            if value is None and cost["failed_calls"] and status in {"present", "absent"}:
+                outcome = "failed"
             scores[name] = {"outcome": outcome, "value": value, "status": pred["status"],
-                            "cost": policy_cost(row, name)}
+                            "cost": cost}
         scored.append({"id": row["id"], "document_id": row["document_id"], "stratum": row["stratum"],
                        "expected": field, "trigger": row["trigger"], "policies": scores})
 
@@ -237,7 +240,7 @@ def evaluate(corpus, run_path, output):
                        if r["policies"]["tesseract-heading"]["outcome"] in {"correct", "correct-absence"}
                        and r["policies"][name]["outcome"] not in {"correct", "correct-absence"}]
         return {"pages": len(selected), "present": sum(r["expected"]["state"] == "present" for r in selected),
-                **{key: outcomes.count(key) for key in ("correct", "abstained", "wrong", "correct-absence", "false-positive", "unscored")},
+                **{key: outcomes.count(key) for key in ("correct", "abstained", "wrong", "correct-absence", "false-positive", "failed", "unscored")},
                 "regressions_vs_heading": regressions,
                 **{key: sum(c[key] for c in costs) for key in ("calls", "apple_calls", "seconds", "page_equivalents", "failed_calls")}}
 
