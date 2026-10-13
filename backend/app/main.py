@@ -21,6 +21,7 @@ from app.domain import Evidence, ExtractionResult
 from app.export import export_csv_zip, export_xlsx
 from app.integrations.a2a import attach_a2a
 from app.json_limits import JsonBodyLimit
+from app.legal_workspace import workspace_router
 from app.mail import MailConfigurationError, MailService, check_smtp, validate_mail_config
 from app.model_client import ModelClient
 from app.pdf_reader import render_page
@@ -64,6 +65,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
         if access.enabled
         else None,
     )
+    app_work_router = workspace_router(work)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -77,6 +79,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
             mail.stop()
 
     app = FastAPI(title="ЭнергоДело", version="0.1.0", lifespan=lifespan)
+    app.include_router(app_work_router)
     app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
     app.state.store, app.state.mail = store, mail
     app.state.copilot = copilot
