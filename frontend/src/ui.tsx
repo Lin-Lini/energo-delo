@@ -157,14 +157,23 @@ export function PageHeader({
   title,
   description,
   actions,
+  section,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
+  section?: { index: string; label: string };
 }) {
   return (
     <header className="page-header">
       <div className="page-header-text">
+        {section && (
+          <div className="page-kicker">
+            <span>{section.index}</span>
+            <i aria-hidden="true" />
+            {section.label}
+          </div>
+        )}
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>

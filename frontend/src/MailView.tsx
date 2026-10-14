@@ -63,6 +63,7 @@ export default function MailView({
     <>
       <PageHeader
         title="Почта юристу"
+        section={{ index: "04", label: "Корреспонденция" }}
         description={
           local
             ? "Демо-режим: письма сохраняются локально в формате EML"

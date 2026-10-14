@@ -245,6 +245,7 @@ export default function LegalWorkspace({
     <>
       <PageHeader
         title="Рабочая очередь юриста"
+        section={{ index: "01", label: "Юридическая работа" }}
         description="Поручения, сроки и проверка документов по делу"
         actions={
           <>

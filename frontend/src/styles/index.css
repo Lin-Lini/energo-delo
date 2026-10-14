@@ -1,3 +1,4 @@
+@import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
 @import "./registry.css";
@@ -7,3 +8,4 @@
 @import "./quality.css";
 @import "./dialog.css";
 @import "./legal.css";
+@import "./dossier.css";
