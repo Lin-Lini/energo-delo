@@ -48,7 +48,7 @@ class AccessControl:
     def permitted(role, method, path):
         if role == "admin" or method in ("GET", "HEAD"):
             return True
-        if path == "/api/copilot/ask":
+        if path in ("/api/copilot/ask", "/api/deadlines/calculate"):
             return True
         if path.startswith("/api/legal-tasks/") and method == "PATCH":
             return role in ("lawyer", "operator")
