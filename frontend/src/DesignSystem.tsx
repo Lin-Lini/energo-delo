@@ -267,15 +267,15 @@ function DesignSystem() {
               <small>Судебные документы</small>
             </span>
             <p>
-              Лист с корешком, буква «Э» из строк и небольшая закладка. Один
-              знак в меню, на телефоне и во вкладке браузера.
+              Буквенный знак «э/д» на компактной лаймовой подложке. Во вкладке
+              браузера — его упрощённое начертание.
             </p>
           </div>
         </section>
         <AppearanceSettings value={appearance} onChange={changeAppearance} />
       </main>
       <footer className="specimen-footer">
-        <span>ЭнергоДело / Поля дела / Версия 1</span>
+        <span>ЭнергоДело / Маршрут / Компоненты и источники</span>
         <a href="/">
           Вернуться к работе <ArrowUpRight size={13} />
         </a>
