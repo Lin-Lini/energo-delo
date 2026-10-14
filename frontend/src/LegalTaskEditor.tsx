@@ -228,9 +228,9 @@ export default function LegalTaskEditor({
       aria-label="Поручение юристу"
       onSubmit={(e) => void save(e)}
     >
-      <div className="legal-section-heading">
+      <div className="legal-section-heading" id="task-parameters">
         <div>
-          <h3>{task ? "Поручение" : "Новое поручение"}</h3>
+          <h3>{task ? "Параметры поручения" : "Новое поручение"}</h3>
           <p>
             {task
               ? `Изменено ${legalDate(task.updated_at)}`
@@ -431,7 +431,7 @@ export default function LegalTaskEditor({
             <strong>Основание:</strong> {task.reason}
           </p>
         )}
-        <div className="legal-check-heading">
+        <div className="legal-check-heading" id="task-result">
           <h3>Проверка по пунктам</h3>
           <span>
             {form.checklist.filter((i) => i.done).length} /{" "}

@@ -52,6 +52,26 @@ function DesignSystem() {
             действие.
           </span>
         </div>
+        <section className="specimen-section" aria-labelledby="sources-heading">
+          <div className="specimen-label">
+            <span>И</span>
+            <h2 id="sources-heading">Откуда взяты решения</h2>
+          </div>
+          <div className="specimen-source-links">
+            <a href="https://designsystem.digital.gov/components/table/">
+              USWDS · табличный журнал ↗
+            </a>
+            <a href="https://design-system.service.gov.uk/components/summary-list/">
+              GOV.UK · сверка реквизитов ↗
+            </a>
+            <a href="https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states">
+              Carbon · пустые состояния ↗
+            </a>
+            <a href="https://www.radix-ui.com/primitives/docs/components/alert-dialog">
+              Radix · диалог защиты правок ↗
+            </a>
+          </div>
+        </section>
         <section className="specimen-section" aria-labelledby="palette-heading">
           <div className="specimen-label">
             <span>01</span>

@@ -73,12 +73,12 @@ function api() {
 }
 
 describe("App", () => {
-  it("открывается на рабочей очереди и показывает первый шаг", async () => {
+  it("открывается на журнале и даёт явное действие для документа", async () => {
     api();
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Рабочая очередь юриста" }),
+      screen.getByRole("heading", { level: 1, name: "Рабочий журнал" }),
     ).toBeVisible();
     expect(
       await screen.findByRole("button", {
@@ -86,7 +86,7 @@ describe("App", () => {
       }),
     ).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Начните с документа" }),
+      screen.getByRole("table", { name: "Документы: В работе" }),
     ).toBeVisible();
   });
 
@@ -137,6 +137,13 @@ it("защищает заметки при смене раздела и сним
     }),
   );
   await user.type(screen.getByLabelText("Рабочие заметки"), "Сверить вручную");
+  await user.click(
+    screen.getByRole("button", { name: /Зафиксировать результат/ }),
+  );
+  expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+  expect(screen.getByLabelText("Рабочие заметки")).toHaveValue(
+    "Сверить вручную",
+  );
   const nav = within(
     screen.getAllByRole("navigation", { name: "Основная навигация" })[0],
   );
@@ -195,7 +202,7 @@ it("требует явного отказа от правок при закры
     await screen.findByRole("button", { name: "Перейти без сохранения" }),
   );
   expect(
-    screen.getByRole("heading", { name: "Начните с документа" }),
+    screen.getByRole("table", { name: "Документы: В работе" }),
   ).toBeVisible();
   expect(callsTo(fetchMock, "/legal-tasks/task-1")).toHaveLength(0);
 });

@@ -149,6 +149,17 @@ describe("Рабочая очередь юриста", () => {
       screen.getByRole("button", { name: "Открыть оригинал и поля" }),
     );
     expect(onOpen).toHaveBeenCalledWith("doc-1");
+    expect(
+      screen.queryByRole("table", { name: "Документы: В работе" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Закрыть поручение" }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Открыть поручение: Приказ.pdf" }),
+      ).toHaveFocus(),
+    );
     const filters = within(
       screen.getByRole("region", { name: "Фильтры рабочей очереди" }),
     );
