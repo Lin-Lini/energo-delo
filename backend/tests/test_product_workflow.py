@@ -387,3 +387,24 @@ def test_deadline_preview_all_roles_and_assignment_write_boundaries(product):
         == 200
     )
     assert app.state.store.get(ids[0])["audit"][-1]["payload"]["actor"] == "lawyer"
+
+
+def test_bulk_operations_are_owner_bound_and_operator_admin_only(product):
+    app, _, client, ids, headers = product
+    body = {
+        "selections": [{"document_id": ids[0], "task_id": None, "revision": None}],
+        "create_missing": True,
+        "assignee": "lawyer",
+    }
+    assert client.post("/api/legal-bulk/preview", json=body, headers=headers["lawyer"]).status_code == 403
+    assert client.post("/api/legal-bulk/preview", json=body).status_code == 401
+    created = client.post("/api/legal-bulk/preview", json=body, headers=headers["operator"])
+    assert created.status_code == 200
+    plan = created.json()
+    url = f"/api/legal-bulk/{plan['id']}"
+    assert client.get(url, headers=headers["lawyer"]).status_code == 403
+    assert client.get(url, headers=headers["admin"]).status_code == 404
+    assert client.post(url + "/apply", headers=headers["admin"]).status_code == 404
+    result = client.post(url + "/apply", headers=headers["operator"])
+    assert result.status_code == 200 and result.json()["applied"] == 1
+    assert app.state.store.get(ids[0])["audit"][-1]["payload"]["actor"] == "operator"

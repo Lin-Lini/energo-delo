@@ -52,6 +52,8 @@ class AccessControl:
             return True
         if path.startswith("/api/legal-tasks/") and method == "PATCH":
             return role in ("lawyer", "operator")
+        if path.startswith("/api/legal-bulk/"):
+            return role == "operator"
         if role == "operator":
             return (
                 path.startswith(("/api/batches", "/api/documents/"))
