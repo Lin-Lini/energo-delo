@@ -13,7 +13,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   max-width: 1320px;
   margin: 0 auto;
   padding: 32px 32px 48px;
@@ -104,7 +104,7 @@
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   width: var(--sidebar-width);
   padding: 20px 14px 16px;
   border-right: 1px solid var(--border);
@@ -224,7 +224,7 @@
 
 .service-status-ok .status-dot {
   color: var(--success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
+  animation: ready-breathe 3.6s ease-in-out infinite;
 }
 
 .service-status-busy .status-dot {
@@ -435,5 +435,94 @@
 
   .bottom-nav-icon {
     width: 44px;
+  }
+}
+
+.sidebar-group-label {
+  padding: 0 12px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.sidebar-group-label:not(:first-child) {
+  margin-top: 22px;
+}
+.sidebar-link {
+  position: relative;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.sidebar-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 11px;
+  bottom: 11px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+.page-header {
+  padding-bottom: 4px;
+}
+.page-header h1 {
+  line-height: 1.25;
+}
+.page-header p {
+  margin-top: 7px;
+  line-height: 1.6;
+}
+.service-status {
+  min-height: 62px;
+}
+.service-status .status-dot,
+.mobile-status .status-dot {
+  position: relative;
+}
+.service-status-ok .status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: ready-halo 3.6s ease-out infinite;
+}
+.service-status-checking .status-dot {
+  color: var(--text-3);
+}
+@keyframes ready-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ready-halo {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-status-ok .status-dot::after {
+    display: none;
+  }
+}
+:root[data-motion="reduce"] .service-status-ok .status-dot::after {
+  display: none;
+}
+@media (max-width: 1199px) {
+  .sidebar-group-label {
+    display: none;
   }
 }

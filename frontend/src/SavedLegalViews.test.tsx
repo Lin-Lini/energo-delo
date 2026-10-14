@@ -20,6 +20,10 @@ it("saves multiple named filters and restores each without selecting documents",
     notify: vi.fn(),
   };
   const view = render(<SavedLegalViews {...props} />);
+  expect(
+    screen.queryByLabelText("Название нового вида"),
+  ).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Настроить подборки" }));
   await user.type(screen.getByLabelText("Название нового вида"), "Срочные");
   await user.click(screen.getByRole("button", { name: "Сохранить вид" }));
   view.rerender(
@@ -30,6 +34,10 @@ it("saves multiple named filters and restores each without selecting documents",
   );
   await user.type(screen.getByLabelText("Название нового вида"), "Жду ответ");
   await user.click(screen.getByRole("button", { name: "Сохранить вид" }));
+  await user.click(screen.getByRole("button", { name: "Настроить подборки" }));
+  expect(
+    screen.queryByLabelText("Название нового вида"),
+  ).not.toBeInTheDocument();
   const stored = loadLegalViews("local");
   expect(stored).toHaveLength(2);
   await user.selectOptions(
@@ -58,6 +66,7 @@ it("undoing deletion preserves views saved after that deletion", async () => {
       notify={vi.fn()}
     />,
   );
+  await user.click(screen.getByRole("button", { name: "Настроить подборки" }));
   await user.type(screen.getByLabelText("Название нового вида"), "Первый");
   await user.click(screen.getByRole("button", { name: "Сохранить вид" }));
   await user.click(screen.getByRole("button", { name: "Удалить вид" }));

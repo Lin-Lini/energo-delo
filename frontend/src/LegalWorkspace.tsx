@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowDownToLine,
   CalendarClock,
   ClipboardList,
+  ChevronDown,
+  ArrowUpRight,
   ExternalLink,
   Filter,
   RefreshCw,
@@ -63,6 +65,18 @@ export default function LegalWorkspace({
   const [data, setData] = useState<QueuePage | null>(null);
   const [options, setOptions] = useState<WorkspaceOptions | null>(null);
   const [selected, setSelected] = useState<QueueItem | null>(null);
+  const detailRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!selected || !window.matchMedia?.("(max-width: 1050px)").matches)
+      return;
+    // В узкой раскладке карточка переносится выше списка. Без перехода к ней
+    // браузер сохраняет позицию нажатой строки, и открытый документ не виден.
+    detailRef.current?.focus({ preventScroll: true });
+    detailRef.current?.scrollIntoView?.({
+      block: "start",
+      behavior: "instant",
+    });
+  }, [selected?.document.id]);
   const [error, setError] = useState("");
   const [optionsError, setOptionsError] = useState("");
   const [selectionError, setSelectionError] = useState("");
@@ -195,6 +209,38 @@ export default function LegalWorkspace({
     setVersion((v) => v + 1);
   }
   const summary = data?.summary;
+  const activeFilters = (
+    Object.keys(defaults) as (keyof typeof defaults)[]
+  ).filter((key) => filters[key] !== defaults[key]);
+  const advancedCount = activeFilters.filter((key) =>
+    ["priority", "kind", "tag", "document_type", "only_issues"].includes(key),
+  ).length;
+  function filterDescription(key: keyof typeof defaults): string {
+    switch (key) {
+      case "query":
+        return `Поиск: ${filters.query}`;
+      case "status":
+        return `Статус: ${({ all: "Все документы", unassigned: "Без поручения" } as Record<string, string>)[filters.status] || (options?.statuses as Record<string, string> | undefined)?.[filters.status] || filters.status}`;
+      case "assignee":
+        return `Ответственный: ${filters.assignee === "unassigned" ? "Не назначен" : filters.assignee}`;
+      case "priority":
+        return `Приоритет: ${(options?.priorities as Record<string, string> | undefined)?.[filters.priority] || filters.priority}`;
+      case "kind":
+        return `Вид работы: ${(options?.kinds as Record<string, string> | undefined)?.[filters.kind] || filters.kind}`;
+      case "due":
+        return `Срок: ${({ overdue: "Просроченные", week: "Ближайшие 7 дней", none: "Не указан" } as Record<string, string>)[filters.due] || filters.due}`;
+      case "tag":
+        return `Метка: ${filters.tag}`;
+      case "document_type":
+        return `Тип: ${typeLabel(filters.document_type)}`;
+      case "only_issues":
+        return "С замечаниями к извлечению";
+      case "sort":
+        return filters.sort === "due"
+          ? "По ближайшему сроку"
+          : "Сначала новые документы";
+    }
+  }
   return (
     <>
       <PageHeader
@@ -263,6 +309,11 @@ export default function LegalWorkspace({
           >
             <span>{stat.label}</span>
             <strong>{stat.value ?? "—"}</strong>
+            <ArrowUpRight
+              size={16}
+              className="legal-stat-arrow"
+              aria-hidden="true"
+            />
           </button>
         ))}
       </div>
@@ -277,7 +328,11 @@ export default function LegalWorkspace({
               placeholder="Номер дела, должник, файл, заметки…"
             />
           </label>
-          <button className="button ghost small" onClick={reset}>
+          <button
+            className="button ghost small"
+            onClick={reset}
+            disabled={!activeFilters.length}
+          >
             <X size={15} />
             Сбросить
           </button>
@@ -301,48 +356,6 @@ export default function LegalWorkspace({
             </select>
           </label>
           <label>
-            Приоритет
-            <select
-              value={filters.priority}
-              onChange={(e) => filter("priority", e.target.value)}
-            >
-              <option value="all">Любой</option>
-              {options &&
-                Object.entries(options.priorities).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Вид работы
-            <select
-              value={filters.kind}
-              onChange={(e) => filter("kind", e.target.value)}
-            >
-              <option value="all">Любой</option>
-              {options &&
-                Object.entries(options.kinds).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Срок
-            <select
-              value={filters.due}
-              onChange={(e) => filter("due", e.target.value)}
-            >
-              <option value="all">Любой</option>
-              <option value="overdue">Просроченные</option>
-              <option value="week">Ближайшие 7 дней</option>
-              <option value="none">Не указан</option>
-            </select>
-          </label>
-          <label>
             Ответственный
             <input
               list="legal-assignees"
@@ -358,32 +371,15 @@ export default function LegalWorkspace({
             </datalist>
           </label>
           <label>
-            Метка
-            <input
-              maxLength={40}
-              value={filters.tag}
-              onChange={(e) => filter("tag", e.target.value)}
-              placeholder="Любая"
-            />
-          </label>
-          <label>
-            Тип документа
+            Срок
             <select
-              value={filters.document_type}
-              onChange={(e) => filter("document_type", e.target.value)}
+              value={filters.due}
+              onChange={(e) => filter("due", e.target.value)}
             >
               <option value="all">Любой</option>
-              {[
-                "court_order",
-                "execution_writ",
-                "fssp",
-                "legal_act",
-                "unknown",
-              ].map((t) => (
-                <option key={t} value={t}>
-                  {typeLabel(t)}
-                </option>
-              ))}
+              <option value="overdue">Просроченные</option>
+              <option value="week">Ближайшие 7 дней</option>
+              <option value="none">Не указан</option>
             </select>
           </label>
           <label>
@@ -398,14 +394,108 @@ export default function LegalWorkspace({
             </select>
           </label>
         </div>
-        <label className="legal-checkbox">
-          <input
-            type="checkbox"
-            checked={filters.only_issues}
-            onChange={(e) => filter("only_issues", e.target.checked)}
-          />
-          С замечаниями к извлечению
-        </label>
+        <details className="legal-advanced-filters">
+          <summary>
+            <Filter size={15} aria-hidden="true" />
+            Дополнительные фильтры
+            {advancedCount > 0 && (
+              <span className="legal-count">{advancedCount}</span>
+            )}
+            <ChevronDown
+              size={15}
+              className="disclosure-chevron"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="legal-filter-grid">
+            <label>
+              Приоритет
+              <select
+                value={filters.priority}
+                onChange={(e) => filter("priority", e.target.value)}
+              >
+                <option value="all">Любой</option>
+                {options &&
+                  Object.entries(options.priorities).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label>
+              Вид работы
+              <select
+                value={filters.kind}
+                onChange={(e) => filter("kind", e.target.value)}
+              >
+                <option value="all">Любой</option>
+                {options &&
+                  Object.entries(options.kinds).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label>
+              Метка
+              <input
+                maxLength={40}
+                value={filters.tag}
+                onChange={(e) => filter("tag", e.target.value)}
+                placeholder="Любая"
+              />
+            </label>
+            <label>
+              Тип документа
+              <select
+                value={filters.document_type}
+                onChange={(e) => filter("document_type", e.target.value)}
+              >
+                <option value="all">Любой</option>
+                {[
+                  "court_order",
+                  "execution_writ",
+                  "fssp",
+                  "legal_act",
+                  "unknown",
+                ].map((t) => (
+                  <option key={t} value={t}>
+                    {typeLabel(t)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label className="legal-checkbox">
+            <input
+              type="checkbox"
+              checked={filters.only_issues}
+              onChange={(e) => filter("only_issues", e.target.checked)}
+            />
+            С замечаниями к извлечению
+          </label>
+        </details>
+        {!!activeFilters.length && (
+          <div
+            className="legal-active-filters"
+            aria-label="Применённые фильтры"
+          >
+            {activeFilters.map((key) => (
+              <button
+                key={key}
+                type="button"
+                title="Убрать условие"
+                onClick={() => filter(key, defaults[key])}
+                aria-label={`Убрать фильтр: ${filterDescription(key)}`}
+              >
+                <span>{filterDescription(key)}</span>
+                <X size={13} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        )}
       </section>
       {options && (
         <SavedLegalViews
@@ -419,80 +509,7 @@ export default function LegalWorkspace({
           notify={notify}
         />
       )}
-      {canBulk && (
-        <section
-          className="legal-bulk-toolbar"
-          aria-label="Выбор для пакетной работы"
-        >
-          <strong>Выбрано: {checkedCount} / 100</strong>
-          <span>
-            На этой странице:{" "}
-            {data?.items.filter((i) => checked[i.document.id]).length || 0}
-          </span>
-          <button
-            className="button secondary small"
-            disabled={!data?.items.length || loading}
-            onClick={() => {
-              const next = { ...checked };
-              for (const item of data?.items || [])
-                if (
-                  item.task?.status !== "completed" &&
-                  Object.keys(next).length < 100 &&
-                  !next[item.document.id]
-                )
-                  next[item.document.id] = {
-                    document_id: item.document.id,
-                    task_id: item.task?.id || null,
-                    revision: item.task?.revision ?? null,
-                  };
-              setChecked(next);
-            }}
-          >
-            Выбрать страницу
-          </button>
-          <button
-            className="button ghost small"
-            disabled={!checkedCount}
-            onClick={() => setChecked({})}
-          >
-            Снять выбор
-          </button>
-          <button
-            className="button primary small"
-            disabled={!checkedCount}
-            onClick={() => {
-              setResumeId(undefined);
-              setBulkOpen(true);
-            }}
-          >
-            Пакетное действие
-          </button>
-          <button
-            className="button ghost small"
-            onClick={() => {
-              try {
-                const id = window.localStorage.getItem(
-                  bulkHistoryKey(options!.actor),
-                );
-                if (!id) {
-                  notify("Пакетных операций в этом браузере ещё нет");
-                  return;
-                }
-                setResumeId(id);
-                setBulkOpen(true);
-              } catch {
-                notify("Не удалось прочитать последнюю операцию", true);
-              }
-            }}
-          >
-            Последняя операция
-          </button>
-          <small>
-            Выбор сохраняется при смене страниц и фильтров. Перед применением
-            проверьте полный список.
-          </small>
-        </section>
-      )}
+
       {bulkOpen && options && (
         <BulkLegalWork
           selections={Object.values(checked)}
@@ -532,8 +549,88 @@ export default function LegalWorkspace({
             <h2>
               Документы <span className="legal-count">{data?.total ?? 0}</span>
             </h2>
-            <small>Счётчики выше — по всей очереди</small>
+            <small>
+              {data
+                ? `Показано ${data.items.length} из ${data.total}`
+                : "Загружаем документы…"}
+            </small>
           </div>
+          {canBulk && (
+            <section
+              className={`legal-bulk-toolbar ${checkedCount ? "has-selection" : ""}`}
+              aria-label="Выбор для пакетной работы"
+            >
+              <strong>Выбрано: {checkedCount} / 100</strong>
+              <span>
+                На этой странице:{" "}
+                {data?.items.filter((i) => checked[i.document.id]).length || 0}
+              </span>
+              <button
+                className="button secondary small"
+                disabled={!data?.items.length || loading}
+                onClick={() => {
+                  const next = { ...checked };
+                  for (const item of data?.items || [])
+                    if (
+                      item.task?.status !== "completed" &&
+                      Object.keys(next).length < 100 &&
+                      !next[item.document.id]
+                    )
+                      next[item.document.id] = {
+                        document_id: item.document.id,
+                        task_id: item.task?.id || null,
+                        revision: item.task?.revision ?? null,
+                      };
+                  setChecked(next);
+                }}
+              >
+                Выбрать страницу
+              </button>
+              <button
+                className="button ghost small"
+                disabled={!checkedCount}
+                onClick={() => setChecked({})}
+              >
+                Снять выбор
+              </button>
+              <button
+                className="button primary small"
+                disabled={!checkedCount}
+                onClick={() => {
+                  setResumeId(undefined);
+                  setBulkOpen(true);
+                }}
+              >
+                Пакетное действие
+              </button>
+              <button
+                className="button ghost small"
+                onClick={() => {
+                  try {
+                    const id = window.localStorage.getItem(
+                      bulkHistoryKey(options!.actor),
+                    );
+                    if (!id) {
+                      notify("Пакетных операций в этом браузере ещё нет");
+                      return;
+                    }
+                    setResumeId(id);
+                    setBulkOpen(true);
+                  } catch {
+                    notify("Не удалось прочитать последнюю операцию", true);
+                  }
+                }}
+              >
+                Последняя операция
+              </button>
+              {checkedCount > 0 && (
+                <small>
+                  Выбор сохраняется при смене страниц и фильтров. Перед
+                  применением проверьте полный список.
+                </small>
+              )}
+            </section>
+          )}
           {loading && !data ? (
             <p role="status" className="legal-muted">
               Загрузка очереди…
@@ -647,6 +744,8 @@ export default function LegalWorkspace({
           <section
             className="legal-detail"
             aria-label="Карточка юридической работы"
+            ref={detailRef}
+            tabIndex={-1}
           >
             <div className="legal-detail-heading">
               <div>

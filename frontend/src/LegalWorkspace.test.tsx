@@ -123,6 +123,7 @@ describe("Рабочая очередь юриста", () => {
       "GET /legal-workspace/options": options,
       "GET /legal-workspace": queue,
     });
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
     const onOpen = vi.fn();
     render(
       <LegalWorkspace
@@ -137,6 +138,9 @@ describe("Рабочая очередь юриста", () => {
         name: "Открыть поручение: Приказ.pdf",
       }),
     );
+    expect(
+      screen.getByRole("region", { name: "Карточка юридической работы" }),
+    ).toHaveFocus();
     expect(screen.getByText("Требует проверки")).toBeVisible();
     await userEvent.click(screen.getByText("Источник · стр. 2"));
     expect(screen.getByText("Просит взыскать 12000 рублей")).toBeVisible();
@@ -147,6 +151,7 @@ describe("Рабочая очередь юриста", () => {
     const filters = within(
       screen.getByRole("region", { name: "Фильтры рабочей очереди" }),
     );
+    await userEvent.click(filters.getByText("Дополнительные фильтры"));
     await userEvent.selectOptions(
       filters.getByLabelText("Приоритет"),
       "urgent",
@@ -163,6 +168,24 @@ describe("Рабочая очередь юриста", () => {
     expect(
       callsTo(api, "/legal-workspace").at(-1)?.url.searchParams.get("page"),
     ).toBe("1");
+    // Свернутые условия остаются видимыми и удаляются без раскрытия панели.
+    await userEvent.click(filters.getByText("Дополнительные фильтры"));
+    expect(filters.getByLabelText("Приоритет")).not.toBeVisible();
+    await userEvent.click(
+      filters.getByRole("button", {
+        name: "Убрать фильтр: Приоритет: Срочный",
+      }),
+    );
+    await waitFor(() =>
+      expect(
+        callsTo(api, "/legal-workspace")
+          .at(-1)
+          ?.url.searchParams.get("priority"),
+      ).toBe("all"),
+    );
+    expect(
+      callsTo(api, "/legal-workspace").at(-1)?.url.searchParams.get("due"),
+    ).toBe("overdue");
   });
 
   it("не теряет несохранённую заметку при обнаружении чужой ревизии", async () => {

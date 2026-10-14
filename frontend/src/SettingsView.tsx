@@ -3,6 +3,8 @@ import { AlertCircle, Cpu, Mail, RefreshCw, Workflow } from "lucide-react";
 import { request } from "./api";
 import { PageHeader, messageOf } from "./ui";
 import type { Overview } from "./types";
+import AppearanceSettings from "./AppearanceSettings";
+import type { Appearance } from "./appearance";
 
 type ModelCheck = { available: boolean; message: string };
 
@@ -22,8 +24,12 @@ function modelStatus(overview: Overview | null, check: ModelCheck | null) {
 
 export default function SettingsView({
   overview,
+  appearance,
+  onAppearanceChange,
 }: {
   overview: Overview | null;
+  appearance: Appearance;
+  onAppearanceChange: (value: Appearance) => void;
 }) {
   const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
@@ -56,7 +62,7 @@ export default function SettingsView({
     <>
       <PageHeader
         title="Настройки"
-        description="Модель, почта и параметры обработки. Меняются в конфигурации сервера."
+        description="Оформление под вас, подключение модели и параметры обработки"
       />
       {error && (
         <div className="inline-error" role="alert">
@@ -65,6 +71,7 @@ export default function SettingsView({
         </div>
       )}
       <div className="settings-grid">
+        <AppearanceSettings value={appearance} onChange={onAppearanceChange} />
         <section className="card settings-card">
           <div className="settings-card-head">
             <span className="stat-icon tone-primary">

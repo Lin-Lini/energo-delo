@@ -11,6 +11,7 @@ import MailView from "./MailView";
 import SettingsView from "./SettingsView";
 import LegalWorkspace from "./LegalWorkspace";
 import { messageOf } from "./ui";
+import { useAppearance } from "./appearance";
 import type { Batch, MailItem, Overview, PageName } from "./types";
 
 type Toast = { message: string; error: boolean };
@@ -35,6 +36,7 @@ export default function App() {
     (message: string, error = false) => setToast({ message, error }),
     [],
   );
+  const { appearance, changeAppearance } = useAppearance(notify);
 
   const refresh = useCallback(async () => {
     try {
@@ -117,10 +119,13 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">
+        Перейти к содержимому
+      </a>
       <Sidebar {...navProps} status={status} />
       <MobileHeader status={status} />
 
-      <main className="main">
+      <main className="main" id="main-content" tabIndex={-1}>
         <div className="page">
           {connectionError && (
             <div className="notice notice-danger" role="alert">
@@ -171,7 +176,13 @@ export default function App() {
             />
           )}
           {view === "quality" && <QualityView onOpen={setOpenDocumentId} />}
-          {view === "settings" && <SettingsView overview={overview} />}
+          {view === "settings" && (
+            <SettingsView
+              overview={overview}
+              appearance={appearance}
+              onAppearanceChange={changeAppearance}
+            />
+          )}
           {view === "legal" && (
             <LegalWorkspace
               lastUpdate={lastUpdate}

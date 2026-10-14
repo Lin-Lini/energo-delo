@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { BookmarkPlus, RotateCcw, Trash2 } from "lucide-react";
+import {
+  BookmarkPlus,
+  Bookmark,
+  ChevronDown,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
 import {
   legalFilters,
   legalViewsKey,
@@ -22,6 +28,7 @@ export default function SavedLegalViews({
   const [views, setViews] = useState(() => loadLegalViews(actor));
   const [selected, setSelected] = useState("");
   const [name, setName] = useState("");
+  const [manageOpen, setManageOpen] = useState(false);
   const [undo, setUndo] = useState<SavedLegalView | null>(null);
   function persist(next: SavedLegalView[]) {
     try {
@@ -83,7 +90,8 @@ export default function SavedLegalViews({
       className="legal-saved-views"
       aria-label="Сохранённые виды очереди"
     >
-      <div className="legal-view-controls">
+      <div className="legal-view-picker">
+        <Bookmark size={17} aria-hidden="true" />
         <label>
           Сохранённые виды
           <select
@@ -104,65 +112,84 @@ export default function SavedLegalViews({
         </label>
         <button
           className="button ghost small"
-          disabled={!selected}
-          onClick={update}
+          onClick={() => setManageOpen(!manageOpen)}
+          aria-expanded={manageOpen}
+          aria-controls="legal-view-manager"
         >
-          Обновить выбранный
-        </button>
-        <button
-          className="button ghost small"
-          disabled={!selected}
-          onClick={remove}
-        >
-          <Trash2 size={15} /> Удалить вид
-        </button>
-      </div>
-      <div className="legal-view-controls">
-        <label>
-          Название нового вида
-          <input
-            value={name}
-            maxLength={80}
-            placeholder="Например, мои срочные поручения"
-            onChange={(e) => setName(e.target.value)}
+          Настроить подборки{" "}
+          <ChevronDown
+            size={15}
+            className={manageOpen ? "is-open" : ""}
+            aria-hidden="true"
           />
-        </label>
-        <button
-          className="button secondary small"
-          disabled={!name.trim()}
-          onClick={save}
-        >
-          <BookmarkPlus size={15} /> Сохранить вид
         </button>
-        {undo && (
-          <button
-            className="button ghost small"
-            onClick={() => {
-              if (
-                views.length >= 20 ||
-                views.some(
-                  (v) =>
-                    v.name.toLocaleLowerCase() ===
-                    undo.name.toLocaleLowerCase(),
-                )
-              ) {
-                notify(
-                  "Для восстановления освободите место и название вида",
-                  true,
-                );
-                return;
-              }
-              if (persist([...views, undo])) setUndo(null);
-            }}
-          >
-            <RotateCcw size={15} /> Вернуть удалённый вид
-          </button>
-        )}
       </div>
-      <small>
-        До 20 именованных подборок для этого пользователя в этом браузере.
-        Сохраняются фильтры, а не состав документов.
-      </small>
+      {manageOpen && (
+        <div id="legal-view-manager" className="legal-view-manager">
+          <div className="legal-view-controls">
+            <button
+              className="button ghost small"
+              disabled={!selected}
+              onClick={update}
+            >
+              Обновить выбранный
+            </button>
+            <button
+              className="button ghost small"
+              disabled={!selected}
+              onClick={remove}
+            >
+              <Trash2 size={15} /> Удалить вид
+            </button>
+          </div>
+          <div className="legal-view-controls">
+            <label>
+              Название нового вида
+              <input
+                value={name}
+                maxLength={80}
+                placeholder="Например, мои срочные поручения"
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <button
+              className="button secondary small"
+              disabled={!name.trim()}
+              onClick={save}
+            >
+              <BookmarkPlus size={15} /> Сохранить вид
+            </button>
+            {undo && (
+              <button
+                className="button ghost small"
+                onClick={() => {
+                  if (
+                    views.length >= 20 ||
+                    views.some(
+                      (v) =>
+                        v.name.toLocaleLowerCase() ===
+                        undo.name.toLocaleLowerCase(),
+                    )
+                  ) {
+                    notify(
+                      "Для восстановления освободите место и название вида",
+                      true,
+                    );
+                    return;
+                  }
+                  if (persist([...views, undo])) setUndo(null);
+                }}
+              >
+                <RotateCcw size={15} /> Вернуть удалённый вид
+              </button>
+            )}
+          </div>
+          <small className="section-hint">
+            До 20 именованных подборок для этого пользователя в этом браузере.
+            Сохраняются фильтры, а не состав документов.
+          </small>
+        </div>
+      )}
     </section>
   );
 }

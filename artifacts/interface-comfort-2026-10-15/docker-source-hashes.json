@@ -1,0 +1,37 @@
+{
+  "code_commit": "6408bde5efc25420056af1e50bea9d3aebcbaccf",
+  "image_id": "sha256:c158805fb5906aa00dcfe25a5c83a7709a39a1a19a3caba16d769385bcb99677",
+  "frontend_test_image_source_matches": true,
+  "source_sha256": {
+    "README.md": "cd8b6c55252bef104c7433b886c5b4357924611fc72fbd89a952d5859e4ce7b2",
+    "docs/interface-comfort.md": "d82fed9d39c7033ca9b68db5941f6b61d08e758fc2e96e24a1ce738bd75370e2",
+    "frontend/src/App.tsx": "ad24312bb3e31015f924ece496f7dfa7a5ba44190e6d2d7a4eff9ea215d87134",
+    "frontend/src/AppearanceSettings.tsx": "de1a3fa39e6740d4a59dd79dfe6c0a0510465cd055e5a9c4b4cc6d8997926a8b",
+    "frontend/src/LegalWorkspace.test.tsx": "bbbf8cb8cbf11d83924ec2482008814b7af210814c265d006366fb9c4b8c0d07",
+    "frontend/src/LegalWorkspace.tsx": "c5b203abc7438899aafa6a0932e643ff9f306afcd46a449ee7cd29b1743524f6",
+    "frontend/src/Navigation.test.tsx": "0b641bb1e5deca951ef62624ea1cf85012e5b136e76f43247f7066c17372e7dd",
+    "frontend/src/Navigation.tsx": "52402812938e8bf8deca6e2a140e19fdda4c21047dcb84925be05b727e697840",
+    "frontend/src/SavedLegalViews.test.tsx": "a17ecbc823309d5871c3caeedaf363005507848a6009d43eeaac38857a6cfe7f",
+    "frontend/src/SavedLegalViews.tsx": "1a370a8e84afef7854fe98d2f4c4332117a1212550d955e03149b99022e5af01",
+    "frontend/src/SettingsView.tsx": "259b4ac1aeb2b7991abbb497ad92c4e4d909bd5fab1be0c91b181c1d376e5b4f",
+    "frontend/src/appearance.test.tsx": "ed0a42c1c1c915c54e4bbbb3450dfc31c0e95ac0ad516439eae6b487dc311593",
+    "frontend/src/appearance.ts": "da791675fd3ac294b33fd0c4e839f7073afbb8e2ac971bb87d14bd778d3c1107",
+    "frontend/src/main.tsx": "4f767aec8142f98ee8f5b39dadb374b85ec7352b5bd348a682a3f179889a05f5",
+    "frontend/src/styles/base.css": "63370f1b0b917c39727a4eaad0fd4e01cc28c41094037084d112d8703165db06",
+    "frontend/src/styles/copilot.css": "1fc35e713491056af393c37af71fc9c665d78c6594147d71e3f76e150bb3d69d",
+    "frontend/src/styles/layout.css": "3abe625c4e87c162139c43edfef6fb7e1117107be7bcc23e0df126bcbc4db35c",
+    "frontend/src/styles/legal.css": "f3ec666de9dd63be7d0c052697af4a32893e58b22550f12221ebb647ea551e27",
+    "frontend/src/styles/quality.css": "f31e6c5951bb861735158b34b2203374f1b3e3f60bf52d09673dd0785fde9487"
+  },
+  "compiled_asset_sha256": {
+    "frontend/dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2": "70cf502d77aa23c8a573db8853f20a8db705d18414d170f257a9e939113aad47",
+    "frontend/dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2": "17d048ca05cb1218af3c0d6dcdf882989e6d1cc5dcb598ea50eaf54850ff7229",
+    "frontend/dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2": "05befabe4813f41238ce6ea4f5ecd6b758591e9ef2f303a9932bff68ba66dc66",
+    "frontend/dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2": "9a69d0aa4734c4022224c002a3d944a702e0204972a49d892789f5668b922c2a",
+    "frontend/dist/assets/index-CsWYroq_.css": "1f1529bcb5381ee4f3866856840784780605f503185df52b216398c521bb4dee",
+    "frontend/dist/assets/index-lGSMfxrb.js": "d738020762bed9d16081396b07b362b71036302d22a1e32957df64c003e2720e",
+    "frontend/dist/favicon.svg": "90206910d36216a70f75e1ff25b91c537ce6f3d268527889d042bf1f5f820c90",
+    "frontend/dist/index.html": "f7bfaed6a6c5a6a6e047a9c7f6eb4866ad8a4f8861fa80564f2586f9397aac85"
+  },
+  "host_container_and_http_assets_equal": true
+}

@@ -24,6 +24,13 @@ describe("serviceStatus", () => {
     });
   });
 
+  it("не сообщает о готовности до первого ответа сервера", () => {
+    expect(serviceStatus(null, "")).toMatchObject({
+      tone: "checking",
+      label: "Подключаемся…",
+    });
+  });
+
   it("по умолчанию — готов к работе локально", () => {
     expect(serviceStatus(makeOverview(), "")).toEqual({
       tone: "ok",
@@ -33,7 +40,7 @@ describe("serviceStatus", () => {
   });
 });
 
-const status = serviceStatus(null, "");
+const status = serviceStatus(makeOverview(), "");
 
 describe("Sidebar", () => {
   it("отмечает текущий раздел и показывает счётчики", () => {
