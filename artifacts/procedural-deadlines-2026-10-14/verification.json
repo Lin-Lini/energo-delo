@@ -1,0 +1,57 @@
+{
+  "status": "passed_for_changed_functionality",
+  "tested_code_commit": "553dacd4b089533037334f137d32203a08ec900b",
+  "tested_source_sha256": {
+    "backend/app/access.py": "5b89e6e24249669bb826fd2b1d38b7a97a278bb70aa4a0566083a5c207a44687",
+    "backend/app/deadlines.py": "03929fe8abda6d995c6851bf71f02b531545fc5ca20c01562a9e62875184fbbc",
+    "backend/app/legal_workspace.py": "a11032c455961da91767fb4538f82396538dd23e791a77abdcf2b85c76f56783",
+    "backend/app/main.py": "80c506a3745e04d341751807c9399188615618ca9f391a7bc0bab305fe593b23",
+    "backend/app/work_items.py": "034c3f3b8d22f254e7871b45dda88776ba5a180b56713c110384baa586a8329e",
+    "backend/tests/test_deadlines.py": "8f00260f13b808760996818b35628832a80dbd6084596a42f5f7383be16bb88f",
+    "backend/tests/test_legal_workspace.py": "a98fb370f16233c810faba9c605b76efa051d8cddf9d322a321dc3789e4cb895",
+    "backend/tests/test_product_workflow.py": "21b51edff87be6f9a0f1c8a0268a19aabf7a4e3870e2ff308e3fad23f03150d2",
+    "frontend/src/DeadlineCalculator.tsx": "ad52b6737e3b21ad4ef287dce3e4ed8e29ee2e2c9de6dfbc47514ecae89f788b",
+    "frontend/src/DeadlineCalculator.test.tsx": "a2eaebb08780fa781038cc7c9d8e64eb42b1ee9e01a01a931b5c836f59786bdb",
+    "frontend/src/LegalTaskEditor.tsx": "cf2b96b65b3b76203310447b703a351dfafc4dec962278bb8f9596c32c0242d2",
+    "frontend/src/legalTypes.ts": "a003897c0bcb68de02ff7d10215eda866201b8c52ba5d03634e132fd90f18dbe",
+    "frontend/src/styles/legal.css": "cd4377659313f9592326a72d57200d713970eb7f94676ddf77ee558bfe8a5036",
+    "frontend/src/test/deadline-fixture.json": "241008af9b3c95e89b534b822c9e3afad3223b0dac52a85988cb89f6ffbbfb36",
+    "scripts/verify_procedural_deadlines.py": "943f5ddb79999225838a54c15eacee50a5b2f40142c3978792bb57556c6dbaad",
+    "pyproject.toml": "2803d38ced722d9db36014fb24a3db6baa5eacd3b9d88ee5542594a11b61d403",
+    "uv.lock": "c27577b0d0e3151bc467c8b8d45673cc3b9a278a2b3dc7af32471528fb80b04e",
+    "frontend/package-lock.json": "91065f01de14d38627aeab5afe1d8f5dbf3bf62c351e8aa1d3cc97be20ae3d48"
+  },
+  "docker_image_id": "sha256:e05b4b16b3f570863cb5bc25f8e2a0f6d7145977ccde238f2aa70f61dc743084",
+  "host_container_source_and_assets_match": true,
+  "python_macos": {
+    "passed": 400
+  },
+  "frontend": {
+    "passed": 62
+  },
+  "linux_docker_changed_functionality": {
+    "passed": 54
+  },
+  "docker_http_boundary_controls": 6,
+  "migration_prior_assignments_unchanged": 3,
+  "restart_tasks_preserved": 4,
+  "original_files_hash_verified": 4,
+  "browser": {
+    "receipt_edit_resets_confirmation": true,
+    "unconfirmed_save_disabled": true,
+    "receipt_saved": "2026-12-31",
+    "deadline_saved": "2027-01-22",
+    "manual_mode_keeps_calculated_date": true,
+    "mobile_width": 390,
+    "body_scroll_width": 390,
+    "console_warnings_and_errors": 0
+  },
+  "paid_api_calls": 0,
+  "credential_scan_matches": 0,
+  "limits": [
+    "Four explicitly selected legal rules, not a universal procedural calendar.",
+    "Verified federal calendar 2026–2027; regional dates are supplied with a basis by the user.",
+    "Receipt event and rule applicability require human confirmation.",
+    "The full Linux pytest attempt did not complete: an existing privacy_service import drops the process UID and prevents access to pytest temporary directories. The 54 changed-functionality tests and full application pipeline passed separately."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "tasks_preserved": 4,
+  "originals_verified_by_sha256": 4,
+  "calculations_and_audit_preserved": true,
+  "health": {
+    "status": "ok",
+    "ocr_available": true,
+    "version": "0.1.0",
+    "worker_processes": 2
+  }
+}

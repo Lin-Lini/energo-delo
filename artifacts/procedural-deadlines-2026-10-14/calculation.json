@@ -1,0 +1,207 @@
+{
+  "input": {
+    "rule_id": "gpk_order_objection",
+    "received_on": "2026-12-25",
+    "timezone": "Europe/Moscow",
+    "receipt_note": "Учебная дата получения для проверки календаря",
+    "confirmed": true,
+    "additional_nonworking": []
+  },
+  "rule": {
+    "id": "gpk_order_objection",
+    "label": "Возражения на судебный приказ · ГПК · 10 рабочих дней",
+    "days": 10,
+    "basis": "Ст. 128, ч. 3 ст. 107, ст. 108 ГПК РФ",
+    "anchor_label": "Дата получения копии судебного приказа должником",
+    "condition": "Приказ по ГПК РФ. Дата фактического получения копии подтверждена. Истечение хранения почты, предполагаемое вручение и восстановление срока требуют отдельной проверки."
+  },
+  "version": "2026-10-14.1",
+  "calendar_version": "rf-federal-2026-2027.v1",
+  "verified_on": "2026-10-14",
+  "starts_on": "2026-12-26",
+  "first_counted_on": "2026-12-28",
+  "due_date": "2027-01-19",
+  "due_at": "2027-01-19T23:59:59.999999+03:00",
+  "counted_days": 10,
+  "skipped_days": 15,
+  "trace": [
+    {
+      "date": "2026-12-26",
+      "counted": false,
+      "number": null,
+      "reason": "Суббота"
+    },
+    {
+      "date": "2026-12-27",
+      "counted": false,
+      "number": null,
+      "reason": "Воскресенье"
+    },
+    {
+      "date": "2026-12-28",
+      "counted": true,
+      "number": 1,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2026-12-29",
+      "counted": true,
+      "number": 2,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2026-12-30",
+      "counted": true,
+      "number": 3,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2026-12-31",
+      "counted": false,
+      "number": null,
+      "reason": "Перенос с 04.01.2026 · № 1466"
+    },
+    {
+      "date": "2027-01-01",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-02",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-03",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-04",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-05",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-06",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-07",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-08",
+      "counted": false,
+      "number": null,
+      "reason": "Новогодние каникулы / Рождество"
+    },
+    {
+      "date": "2027-01-09",
+      "counted": false,
+      "number": null,
+      "reason": "Суббота"
+    },
+    {
+      "date": "2027-01-10",
+      "counted": false,
+      "number": null,
+      "reason": "Воскресенье"
+    },
+    {
+      "date": "2027-01-11",
+      "counted": true,
+      "number": 4,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-12",
+      "counted": true,
+      "number": 5,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-13",
+      "counted": true,
+      "number": 6,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-14",
+      "counted": true,
+      "number": 7,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-15",
+      "counted": true,
+      "number": 8,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-16",
+      "counted": false,
+      "number": null,
+      "reason": "Суббота"
+    },
+    {
+      "date": "2027-01-17",
+      "counted": false,
+      "number": null,
+      "reason": "Воскресенье"
+    },
+    {
+      "date": "2027-01-18",
+      "counted": true,
+      "number": 9,
+      "reason": "Рабочий день"
+    },
+    {
+      "date": "2027-01-19",
+      "counted": true,
+      "number": 10,
+      "reason": "Рабочий день"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ГПК РФ, статьи 107, 108, 128, 237",
+      "url": "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102078828"
+    },
+    {
+      "title": "229-ФЗ, статьи 15, 16, 30, 122 (текст закона)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_71450/"
+    },
+    {
+      "title": "ТК РФ, статья 112",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_34683/"
+    },
+    {
+      "title": "Переносы 2026: постановление Правительства РФ от 24.09.2025 № 1466",
+      "url": "https://static.government.ru/media/files/4jeB8hNKm69ggOa9yDiYOli6YoAyM21i.pdf"
+    },
+    {
+      "title": "Переносы 2027: постановление Правительства РФ от 17.09.2026 № 1187",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_544706/"
+    }
+  ],
+  "limits": [
+    "Федеральный календарь РФ при пятидневной неделе, 2026–2027; региональные и специальные нерабочие дни добавьте с основанием.",
+    "Дата акта и дата его загрузки не заменяют дату получения. Правило и исходное событие подтверждает сотрудник.",
+    "Расчёт определяет последний день. При личной подаче учитывайте часы работы суда или органа; время окончания операций и правила электронной подачи проверяются отдельно.",
+    "Приостановление, продление, восстановление и специальные исключения автоматически не определяются."
+  ]
+}

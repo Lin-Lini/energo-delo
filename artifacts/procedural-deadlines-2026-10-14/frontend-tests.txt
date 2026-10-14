@@ -1,0 +1,29 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /Users/lin-lin/.codex/worktrees/document-research/интерРАО/frontend
+
+ ✓ src/Navigation.test.tsx (6 tests) 136ms
+ ✓ src/MailView.test.tsx (4 tests) 177ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 260ms
+ ✓ src/App.test.tsx (3 tests) 225ms
+ ✓ src/RegistryView.test.tsx (7 tests) 387ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 461ms
+ ✓ src/Pagination.test.tsx (5 tests) 87ms
+ ✓ src/ui.test.tsx (6 tests) 49ms
+ ✓ src/QualityView.test.tsx (2 tests) 122ms
+ ✓ src/CopilotView.test.tsx (3 tests) 809ms
+ ✓ src/LegalWorkspace.test.tsx (6 tests) 881ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  324ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 2592ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  885ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  484ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  424ms
+   ✓ ignores an older calculation response after the receipt changes  530ms
+
+ Test Files  12 passed (12)
+      Tests  62 passed (62)
+   Start at  23:13:25
+   Duration  3.58s (transform 502ms, setup 1.12s, collect 2.01s, tests 6.19s, environment 4.18s, prepare 621ms)
