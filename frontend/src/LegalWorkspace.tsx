@@ -8,7 +8,6 @@ import {
   Filter,
   RefreshCw,
   Search,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { download, request } from "./api";
@@ -25,6 +24,12 @@ import { legalDate } from "./legalDates";
 import Pagination from "./Pagination";
 import LegalTaskEditor from "./LegalTaskEditor";
 import LegalCasePanel from "./LegalCasePanel";
+import BulkLegalWork, {
+  bulkHistoryKey,
+  type BulkSelection,
+} from "./BulkLegalWork";
+import SavedLegalViews from "./SavedLegalViews";
+import { legalDefaults as defaults } from "./legalViews";
 import type {
   LegalTask,
   QueueItem,
@@ -32,19 +37,6 @@ import type {
   WorkspaceOptions,
 } from "./legalTypes";
 
-const defaults = {
-  query: "",
-  status: "active",
-  assignee: "all",
-  priority: "all",
-  kind: "all",
-  due: "all",
-  tag: "",
-  document_type: "all",
-  only_issues: false,
-  sort: "priority",
-};
-const savedKey = "energodelo.legal-view.v1";
 const firstValue = (item: QueueItem, keys: string[]) =>
   keys
     .map((k) => item.document.facts[k]?.value)
@@ -78,6 +70,34 @@ export default function LegalWorkspace({
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [version, setVersion] = useState(0);
+  const [checked, setChecked] = useState<Record<string, BulkSelection>>({});
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [resumeId, setResumeId] = useState<string | undefined>();
+  const canBulk = !!options && options.role !== "lawyer";
+  const checkedCount = Object.keys(checked).length;
+  function toggle(item: QueueItem) {
+    const id = item.document.id;
+    if (!checked[id] && checkedCount >= 100) {
+      notify("В пакете может быть до 100 документов", true);
+      return;
+    }
+    setChecked((old) => {
+      if (old[id]) {
+        const next = { ...old };
+        delete next[id];
+        return next;
+      }
+      if (Object.keys(old).length >= 100) return old;
+      return {
+        ...old,
+        [id]: {
+          document_id: id,
+          task_id: item.task?.id || null,
+          revision: item.task?.revision ?? null,
+        },
+      };
+    });
+  }
   const query = useDebouncedValue(filters.query);
   const params = new URLSearchParams({
     ...filters,
@@ -156,29 +176,6 @@ export default function LegalWorkspace({
   function reset() {
     setFilters(defaults);
     setPage(1);
-  }
-  function saveView() {
-    try {
-      localStorage.setItem(savedKey, JSON.stringify(filters));
-      notify("Фильтры сохранены в этом браузере");
-    } catch {
-      notify("Не удалось сохранить фильтры", true);
-    }
-  }
-  function restoreView() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(savedKey) || "null");
-      if (!raw) throw new Error("Сначала сохраните вид очереди");
-      const next = { ...defaults };
-      for (const key of Object.keys(defaults) as (keyof typeof defaults)[]) {
-        if (typeof raw[key] === typeof defaults[key])
-          (next as Record<string, unknown>)[key] = raw[key];
-      }
-      setFilters(next);
-      setPage(1);
-    } catch (e) {
-      notify(messageOf(e), true);
-    }
   }
   async function exportQueue() {
     setExporting(true);
@@ -280,13 +277,6 @@ export default function LegalWorkspace({
               placeholder="Номер дела, должник, файл, заметки…"
             />
           </label>
-          <button className="button ghost small" onClick={saveView}>
-            <SlidersHorizontal size={15} />
-            Запомнить вид
-          </button>
-          <button className="button ghost small" onClick={restoreView}>
-            Восстановить вид
-          </button>
           <button className="button ghost small" onClick={reset}>
             <X size={15} />
             Сбросить
@@ -417,6 +407,104 @@ export default function LegalWorkspace({
           С замечаниями к извлечению
         </label>
       </section>
+      {options && (
+        <SavedLegalViews
+          key={options.actor}
+          actor={options.actor}
+          filters={filters}
+          onApply={(next) => {
+            setFilters(next);
+            setPage(1);
+          }}
+          notify={notify}
+        />
+      )}
+      {canBulk && (
+        <section
+          className="legal-bulk-toolbar"
+          aria-label="Выбор для пакетной работы"
+        >
+          <strong>Выбрано: {checkedCount} / 100</strong>
+          <span>
+            На этой странице:{" "}
+            {data?.items.filter((i) => checked[i.document.id]).length || 0}
+          </span>
+          <button
+            className="button secondary small"
+            disabled={!data?.items.length || loading}
+            onClick={() => {
+              const next = { ...checked };
+              for (const item of data?.items || [])
+                if (
+                  item.task?.status !== "completed" &&
+                  Object.keys(next).length < 100 &&
+                  !next[item.document.id]
+                )
+                  next[item.document.id] = {
+                    document_id: item.document.id,
+                    task_id: item.task?.id || null,
+                    revision: item.task?.revision ?? null,
+                  };
+              setChecked(next);
+            }}
+          >
+            Выбрать страницу
+          </button>
+          <button
+            className="button ghost small"
+            disabled={!checkedCount}
+            onClick={() => setChecked({})}
+          >
+            Снять выбор
+          </button>
+          <button
+            className="button primary small"
+            disabled={!checkedCount}
+            onClick={() => {
+              setResumeId(undefined);
+              setBulkOpen(true);
+            }}
+          >
+            Пакетное действие
+          </button>
+          <button
+            className="button ghost small"
+            onClick={() => {
+              try {
+                const id = window.localStorage.getItem(
+                  bulkHistoryKey(options!.actor),
+                );
+                if (!id) {
+                  notify("Пакетных операций в этом браузере ещё нет");
+                  return;
+                }
+                setResumeId(id);
+                setBulkOpen(true);
+              } catch {
+                notify("Не удалось прочитать последнюю операцию", true);
+              }
+            }}
+          >
+            Последняя операция
+          </button>
+          <small>
+            Выбор сохраняется при смене страниц и фильтров. Перед применением
+            проверьте полный список.
+          </small>
+        </section>
+      )}
+      {bulkOpen && options && (
+        <BulkLegalWork
+          selections={Object.values(checked)}
+          options={options}
+          resumeId={resumeId}
+          onClose={() => setBulkOpen(false)}
+          onApplied={() => {
+            setChecked({});
+            setVersion((v) => v + 1);
+          }}
+        />
+      )}
       {(error || optionsError) && (
         <div className="notice notice-danger" role="alert">
           <AlertCircle size={18} />
@@ -460,76 +548,89 @@ export default function LegalWorkspace({
           ) : (
             <div className="legal-queue-items">
               {data.items.map((item) => (
-                <button
-                  key={item.document.id}
-                  className={`legal-queue-row ${selected?.document.id === item.document.id ? "is-selected" : ""}`}
-                  onClick={() => {
-                    setSelected(item);
-                    setTab("task");
-                  }}
-                  aria-label={`Открыть поручение: ${shortFilename(item.document.filename)}`}
-                >
-                  <div className="legal-row-top">
-                    <span
-                      className={`legal-priority legal-priority-${item.task?.priority || "normal"}`}
-                    >
-                      {item.task
-                        ? options?.priorities[item.task.priority] ||
-                          item.task.priority
-                        : "Без поручения"}
-                    </span>
-                    <span className="legal-muted">
-                      {item.task
-                        ? options?.statuses[item.task.status]
-                        : typeLabel(item.document.document_type)}
-                    </span>
-                  </div>
-                  <strong>
-                    {item.task?.title || shortFilename(item.document.filename)}
-                  </strong>
-                  <span className="legal-row-case">
-                    {firstValue(item, ["дело_номер", "IdDeloNo"]) ||
-                      "Номер дела не установлен"}
-                    {firstValue(item, ["фио", "DbtrName"])
-                      ? ` · ${firstValue(item, ["фио", "DbtrName"])}`
-                      : ""}
-                  </span>
-                  {item.task?.title && (
-                    <small>{shortFilename(item.document.filename)}</small>
-                  )}
-                  <div className="legal-row-bottom">
-                    <span>
-                      {item.task?.assignee || "Ответственный не назначен"}
-                    </span>
-                    {item.task?.due_at && (
-                      <span className={overdue(item) ? "legal-overdue" : ""}>
-                        <CalendarClock size={13} />
-                        {legalDate(item.task.due_at)}
-                        {overdue(item) ? " · просрочено" : ""}
-                      </span>
-                    )}
-                  </div>
-                  {!!item.task?.checklist.length && (
-                    <div className="legal-progress">
-                      <span
-                        style={{
-                          width: `${(100 * item.task.checklist.filter((c) => c.done).length) / item.task.checklist.length}%`,
-                        }}
+                <div key={item.document.id} className="legal-selectable-row">
+                  {canBulk && (
+                    <label className="legal-row-select">
+                      <input
+                        type="checkbox"
+                        aria-label={`Выбрать документ: ${shortFilename(item.document.filename)}`}
+                        checked={!!checked[item.document.id]}
+                        disabled={item.task?.status === "completed"}
+                        onChange={() => toggle(item)}
                       />
-                      <small>
-                        {item.task.checklist.filter((c) => c.done).length}/
-                        {item.task.checklist.length} проверок
-                      </small>
-                    </div>
+                    </label>
                   )}
-                  {!!item.task?.tags.length && (
-                    <div className="legal-tags">
-                      {item.task.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
+                  <button
+                    className={`legal-queue-row ${selected?.document.id === item.document.id ? "is-selected" : ""}`}
+                    onClick={() => {
+                      setSelected(item);
+                      setTab("task");
+                    }}
+                    aria-label={`Открыть поручение: ${shortFilename(item.document.filename)}`}
+                  >
+                    <div className="legal-row-top">
+                      <span
+                        className={`legal-priority legal-priority-${item.task?.priority || "normal"}`}
+                      >
+                        {item.task
+                          ? options?.priorities[item.task.priority] ||
+                            item.task.priority
+                          : "Без поручения"}
+                      </span>
+                      <span className="legal-muted">
+                        {item.task
+                          ? options?.statuses[item.task.status]
+                          : typeLabel(item.document.document_type)}
+                      </span>
                     </div>
-                  )}
-                </button>
+                    <strong>
+                      {item.task?.title ||
+                        shortFilename(item.document.filename)}
+                    </strong>
+                    <span className="legal-row-case">
+                      {firstValue(item, ["дело_номер", "IdDeloNo"]) ||
+                        "Номер дела не установлен"}
+                      {firstValue(item, ["фио", "DbtrName"])
+                        ? ` · ${firstValue(item, ["фио", "DbtrName"])}`
+                        : ""}
+                    </span>
+                    {item.task?.title && (
+                      <small>{shortFilename(item.document.filename)}</small>
+                    )}
+                    <div className="legal-row-bottom">
+                      <span>
+                        {item.task?.assignee || "Ответственный не назначен"}
+                      </span>
+                      {item.task?.due_at && (
+                        <span className={overdue(item) ? "legal-overdue" : ""}>
+                          <CalendarClock size={13} />
+                          {legalDate(item.task.due_at)}
+                          {overdue(item) ? " · просрочено" : ""}
+                        </span>
+                      )}
+                    </div>
+                    {!!item.task?.checklist.length && (
+                      <div className="legal-progress">
+                        <span
+                          style={{
+                            width: `${(100 * item.task.checklist.filter((c) => c.done).length) / item.task.checklist.length}%`,
+                          }}
+                        />
+                        <small>
+                          {item.task.checklist.filter((c) => c.done).length}/
+                          {item.task.checklist.length} проверок
+                        </small>
+                      </div>
+                    )}
+                    {!!item.task?.tags.length && (
+                      <div className="legal-tags">
+                        {item.task.tags.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </button>
+                </div>
               ))}
             </div>
           )}

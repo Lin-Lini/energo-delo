@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "selected": 4,
+  "applied": 4,
+  "csv_rows": 4,
+  "csv_sha256": "d9808e83968169ce6e58326169cf5b10d7f8957f4a72120abff82a9d74674d6f",
+  "calculated_deadline_unchanged": true,
+  "same_result_reopened": true,
+  "saved_views": [
+    "Срочные поручения",
+    "Ожидают ответа"
+  ],
+  "restored_priority": "urgent",
+  "mobile_viewport": 390,
+  "body_scroll_width": 390
+}

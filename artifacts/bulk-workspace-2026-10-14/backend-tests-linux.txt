@@ -1,0 +1,13 @@
+Downloading pygments (1.2MiB)
+Downloading ruff (9.5MiB)
+ Downloading pygments
+ Downloading ruff
+Prepared 5 packages in 1.68s
+Installed 5 packages in 14ms
+ + iniconfig==2.3.0
+ + pluggy==1.6.0
+ + pygments==2.21.0
+ + pytest==9.1.1
+ + ruff==0.16.10
+....................................................................     [100%]
+68 passed in 7.62s

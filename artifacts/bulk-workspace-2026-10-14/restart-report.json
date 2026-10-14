@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "tasks_preserved": 5,
+  "originals_verified_by_sha256": 5,
+  "operation_result_preserved": true,
+  "retry_after_restart_did_not_repeat_changes": true
+}

@@ -49,6 +49,7 @@ const AUDIT_ACTIONS: Record<string, string> = {
   review: "Проверено сотрудником",
   edit: "Исправлены значения полей",
   processed: "Обработка завершена",
+  task_bulk_applied: "Пакетное изменение поручения",
 };
 
 const isMissing = (field: Field) => field.value === null || field.value === "";
