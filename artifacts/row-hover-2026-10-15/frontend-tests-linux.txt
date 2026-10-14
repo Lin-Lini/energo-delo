@@ -1,0 +1,42 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 /ui
+
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 2861ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  571ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  611ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  818ms
+   ✓ не теряет набранный пункт проверки при сохранении формы  385ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 3706ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  884ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  969ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  1029ms
+   ✓ ignores an older calculation response after the receipt changes  534ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 695ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  424ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 598ms
+ ✓ src/App.test.tsx (5 tests) 1962ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  822ms
+   ✓ требует явного отказа от правок при закрытии карточки  660ms
+ ✓ src/RegistryView.test.tsx (7 tests) 597ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 638ms
+ ✓ src/CopilotView.test.tsx (3 tests) 901ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  309ms
+   ✓ CopilotView > отправляет вопрос по Enter  337ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 485ms
+   ✓ saves multiple named filters and restores each without selecting documents  309ms
+ ✓ src/Navigation.test.tsx (7 tests) 181ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 325ms
+ ✓ src/appearance.test.tsx (3 tests) 249ms
+ ✓ src/MailView.test.tsx (4 tests) 243ms
+ ✓ src/ui.test.tsx (6 tests) 137ms
+ ✓ src/Pagination.test.tsx (5 tests) 160ms
+ ✓ src/QualityView.test.tsx (2 tests) 202ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  23:42:42
+   Duration  13.11s (transform 626ms, setup 1.53s, collect 2.12s, tests 13.94s, environment 5.49s, prepare 896ms)
