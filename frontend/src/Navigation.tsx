@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import BrandMark from "./BrandMark";
 import {
   Activity,
   LayoutList,
@@ -100,6 +100,7 @@ export function Sidebar({
         onClick={() => onNavigate("legal")}
         aria-label="ЭнергоДело — на главную"
       >
+        <BrandMark />
         <span className="brand-text">
           <strong>ЭнергоДело</strong>
           <small>Судебные документы</small>
@@ -107,33 +108,24 @@ export function Sidebar({
       </button>
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
-        {NAV_ITEMS.map(({ page, label, shortLabel, icon: Icon }, index) => (
-          <Fragment key={page}>
-            {(page === "legal" || page === "quality") && (
-              <span className="sidebar-group-label">
-                {page === "legal" ? "Рабочее пространство" : "Сервис"}
-              </span>
+        {NAV_ITEMS.map(({ page, label, shortLabel, icon: Icon }) => (
+          <button
+            key={page}
+            className="sidebar-link"
+            aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
+            aria-current={view === page ? "page" : undefined}
+            title={label}
+            onClick={() => onNavigate(page)}
+          >
+            <span className="sidebar-link-icon">
+              <Icon size={19} strokeWidth={1.8} />
+              {alerts[page] && <i className="alert-dot" />}
+            </span>
+            <span className="sidebar-link-label">{shortLabel}</span>
+            {!!counters[page] && (
+              <span className="sidebar-counter">{counters[page]}</span>
             )}
-            <button
-              className="sidebar-link"
-              aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
-              aria-current={view === page ? "page" : undefined}
-              title={label}
-              onClick={() => onNavigate(page)}
-            >
-              <span className="sidebar-link-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="sidebar-link-icon">
-                <Icon size={19} strokeWidth={1.8} />
-                {alerts[page] && <i className="alert-dot" />}
-              </span>
-              <span className="sidebar-link-label">{shortLabel}</span>
-              {!!counters[page] && (
-                <span className="sidebar-counter">{counters[page]}</span>
-              )}
-            </button>
-          </Fragment>
+          </button>
         ))}
       </nav>
 
@@ -152,6 +144,7 @@ export function MobileHeader({ status }: { status: ServiceStatus }) {
   return (
     <header className="mobile-header">
       <span className="brand">
+        <BrandMark />
         <span className="brand-text">
           <strong>ЭнергоДело</strong>
         </span>

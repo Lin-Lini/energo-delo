@@ -78,7 +78,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Рабочий журнал" }),
+      screen.getByRole("heading", { level: 1, name: "Работа с документами" }),
     ).toBeVisible();
     expect(
       await screen.findByRole("button", {

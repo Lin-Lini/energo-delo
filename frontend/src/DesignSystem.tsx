@@ -8,10 +8,13 @@ import {
   Search,
   X,
 } from "lucide-react";
+import QueueLens from "./QueueLens";
+import BrandMark from "./BrandMark";
+import DocumentStamp from "./DocumentStamp";
 import AppearanceSettings from "./AppearanceSettings";
 import { applyAppearance, readAppearance, useAppearance } from "./appearance";
 import { PageHeader, StatusBadge } from "./ui";
-import "@fontsource-variable/golos-text";
+import "@fontsource-variable/onest";
 import "./styles/index.css";
 import "./styles/specimen.css";
 
@@ -27,6 +30,7 @@ function DesignSystem() {
     <div className="specimen">
       <nav className="specimen-top" aria-label="Навигация дизайн-системы">
         <a className="brand" href="/">
+          <BrandMark />
           <span className="brand-text">
             <strong>ЭнергоДело</strong>
             <small>Маршрут · Компоненты сервиса</small>
@@ -53,8 +57,13 @@ function DesignSystem() {
         <section className="specimen-section" aria-labelledby="sources-heading">
           <div className="specimen-label">
             <span>И</span>
-            <h2 id="sources-heading">Откуда взяты решения</h2>
+            <h2 id="sources-heading">Система и ориентиры</h2>
           </div>
+          <p>
+            Собственные визуальные компоненты ЭнергоДела: знак, документ,
+            очередь, маршрут поручения. Внешние системы использованы для
+            проверки поведения и доступности.
+          </p>
           <div className="specimen-source-links">
             <a href="https://designsystem.digital.gov/components/table/">
               USWDS · табличный журнал ↗
@@ -94,6 +103,33 @@ function DesignSystem() {
             ))}
           </div>
         </section>
+        <section
+          className="specimen-section"
+          aria-labelledby="queue-components-heading"
+        >
+          <div className="specimen-label">
+            <span>К</span>
+            <h2 id="queue-components-heading">Компоненты рабочей очереди</h2>
+          </div>
+          <p className="specimen-component-note">
+            Учебные числа. Здесь работает тот же QueueLens, что в сервисе;
+            нажатие меняет сообщение примера.
+          </p>
+          <QueueLens
+            items={[
+              { label: "Всего документов", value: 12 },
+              { label: "Без поручения", value: 3 },
+              { label: "Просрочено", value: 1, danger: true },
+              { label: "Ожидают ответа", value: 2 },
+            ].map((item) => ({
+              ...item,
+              action: () => setMessage(`Учебный отбор: ${item.label}`),
+            }))}
+          />
+          <div className="specimen-feedback" role="status">
+            {message || "Выберите срез очереди выше"}
+          </div>
+        </section>
         <section className="specimen-section" aria-labelledby="type-heading">
           <div className="specimen-label">
             <span>02</span>
@@ -101,13 +137,13 @@ function DesignSystem() {
           </div>
           <div className="specimen-type">
             <div>
-              <small>Golos Text · заголовки</small>
+              <small>Onest · заголовки</small>
               <p className="specimen-headline">
                 Проверить. Сохранить. Продолжить.
               </p>
             </div>
             <div>
-              <small>Golos Text · рабочий текст</small>
+              <small>Onest · рабочий текст</small>
               <p>
                 Проверьте реквизиты, сверьте документ с источником и назначьте
                 следующий шаг.
@@ -259,16 +295,60 @@ function DesignSystem() {
             <h2 id="brand-heading">Знак и подпись</h2>
           </div>
           <div className="specimen-brand">
+            <BrandMark size={64} />
             <span className="brand-text">
               <strong>ЭнергоДело</strong>
               <small>Судебные документы</small>
             </span>
             <p>
-              Название — основной опознавательный элемент сервиса. Без
-              буквенного квадрата и отдельной пиктограммы.
+              Две встречные формы и диагональный просвет. Знак работает без
+              подложки; геометрия одинакова в шапке и во вкладке браузера.
             </p>
           </div>
         </section>
+        <section className="specimen-section" aria-label="Проверка знака">
+          <h2>Один силуэт в разных размерах</h2>
+          <div className="brand-proof">
+            {[16, 24, 32, 48, 64].map((size) => (
+              <div key={size}>
+                <BrandMark size={size} />
+                <small>{size} px</small>
+              </div>
+            ))}
+            <div className="brand-proof-dark">
+              <BrandMark size={48} />
+              <small>Тёмный фон</small>
+            </div>
+            <div>
+              <BrandMark size={48} monochrome />
+              <small>Один цвет</small>
+            </div>
+          </div>
+          <a
+            className="legal-text-button"
+            href="/favicon.svg"
+            download="energo-delo.svg"
+          >
+            Скачать SVG знака ↗
+          </a>
+          <div className="document-stamp-proof">
+            {[
+              "court_order",
+              "execution_writ",
+              "fssp",
+              "legal_act",
+              "unknown",
+            ].map((type) => (
+              <DocumentStamp type={type} key={type} />
+            ))}
+          </div>
+        </section>
+        <p className="specimen-component-note">
+          Шрифт Onest · SIL Open Font License 1.1 ·{" "}
+          <a href="/licenses/onest-OFL.txt">текст лицензии</a>. Знак и
+          визуальные компоненты созданы в этом репозитории. Radix управляет
+          фокусом диалогов и вкладок.
+        </p>
         <AppearanceSettings value={appearance} onChange={changeAppearance} />
       </main>
       <footer className="specimen-footer">

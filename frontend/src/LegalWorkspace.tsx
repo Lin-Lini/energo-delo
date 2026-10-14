@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Search,
   X,
-  ArrowRight,
   Plus,
   ArrowLeft,
 } from "lucide-react";
@@ -24,6 +23,8 @@ import {
   typeLabel,
   useDebouncedValue,
 } from "./ui";
+import QueueLens from "./QueueLens";
+import CaseIdentity from "./CaseIdentity";
 import LegalJournalRow from "./LegalJournalRow";
 import Pagination from "./Pagination";
 import LegalTaskEditor from "./LegalTaskEditor";
@@ -286,7 +287,7 @@ export default function LegalWorkspace({
     if (next !== tab) guard(() => setTab(next));
   }
   return (
-    <>
+    <div className={`workboard ${selected ? "is-document-open" : ""}`}>
       {selected && (
         <button className="journey-back" onClick={leaveDocument}>
           <ArrowLeft size={16} />
@@ -297,13 +298,13 @@ export default function LegalWorkspace({
         title={
           selected
             ? selected.task?.title || "Новое поручение"
-            : "Рабочий журнал"
+            : "Работа с документами"
         }
-        section={{ index: "01", label: "Юридическая работа" }}
+        section={{ index: "01", label: "Юридическая служба" }}
         description={
           selected
             ? `${typeLabel(selected.document.document_type)} · ${shortFilename(selected.document.filename)}`
-            : "Выберите дело в журнале → сверьте документ → сохраните результат"
+            : "Проверяйте реквизиты, назначайте работу и контролируйте сроки."
         }
         actions={
           selected ? (
@@ -342,8 +343,8 @@ export default function LegalWorkspace({
         }
       />
       <div hidden={!!selected} className="journey-list-tools">
-        <div className="journey-overview">
-          {[
+        <QueueLens
+          items={[
             {
               label: "Всего документов",
               value: summary?.total,
@@ -377,20 +378,8 @@ export default function LegalWorkspace({
                 setPage(1);
               },
             },
-          ].map((stat) => (
-            <button
-              key={stat.label}
-              className={`journey-overview-action ${stat.danger && stat.value ? "legal-stat-danger" : ""}`}
-              onClick={stat.action}
-            >
-              <span>{stat.label}</span>
-              <strong>{stat.value ?? "—"}</strong>
-              <span className="journey-overview-verb">
-                Показать <ArrowRight size={12} />
-              </span>
-            </button>
-          ))}
-        </div>
+          ]}
+        />
         <section className="legal-filters" aria-label="Фильтры рабочей очереди">
           <div className="legal-filter-top">
             <label className="legal-search">
@@ -847,6 +836,7 @@ export default function LegalWorkspace({
             ref={detailRef}
             tabIndex={-1}
           >
+            <CaseIdentity item={selected} />
             <nav
               className="journey-section-nav"
               aria-label="Разделы работы по документу"
@@ -1040,6 +1030,6 @@ export default function LegalWorkspace({
           </section>
         )}
       </div>
-    </>
+    </div>
   );
 }

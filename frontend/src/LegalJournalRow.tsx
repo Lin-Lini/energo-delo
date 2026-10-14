@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarClock } from "lucide-react";
 import type { QueueItem, WorkspaceOptions } from "./legalTypes";
+import DocumentStamp from "./DocumentStamp";
 import { legalDate } from "./legalDates";
 import { shortFilename, typeLabel } from "./ui";
 
@@ -43,16 +44,20 @@ export default function LegalJournalRow({
         </td>
       )}
       <th scope="row" data-label="Документ и дело" className="journal-document">
-        <span className="journal-case">
-          {value(["дело_номер", "IdDeloNo"]) || "Номер дела не установлен"}
-        </span>
-        <strong>
-          {value(["фио", "DbtrName"]) || shortFilename(item.document.filename)}
-        </strong>
-        <small>
-          {typeLabel(item.document.document_type)} ·{" "}
-          {shortFilename(item.document.filename)}
-        </small>
+        <DocumentStamp type={item.document.document_type} />
+        <div className="journal-document-text">
+          <span className="journal-case">
+            {value(["дело_номер", "IdDeloNo"]) || "Номер дела не установлен"}
+          </span>
+          <strong>
+            {value(["фио", "DbtrName"]) ||
+              shortFilename(item.document.filename)}
+          </strong>
+          <small>
+            {typeLabel(item.document.document_type)} ·{" "}
+            {shortFilename(item.document.filename)}
+          </small>
+        </div>
       </th>
       <td data-label="Поручение" className="journal-task">
         <strong>
