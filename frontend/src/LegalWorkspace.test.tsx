@@ -276,9 +276,7 @@ describe("Рабочая очередь юриста", () => {
       screen.getByLabelText("Новый пункт проверки"),
       "Запросить оригинал",
     );
-    await userEvent.click(
-      screen.getByRole("button", { name: "Добавить" }),
-    );
+    await userEvent.click(screen.getByRole("button", { name: "Добавить" }));
     await userEvent.click(
       screen.getByRole("button", { name: "Создать поручение" }),
     );
@@ -341,4 +339,67 @@ describe("Рабочая очередь юриста", () => {
       relation: "same_case",
     });
   });
+});
+
+it("сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении", async () => {
+  const second: QueueItem = {
+    document: { ...item.document, id: "doc-2", filename: "Второй.pdf" },
+    task: { ...task, id: "task-2", document_id: "doc-2", revision: 7 },
+  };
+  let revision = task.revision;
+  const api = mockApi({
+    "GET /legal-workspace/options": options,
+    "GET /legal-workspace": ({ url }: { url: URL }) => ({
+      ...queue,
+      total: 21,
+      page: Number(url.searchParams.get("page") || 1),
+      items:
+        url.searchParams.get("page") === "2"
+          ? [second]
+          : [{ ...item, task: { ...task, revision } }],
+    }),
+    "POST /legal-bulk/preview": {
+      id: "batch",
+      expires_at: "2026-10-14T12:00:00Z",
+      ready: 0,
+      entries: [],
+    },
+  });
+  const user = userEvent.setup();
+  const props = {
+    lastUpdate: 0,
+    initialDocumentId: null,
+    onOpen: vi.fn(),
+    notify: vi.fn(),
+  };
+  const view = render(<LegalWorkspace {...props} />);
+  await user.click(
+    await screen.findByRole("checkbox", {
+      name: "Выбрать документ: Приказ.pdf",
+    }),
+  );
+  await user.click(screen.getByRole("button", { name: "Следующая страница" }));
+  await user.click(
+    await screen.findByRole("checkbox", {
+      name: "Выбрать документ: Второй.pdf",
+    }),
+  );
+  revision += 1;
+  view.rerender(<LegalWorkspace {...props} lastUpdate={1} />);
+  await user.click(screen.getByRole("button", { name: "Пакетное действие" }));
+  const dialog = within(
+    await screen.findByRole("dialog", { name: "Пакетная работа" }),
+  );
+  await user.selectOptions(dialog.getByLabelText("Приоритет в пакете"), "high");
+  await user.click(dialog.getByRole("button", { name: "Показать изменения" }));
+  await waitFor(() =>
+    expect(callsTo(api, "/legal-bulk/preview")).toHaveLength(1),
+  );
+  expect(
+    JSON.parse(String(callsTo(api, "/legal-bulk/preview")[0].init?.body))
+      .selections,
+  ).toEqual([
+    { document_id: "doc-1", task_id: task.id, revision: task.revision },
+    { document_id: "doc-2", task_id: "task-2", revision: 7 },
+  ]);
 });
