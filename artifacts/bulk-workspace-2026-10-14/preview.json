@@ -1,0 +1,108 @@
+{
+  "id": "6d0e740d28d54a33aef58a37f2ba26d3",
+  "expires_at": "2026-10-14T21:04:38.386497+00:00",
+  "entries": [
+    {
+      "document_id": "1dd0f14d35de43b583f3005806728ddd",
+      "filename": "workspace-legal-act.pdf",
+      "status": "ready",
+      "action": "update",
+      "changes": {
+        "assignee": {
+          "before": "Борис",
+          "after": "Анна"
+        },
+        "tags": {
+          "before": [],
+          "after": [
+            "Учебный пакет"
+          ]
+        },
+        "due_at": {
+          "before": "2026-10-15T15:00:00+03:00",
+          "after": "2026-10-22T16:00:00+03:00"
+        },
+        "due_note": {
+          "before": "",
+          "after": "Учебный внутренний контроль"
+        }
+      },
+      "message": "Готово к применению"
+    },
+    {
+      "document_id": "2727b01708cd4d49a7265db589334899",
+      "filename": "deadline-demo-order.pdf",
+      "status": "blocked",
+      "action": null,
+      "changes": {},
+      "message": "Процессуальный срок защищён. Его исходное событие меняется в карточке."
+    },
+    {
+      "document_id": "12acb19d932a422cb361b7b293bd383a",
+      "filename": "workspace-order-b.pdf",
+      "status": "ready",
+      "action": "update",
+      "changes": {
+        "priority": {
+          "before": "normal",
+          "after": "high"
+        },
+        "tags": {
+          "before": [],
+          "after": [
+            "Учебный пакет"
+          ]
+        },
+        "due_at": {
+          "before": "2026-10-18T16:00:00+03:00",
+          "after": "2026-10-22T16:00:00+03:00"
+        },
+        "due_note": {
+          "before": "",
+          "after": "Учебный внутренний контроль"
+        }
+      },
+      "message": "Готово к применению"
+    },
+    {
+      "document_id": "3983a396521d41deb4a8dc9d60eaaaea",
+      "filename": "bulk-demo-order.pdf",
+      "status": "ready",
+      "action": "create",
+      "changes": {
+        "assignee": {
+          "before": null,
+          "after": "Анна"
+        },
+        "due_at": {
+          "before": null,
+          "after": "2026-10-22T16:00:00+03:00"
+        },
+        "title": {
+          "before": null,
+          "after": "Пакетная проверка комплекта документов"
+        },
+        "kind": {
+          "before": null,
+          "after": "review"
+        },
+        "priority": {
+          "before": null,
+          "after": "high"
+        },
+        "tags": {
+          "before": null,
+          "after": [
+            "Учебный пакет"
+          ]
+        },
+        "due_note": {
+          "before": null,
+          "after": "Учебный внутренний контроль"
+        }
+      },
+      "message": "Готово к применению"
+    }
+  ],
+  "ready": 3
+}

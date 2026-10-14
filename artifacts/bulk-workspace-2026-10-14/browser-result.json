@@ -1,0 +1,100 @@
+{
+  "id": "178cdd7ca0f94be2bfa0929c1994efd0",
+  "completed_at": "2026-10-14T20:50:09.613006+00:00",
+  "entries": [
+    {
+      "document_id": "3983a396521d41deb4a8dc9d60eaaaea",
+      "filename": "bulk-demo-order.pdf",
+      "status": "applied",
+      "action": "update",
+      "changes": {
+        "priority": {
+          "before": "high",
+          "after": "urgent"
+        },
+        "tags": {
+          "before": [
+            "Учебный пакет"
+          ],
+          "after": [
+            "Учебный пакет",
+            "Пакетная проверка"
+          ]
+        }
+      },
+      "message": "Применено",
+      "task_id": "3ba6137145c84856922e4c83ccb019a7",
+      "revision": 1
+    },
+    {
+      "document_id": "1dd0f14d35de43b583f3005806728ddd",
+      "filename": "workspace-legal-act.pdf",
+      "status": "applied",
+      "action": "update",
+      "changes": {
+        "priority": {
+          "before": "high",
+          "after": "urgent"
+        },
+        "tags": {
+          "before": [
+            "Учебный пакет"
+          ],
+          "after": [
+            "Учебный пакет",
+            "Пакетная проверка"
+          ]
+        }
+      },
+      "message": "Применено",
+      "task_id": "54f15aa1560e4061a1e02f00bc45a830",
+      "revision": 2
+    },
+    {
+      "document_id": "2727b01708cd4d49a7265db589334899",
+      "filename": "deadline-demo-order.pdf",
+      "status": "applied",
+      "action": "update",
+      "changes": {
+        "priority": {
+          "before": "high",
+          "after": "urgent"
+        },
+        "tags": {
+          "before": [
+            "Проверка сроков"
+          ],
+          "after": [
+            "Проверка сроков",
+            "Пакетная проверка"
+          ]
+        }
+      },
+      "message": "Применено",
+      "task_id": "9116e5b3bf9b4486b7ec45d06f62df49",
+      "revision": 3
+    },
+    {
+      "document_id": "12acb19d932a422cb361b7b293bd383a",
+      "filename": "workspace-order-b.pdf",
+      "status": "applied",
+      "action": "update",
+      "changes": {
+        "priority": {
+          "before": "normal",
+          "after": "urgent"
+        },
+        "tags": {
+          "before": [],
+          "after": [
+            "Пакетная проверка"
+          ]
+        }
+      },
+      "message": "Применено",
+      "task_id": "ab100b083941400c86fa20350ff29e6b",
+      "revision": 3
+    }
+  ],
+  "applied": 4
+}

@@ -1,0 +1,17 @@
+
+> energodelo-web@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 1599 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                   0.93 kB │ gzip:   0.52 kB
+dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2   17.51 kB
+dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2      19.18 kB
+dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2       22.03 kB
+dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2          37.92 kB
+dist/assets/index-ZOslD71B.css                                   62.24 kB │ gzip:  11.51 kB
+dist/assets/index-DrvijnuE.js                                   368.86 kB │ gzip: 108.16 kB
+✓ built in 1.02s
