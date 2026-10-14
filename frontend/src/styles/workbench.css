@@ -481,8 +481,11 @@
   color: var(--text-3);
 }
 .journal-table {
-  width: 100%;
-  border-collapse: collapse;
+  --journal-gutter: 12px;
+  width: calc(100% + 2 * var(--journal-gutter));
+  margin-inline: calc(-1 * var(--journal-gutter));
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
 }
 .journal-table th,
@@ -502,10 +505,10 @@
 }
 .journal-table th:first-child,
 .journal-table td:first-child {
-  padding-left: 0;
+  padding-left: var(--journal-gutter);
 }
 .journal-table .journal-select {
-  width: 30px;
+  width: 42px;
   padding-right: 6px;
 }
 .journal-table thead th:nth-last-child(4) {
@@ -515,7 +518,7 @@
   width: 28%;
 }
 .journal-table thead th:last-child {
-  width: 118px;
+  width: 130px;
 }
 .journal-table .journal-document {
   font-weight: 400;
@@ -618,7 +621,7 @@
   margin-top: 6px;
 }
 .journal-table .journal-action {
-  padding-right: 0;
+  padding-right: var(--journal-gutter);
   text-align: right;
 }
 .journal-action .button {
@@ -628,12 +631,19 @@
   font-size: 12px;
   background: var(--surface-2);
 }
-.journal-row {
+/* Боковые поля входят в фон строки, а не в её кликабельные элементы.
+   Ячейки сохраняют семантику таблицы и выравнивание с заголовками. */
+.journal-row > * {
   transition: background-color 0.15s;
 }
-.journal-row:hover,
-.journal-row:has(input:checked) {
+.journal-row:where(:hover, :focus-within, :has(input:checked)) > * {
   background: var(--surface-2);
+}
+.journal-row > :first-child {
+  border-radius: 12px 0 0 12px;
+}
+.journal-row > :last-child {
+  border-radius: 0 12px 12px 0;
 }
 .journey-back {
   display: flex;
@@ -1071,7 +1081,7 @@
     padding-right: 8px;
   }
   .journal-table thead th:last-child {
-    width: 105px;
+    width: 117px;
   }
   .journal-document .document-stamp {
     display: none;
@@ -1268,13 +1278,21 @@
     overflow: hidden;
     white-space: nowrap;
   }
+  .journal-table {
+    --journal-gutter: 8px;
+  }
   .journal-row {
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 12px;
-    padding: 20px 0;
+    padding: 20px var(--journal-gutter);
     border-top: 1px solid var(--border);
+    border-radius: 12px;
+    transition: background-color 0.15s;
+  }
+  .journal-row:where(:hover, :focus-within, :has(input:checked)) {
+    background: var(--surface-2);
   }
   .journal-table .journal-row > th,
   .journal-table .journal-row > td {
@@ -1282,11 +1300,13 @@
     display: block;
     padding: 0;
     width: auto;
+    background: transparent;
+    border-radius: 0;
   }
   .journal-table .journal-row > .journal-select {
     position: absolute;
     top: 22px;
-    left: 0;
+    left: var(--journal-gutter);
     width: 18px;
   }
   .journal-table .journal-row > .journal-document {
