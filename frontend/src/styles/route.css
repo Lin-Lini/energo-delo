@@ -897,3 +897,17 @@
 .journey-record-status {
   color: var(--primary-text);
 }
+
+:root[data-theme="dark"] {
+  --primary-fill: #d9ef6b;
+  --primary-fill-hover: #c7e352;
+  --on-primary: #252d28;
+}
+@media (min-width: 768px) {
+  .sidebar .service-status-text {
+    display: block;
+  }
+  .sidebar-counter {
+    display: inline-flex;
+  }
+}
