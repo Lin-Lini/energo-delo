@@ -8,7 +8,6 @@ import {
   Search,
   X,
 } from "lucide-react";
-import BrandMark from "./BrandMark";
 import AppearanceSettings from "./AppearanceSettings";
 import { applyAppearance, readAppearance, useAppearance } from "./appearance";
 import { PageHeader, StatusBadge } from "./ui";
@@ -28,7 +27,6 @@ function DesignSystem() {
     <div className="specimen">
       <nav className="specimen-top" aria-label="Навигация дизайн-системы">
         <a className="brand" href="/">
-          <BrandMark />
           <span className="brand-text">
             <strong>ЭнергоДело</strong>
             <small>Маршрут · Компоненты сервиса</small>
@@ -261,14 +259,13 @@ function DesignSystem() {
             <h2 id="brand-heading">Знак и подпись</h2>
           </div>
           <div className="specimen-brand">
-            <BrandMark />
             <span className="brand-text">
               <strong>ЭнергоДело</strong>
               <small>Судебные документы</small>
             </span>
             <p>
-              Буквенный знак «э/д» на компактной лаймовой подложке. Во вкладке
-              браузера — его упрощённое начертание.
+              Название — основной опознавательный элемент сервиса. Без
+              буквенного квадрата и отдельной пиктограммы.
             </p>
           </div>
         </section>

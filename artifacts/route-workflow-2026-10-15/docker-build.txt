@@ -49,10 +49,10 @@
 #13 DONE 0.1s
 
 #14 [frontend 6/6] RUN npm run build
-#14 0.390 
+#14 0.390
 #14 0.390 > energodelo-web@1.0.0 build
 #14 0.390 > tsc -b && vite build
-#14 0.390 
+#14 0.390
 #14 7.596 vite v6.4.3 building for production...
 #14 7.692 transforming...
 #14 13.59 ✓ 1689 modules transformed.

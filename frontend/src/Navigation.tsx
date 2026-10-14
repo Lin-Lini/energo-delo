@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Overview, PageName } from "./types";
-import BrandMark from "./BrandMark";
 
 type NavItem = {
   page: PageName;
@@ -101,7 +100,6 @@ export function Sidebar({
         onClick={() => onNavigate("legal")}
         aria-label="ЭнергоДело — на главную"
       >
-        <BrandMark />
         <span className="brand-text">
           <strong>ЭнергоДело</strong>
           <small>Судебные документы</small>
@@ -154,7 +152,6 @@ export function MobileHeader({ status }: { status: ServiceStatus }) {
   return (
     <header className="mobile-header">
       <span className="brand">
-        <BrandMark />
         <span className="brand-text">
           <strong>ЭнергоДело</strong>
         </span>
