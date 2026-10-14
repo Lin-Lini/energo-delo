@@ -190,6 +190,7 @@ export default function CopilotView({
     <>
       <PageHeader
         title="Помощник"
+        section={{ index: "03", label: "Анализ материалов" }}
         description="Вопросы по выбранным документам: ответы со ссылками на страницы"
       />
       <section className="copilot">

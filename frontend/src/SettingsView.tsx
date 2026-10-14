@@ -62,6 +62,7 @@ export default function SettingsView({
     <>
       <PageHeader
         title="Настройки"
+        section={{ index: "06", label: "Параметры сервиса" }}
         description="Оформление под вас, подключение модели и параметры обработки"
       />
       {error && (

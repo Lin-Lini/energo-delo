@@ -187,6 +187,7 @@ export default function RegistryView({
     <>
       <PageHeader
         title="Реестр документов"
+        section={{ index: "02", label: "Документы" }}
         description="Загрузка, проверка и выгрузка судебных документов"
         actions={
           <>

@@ -5,11 +5,11 @@ import {
   Mail,
   MessageSquare,
   Settings2,
-  Zap,
   ClipboardList,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Overview, PageName } from "./types";
+import BrandMark from "./BrandMark";
 
 type NavItem = {
   page: PageName;
@@ -87,14 +87,6 @@ type NavProps = {
   alerts: Partial<Record<PageName, boolean>>;
 };
 
-function BrandMark() {
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      <Zap size={18} strokeWidth={2} fill="currentColor" />
-    </span>
-  );
-}
-
 export function Sidebar({
   view,
   onNavigate,
@@ -117,7 +109,7 @@ export function Sidebar({
       </button>
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
-        {NAV_ITEMS.map(({ page, label, icon: Icon }) => (
+        {NAV_ITEMS.map(({ page, label, icon: Icon }, index) => (
           <Fragment key={page}>
             {(page === "legal" || page === "quality") && (
               <span className="sidebar-group-label">
@@ -131,6 +123,9 @@ export function Sidebar({
               title={label}
               onClick={() => onNavigate(page)}
             >
+              <span className="sidebar-link-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <span className="sidebar-link-icon">
                 <Icon size={19} strokeWidth={1.8} />
                 {alerts[page] && <i className="alert-dot" />}
