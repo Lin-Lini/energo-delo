@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.access import AccessControl
+from app.bulk_work import bulk_router
 from app.config import ROOT, Settings, settings
 from app.copilot import CopilotError, CopilotRequest, CopilotService
 from app.deadlines import deadline_router
@@ -82,6 +83,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     app = FastAPI(title="ЭнергоДело", version="0.1.0", lifespan=lifespan)
     app.include_router(app_work_router)
     app.include_router(deadline_router())
+    app.include_router(bulk_router(work))
     app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
     app.state.store, app.state.mail = store, mail
     app.state.copilot = copilot

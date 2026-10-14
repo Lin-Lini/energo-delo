@@ -2,6 +2,7 @@
 
 import json
 import uuid
+from contextlib import nullcontext
 from datetime import datetime
 from typing import Literal
 
@@ -157,15 +158,16 @@ class WorkService:
         if name and self.assignees is not None and name not in self.assignees:
             raise HTTPException(422, "Выберите зарегистрированного юриста или администратора")
 
-    def create(self, payload, actor, role="admin"):
+    def create(self, payload, actor, role="admin", *, transaction=None):
         self.valid_assignee(payload.assignee)
         if role == "operator" and any(item.done for item in payload.checklist):
             raise HTTPException(403, "Оператор создаёт список проверки без отметок о выполнении")
         row = self.document(payload.document_id)
         if not row["result"]:
             raise HTTPException(409, "Дождитесь обработки документа")
-        with self.store.connect() as db:
-            db.execute("BEGIN IMMEDIATE")
+        with nullcontext(transaction) if transaction is not None else self.store.connect() as db:
+            if transaction is None:
+                db.execute("BEGIN IMMEDIATE")
             existing = db.execute(
                 "SELECT * FROM legal_tasks WHERE document_id=?", (payload.document_id,)
             ).fetchone()
@@ -220,7 +222,7 @@ class WorkService:
             )
             return self.task_row(db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone())
 
-    def update(self, task_id, payload, actor, role):
+    def update(self, task_id, payload, actor, role, *, transaction=None):
         changes = payload.model_dump(mode="json", exclude_unset=True)
         changes.pop("revision")
         if role == "operator" and set(changes) - {
@@ -234,8 +236,9 @@ class WorkService:
             "tags",
         }:
             raise HTTPException(403, "Оператор может менять параметры поручения, ответственного и срок")
-        with self.store.connect() as db:
-            db.execute("BEGIN IMMEDIATE")
+        with nullcontext(transaction) if transaction is not None else self.store.connect() as db:
+            if transaction is None:
+                db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT * FROM legal_tasks WHERE id=?", (task_id,)).fetchone()
             if not row:
                 raise HTTPException(404, "Задание не найдено")
