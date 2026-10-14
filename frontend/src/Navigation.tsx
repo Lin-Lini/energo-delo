@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   Activity,
   LayoutList,
@@ -52,7 +53,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export type ServiceStatus = {
-  tone: "ok" | "busy" | "error";
+  tone: "ok" | "busy" | "error" | "checking";
   label: string;
   mode: string;
 };
@@ -66,6 +67,12 @@ export function serviceStatus(
       ? "OCR + модель через API"
       : "Локальная обработка";
   if (connectionError) return { tone: "error", label: "Нет связи", mode };
+  if (!overview)
+    return {
+      tone: "checking",
+      label: "Подключаемся…",
+      mode: "Проверяем готовность сервиса",
+    };
   if (overview?.processing)
     return { tone: "busy", label: "Идёт обработка", mode };
   return { tone: "ok", label: "Готов к работе", mode };
@@ -111,22 +118,31 @@ export function Sidebar({
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
         {NAV_ITEMS.map(({ page, label, icon: Icon }) => (
-          <button
-            key={page}
-            className="sidebar-link"
-            aria-current={view === page ? "page" : undefined}
-            title={label}
-            onClick={() => onNavigate(page)}
-          >
-            <span className="sidebar-link-icon">
-              <Icon size={19} strokeWidth={1.8} />
-              {alerts[page] && <i className="alert-dot" />}
-            </span>
-            <span className="sidebar-link-label">{label}</span>
-            {!!counters[page] && (
-              <span className="sidebar-counter">{counters[page]}</span>
+          <Fragment key={page}>
+            {(page === "legal" || page === "quality") && (
+              <span className="sidebar-group-label">
+                {page === "legal" ? "Рабочее пространство" : "Сервис"}
+              </span>
             )}
-          </button>
+            <button
+              className="sidebar-link"
+              aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
+              aria-current={view === page ? "page" : undefined}
+              title={label}
+              onClick={() => onNavigate(page)}
+            >
+              <span className="sidebar-link-icon">
+                <Icon size={19} strokeWidth={1.8} />
+                {alerts[page] && <i className="alert-dot" />}
+              </span>
+              <span className="sidebar-link-label">
+                {page === "legal" ? "Рабочая очередь" : label}
+              </span>
+              {!!counters[page] && (
+                <span className="sidebar-counter">{counters[page]}</span>
+              )}
+            </button>
+          </Fragment>
         ))}
       </nav>
 
