@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "date": "2026-10-15",
+  "code_commit": "f0fb7812e5e01f25d9894c38dbcd7df4744579cf",
+  "host_tests": {
+    "passed": 82,
+    "source_commit": "d72cf5bc26f1cbf099103328dd337848cdb10fec"
+  },
+  "docker_node22_tests": {
+    "passed": 82,
+    "source_commit": "f0fb7812e5e01f25d9894c38dbcd7df4744579cf"
+  },
+  "later_changes_since_host_run": "Only CSS arrow spacing and component catalog copy; final source tested under Node 22 Docker",
+  "build_and_format": "passed",
+  "running_image": "sha256:a04a8ca4ad51163e2290bc09124a62912162b52f2c5e7820a3f36e2b132204a5",
+  "frontend_source_files_verified": 79,
+  "container_and_http_resources_verified": 21,
+  "browser_report": "browser-checks.json",
+  "save_report": "save-verification.json",
+  "restart_report": "restart-report.json",
+  "all_original_document_hashes_verified": 5,
+  "paid_api_calls": 0,
+  "source_patterns": [
+    "USWDS table",
+    "GOV.UK task list and summary list",
+    "Carbon empty states"
+  ],
+  "installed_components": {
+    "@radix-ui/react-alert-dialog": "1.1.24",
+    "@radix-ui/react-tabs": "1.2.1"
+  },
+  "licenses": "Radix MIT and local Golos license served by the app",
+  "scope": "Frontend route and visual system. No OCR, legal rule or API implementation changes."
+}
