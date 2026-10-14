@@ -1150,7 +1150,7 @@
   text-underline-offset: 4px;
 }
 .journey-section-nav strong::after {
-  content: " →";
+  content: " →";
   font-weight: 400;
 }
 @media (max-width: 767px) {
