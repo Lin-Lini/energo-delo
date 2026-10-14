@@ -10,6 +10,7 @@ import {
 import { request } from "./api";
 import { messageOf } from "./ui";
 import { localDateInput, legalDate } from "./legalDates";
+import DeadlineCalculator, { cleanDeadline } from "./DeadlineCalculator";
 import type {
   LegalTask,
   QueueItem,
@@ -17,6 +18,8 @@ import type {
   TaskPriority,
   TaskStatus,
   WorkspaceOptions,
+  DeadlineInput,
+  DeadlineCalculation,
 } from "./legalTypes";
 
 type Props = {
@@ -40,6 +43,17 @@ export default function LegalTaskEditor({
     assignee: task?.assignee || "",
     due: localDateInput(task?.due_at || null),
     due_note: task?.due_note || "",
+    automatic: !!task?.deadline_calculation,
+    deadline:
+      task?.deadline_calculation?.input ||
+      ({
+        rule_id: "",
+        received_on: "",
+        timezone: "Europe/Moscow",
+        receipt_note: "",
+        confirmed: false,
+        additional_nonworking: [],
+      } as DeadlineInput),
     tags: task?.tags.join(", ") || "",
     comment: task?.comment || "",
     resolution: task?.resolution || "",
@@ -53,6 +67,10 @@ export default function LegalTaskEditor({
   const [revision, setRevision] = useState(task?.revision ?? 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [calculation, setCalculation] = useState<DeadlineCalculation | null>(
+    task?.deadline_calculation || null,
+  );
+  const [deadlineDirty, setDeadlineDirty] = useState(false);
   const [point, setPoint] = useState("");
   const [preset, setPreset] = useState(options.checklists[0]?.id || "empty");
   const canWork =
@@ -64,6 +82,13 @@ export default function LegalTaskEditor({
     (i) => i.required && !i.done,
   ).length;
   const hasConflict = !!task && task.revision !== revision;
+  const deadlineReady =
+    !form.automatic ||
+    (!deadlineDirty && !!task?.deadline_calculation) ||
+    (!!calculation &&
+      form.deadline.confirmed &&
+      JSON.stringify(calculation.input) ===
+        JSON.stringify(cleanDeadline(form.deadline)));
   function change<K extends keyof typeof form>(
     key: K,
     value: (typeof form)[K],
@@ -74,6 +99,8 @@ export default function LegalTaskEditor({
     setForm(initial());
     setRevision(task?.revision ?? 0);
     setError("");
+    setCalculation(task?.deadline_calculation || null);
+    setDeadlineDirty(false);
   }
   function addPoint() {
     if (!point.trim() || form.checklist.length >= 30) return;
@@ -103,9 +130,21 @@ export default function LegalTaskEditor({
   }
   async function save(event: React.FormEvent) {
     event.preventDefault();
+    if (!deadlineReady) {
+      setError("Дождитесь расчёта и подтвердите исходные сведения о сроке");
+      return;
+    }
     setError("");
     setBusy(true);
     try {
+      const deadlineParameters = form.automatic
+        ? deadlineDirty
+          ? { deadline: cleanDeadline(form.deadline) }
+          : {}
+        : {
+            due_at: form.due ? new Date(form.due).toISOString() : null,
+            deadline: null,
+          };
       const parameters = {
         title: form.title,
         kind: form.kind,
@@ -115,7 +154,7 @@ export default function LegalTaskEditor({
           .map((t) => t.trim())
           .filter(Boolean),
         assignee: form.assignee,
-        due_at: form.due ? new Date(form.due).toISOString() : null,
+        ...deadlineParameters,
         due_note: form.due_note,
       };
       const progress = {
@@ -134,7 +173,7 @@ export default function LegalTaskEditor({
                   kind: form.kind,
                   priority: form.priority,
                   tags: parameters.tags,
-                  due_at: parameters.due_at,
+                  ...deadlineParameters,
                   due_note: form.due_note,
                 }),
             ...(canWork ? progress : {}),
@@ -153,6 +192,8 @@ export default function LegalTaskEditor({
         { method: task ? "PATCH" : "POST", body: JSON.stringify(body) },
       );
       setRevision(saved.revision);
+      setCalculation(saved.deadline_calculation || null);
+      setDeadlineDirty(false);
       onSaved(saved);
       notify(task ? "Поручение сохранено" : "Поручение создано");
     } catch (e) {
@@ -286,16 +327,41 @@ export default function LegalTaskEditor({
             </select>
           </label>
           <label>
-            Срок исполнения
-            <input
-              type="datetime-local"
-              value={form.due}
-              onChange={(e) => change("due", e.target.value)}
-            />
-            <small>
-              Часовой пояс: {Intl.DateTimeFormat().resolvedOptions().timeZone}
-            </small>
+            Режим срока
+            <select
+              value={form.automatic ? "automatic" : "manual"}
+              onChange={(e) => {
+                const automatic = e.target.value === "automatic";
+                setForm((old) => ({
+                  ...old,
+                  automatic,
+                  due:
+                    !automatic && calculation
+                      ? localDateInput(calculation.due_at)
+                      : old.due,
+                }));
+                setDeadlineDirty(true);
+              }}
+            >
+              <option value="manual">Вручную / внутренний контроль</option>
+              <option value="automatic">
+                Рассчитать по процессуальному правилу
+              </option>
+            </select>
           </label>
+          {!form.automatic && (
+            <label>
+              Срок исполнения
+              <input
+                type="datetime-local"
+                value={form.due}
+                onChange={(e) => change("due", e.target.value)}
+              />
+              <small>
+                Часовой пояс: {Intl.DateTimeFormat().resolvedOptions().timeZone}
+              </small>
+            </label>
+          )}
           <label>
             Основание срока
             <input
@@ -306,6 +372,19 @@ export default function LegalTaskEditor({
             />
           </label>
         </div>
+        {form.automatic && (
+          <DeadlineCalculator
+            value={form.deadline}
+            result={calculation}
+            onResult={setCalculation}
+            saved={!deadlineDirty && !!task?.deadline_calculation}
+            onChange={(value) => {
+              change("deadline", value);
+              setDeadlineDirty(true);
+              setCalculation(null);
+            }}
+          />
+        )}
         <label>
           Метки через запятую
           <input
@@ -462,7 +541,7 @@ export default function LegalTaskEditor({
           <small>Изменения записываются в журнал документа</small>
           <button
             className="button primary"
-            disabled={busy || hasConflict || !editable}
+            disabled={busy || hasConflict || !editable || !deadlineReady}
           >
             {task ? <Save size={16} /> : <Check size={16} />}
             {busy

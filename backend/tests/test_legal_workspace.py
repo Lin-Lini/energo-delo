@@ -215,6 +215,7 @@ def test_registry_search_uses_case_debtor_identifiers_and_pagination(workspace):
         "evidence": {},
     }
     with store.connect() as db:
-        db.execute("UPDATE documents SET result=? WHERE id=?", (json.dumps(result), ids[0]))
+        # Match Store.finish's UTF-8 JSON: older SQLite cannot resolve escaped Unicode keys by path.
+        db.execute("UPDATE documents SET result=? WHERE id=?", (json.dumps(result, ensure_ascii=False), ids[0]))
     assert client.get("/api/documents?query=123456789012&page=1").json()["total"] == 1
     assert client.get("/api/documents?query=%25&page=1").json()["total"] == 0

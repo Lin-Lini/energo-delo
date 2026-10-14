@@ -10,6 +10,51 @@ export interface ChecklistItem {
   done: boolean;
   required: boolean;
 }
+export interface DeadlineInput {
+  rule_id: string;
+  received_on: string;
+  timezone: string;
+  receipt_note: string;
+  confirmed: boolean;
+  additional_nonworking: { date: string; reason: string }[];
+}
+export interface DeadlineRule {
+  id: string;
+  label: string;
+  days: number;
+  basis: string;
+  anchor_label: string;
+  condition: string;
+}
+export interface DeadlineCalculation {
+  input: DeadlineInput;
+  rule: DeadlineRule;
+  version: string;
+  calendar_version: string;
+  verified_on: string;
+  starts_on: string;
+  first_counted_on: string;
+  due_date: string;
+  due_at: string;
+  counted_days: number;
+  skipped_days: number;
+  trace: {
+    date: string;
+    counted: boolean;
+    number: number | null;
+    reason: string;
+  }[];
+  sources: { title: string; url: string }[];
+  limits: string[];
+}
+export interface DeadlineOptions {
+  rules: DeadlineRule[];
+  years: number[];
+  timezones: Record<string, string>;
+  version: string;
+  sources: { title: string; url: string }[];
+  limits: string[];
+}
 export interface LegalTask {
   id: string;
   document_id: string;
@@ -21,6 +66,7 @@ export interface LegalTask {
   title: string;
   due_at: string | null;
   due_note: string;
+  deadline_calculation?: DeadlineCalculation | null;
   tags: string[];
   checklist: ChecklistItem[];
   comment: string;
