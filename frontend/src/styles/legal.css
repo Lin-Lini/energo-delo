@@ -681,3 +681,132 @@
     flex-direction: column;
   }
 }
+
+.deadline-calculator {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  background: var(--surface);
+}
+.deadline-calculator h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.deadline-intro,
+.deadline-cutoff {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.deadline-rule {
+  border-left: 3px solid var(--accent);
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.deadline-rule p {
+  margin: 5px 0;
+}
+.deadline-confirm {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  margin: 14px 0;
+}
+.deadline-confirm input {
+  width: 18px !important;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+}
+.deadline-result {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.deadline-result > span {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.deadline-date {
+  display: block;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  margin: 5px 0;
+}
+.deadline-result p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.deadline-unconfirmed {
+  font-weight: 600;
+}
+.deadline-details {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.deadline-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.deadline-details a {
+  overflow-wrap: anywhere;
+}
+.deadline-details ul {
+  padding-left: 20px;
+}
+.deadline-details li {
+  margin-bottom: 7px;
+}
+.deadline-trace {
+  list-style: none;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.deadline-trace li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+.deadline-trace time {
+  font-variant-numeric: tabular-nums;
+}
+.deadline-skipped {
+  color: var(--text-2);
+}
+.deadline-extra {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 8px;
+  align-items: end;
+  margin: 12px 0;
+}
+@media (max-width: 600px) {
+  .deadline-calculator {
+    padding: 12px;
+  }
+  .deadline-extra {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .deadline-extra label:nth-child(2) {
+    grid-column: 1;
+  }
+  .deadline-extra button {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
