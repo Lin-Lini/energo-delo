@@ -98,7 +98,7 @@ export function Sidebar({
     <aside className="sidebar">
       <button
         className="brand"
-        onClick={() => onNavigate("registry")}
+        onClick={() => onNavigate("legal")}
         aria-label="ЭнергоДело — на главную"
       >
         <BrandMark />
@@ -109,7 +109,7 @@ export function Sidebar({
       </button>
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
-        {NAV_ITEMS.map(({ page, label, icon: Icon }, index) => (
+        {NAV_ITEMS.map(({ page, label, shortLabel, icon: Icon }, index) => (
           <Fragment key={page}>
             {(page === "legal" || page === "quality") && (
               <span className="sidebar-group-label">
@@ -130,9 +130,7 @@ export function Sidebar({
                 <Icon size={19} strokeWidth={1.8} />
                 {alerts[page] && <i className="alert-dot" />}
               </span>
-              <span className="sidebar-link-label">
-                {page === "legal" ? "Рабочая очередь" : label}
-              </span>
+              <span className="sidebar-link-label">{shortLabel}</span>
               {!!counters[page] && (
                 <span className="sidebar-counter">{counters[page]}</span>
               )}

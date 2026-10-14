@@ -1,16 +1,17 @@
+import * as Tabs from "@radix-ui/react-tabs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowDownToLine,
-  CalendarClock,
   ClipboardList,
   ChevronDown,
-  ArrowUpRight,
   ExternalLink,
   Filter,
   RefreshCw,
   Search,
   X,
+  ArrowRight,
+  Plus,
 } from "lucide-react";
 import { download, request } from "./api";
 import {
@@ -22,7 +23,7 @@ import {
   typeLabel,
   useDebouncedValue,
 } from "./ui";
-import { legalDate } from "./legalDates";
+import LegalJourneyCard from "./LegalJourneyCard";
 import Pagination from "./Pagination";
 import LegalTaskEditor from "./LegalTaskEditor";
 import LegalCasePanel from "./LegalCasePanel";
@@ -39,26 +40,48 @@ import type {
   WorkspaceOptions,
 } from "./legalTypes";
 
-const firstValue = (item: QueueItem, keys: string[]) =>
-  keys
-    .map((k) => item.document.facts[k]?.value)
-    .find((v) => v !== null && v !== undefined && v !== "");
-const overdue = (item: QueueItem) =>
-  !!item.task?.due_at &&
-  item.task.status !== "completed" &&
-  new Date(item.task.due_at).getTime() < Date.now();
+const journeyGroups = [
+  {
+    id: "unassigned",
+    label: "Назначить работу",
+    note: "Документы без поручения",
+  },
+  { id: "active", label: "В работе", note: "Новые и выполняемые поручения" },
+  {
+    id: "waiting",
+    label: "Ожидание",
+    note: "Нужно дождаться ответа или материалов",
+  },
+  { id: "completed", label: "Завершено", note: "Сохранён результат работы" },
+] as const;
+function journeyStage(item: QueueItem) {
+  return !item.task
+    ? "unassigned"
+    : item.task.status === "completed"
+      ? "completed"
+      : item.task.status === "waiting"
+        ? "waiting"
+        : "active";
+}
+const runDirectly = (action: () => void) => action();
 
 type Props = {
   lastUpdate: number;
   initialDocumentId: string | null;
   onOpen: (id: string) => void;
   notify: (message: string, error?: boolean) => void;
+  guard?: (action: () => void) => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  onUpload?: () => void;
 };
 export default function LegalWorkspace({
   lastUpdate,
   initialDocumentId,
   onOpen,
   notify,
+  guard = runDirectly,
+  onDirtyChange,
+  onUpload,
 }: Props) {
   const [filters, setFilters] = useState(defaults);
   const [page, setPage] = useState(1);
@@ -67,10 +90,9 @@ export default function LegalWorkspace({
   const [selected, setSelected] = useState<QueueItem | null>(null);
   const detailRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!selected || !window.matchMedia?.("(max-width: 1050px)").matches)
-      return;
-    // В узкой раскладке карточка переносится выше списка. Без перехода к ней
-    // браузер сохраняет позицию нажатой строки, и открытый документ не виден.
+    if (!selected) return;
+    // Открытое поручение сразу становится видимым; обновления той же записи
+    // не повторяют переход и не отбирают фокус у формы.
     detailRef.current?.focus({ preventScroll: true });
     detailRef.current?.scrollIntoView?.({
       block: "start",
@@ -241,14 +263,30 @@ export default function LegalWorkspace({
           : "Сначала новые документы";
     }
   }
+  function tabKey(
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    next: "task" | "case",
+  ) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    // Останавливаем стандартный click на keyup: после открытия диалога он
+    // иначе может попасть в автоматически сфокусированную кнопку отмены.
+    event.preventDefault();
+    if (next !== tab) guard(() => setTab(next));
+  }
   return (
     <>
       <PageHeader
         title="Рабочая очередь юриста"
         section={{ index: "01", label: "Юридическая работа" }}
-        description="Поручения, сроки и проверка документов по делу"
+        description="Выберите документ, сверьте источник и сохраните результат работы"
         actions={
           <>
+            {onUpload && (
+              <button className="button primary" onClick={onUpload}>
+                <Plus size={16} />
+                Добавить документы
+              </button>
+            )}
             <button
               className="button secondary"
               disabled={exporting || !data?.total || loading}
@@ -267,7 +305,7 @@ export default function LegalWorkspace({
           </>
         }
       />
-      <div className="legal-stats">
+      <div className="journey-overview">
         {[
           {
             label: "Всего документов",
@@ -305,16 +343,14 @@ export default function LegalWorkspace({
         ].map((stat) => (
           <button
             key={stat.label}
-            className={`legal-stat ${stat.danger && stat.value ? "legal-stat-danger" : ""}`}
+            className={`journey-overview-action ${stat.danger && stat.value ? "legal-stat-danger" : ""}`}
             onClick={stat.action}
           >
             <span>{stat.label}</span>
             <strong>{stat.value ?? "—"}</strong>
-            <ArrowUpRight
-              size={16}
-              className="legal-stat-arrow"
-              aria-hidden="true"
-            />
+            <span className="journey-overview-verb">
+              Показать <ArrowRight size={12} />
+            </span>
           </button>
         ))}
       </div>
@@ -338,86 +374,26 @@ export default function LegalWorkspace({
             Сбросить
           </button>
         </div>
-        <div className="legal-filter-grid">
-          <label>
-            Статус
-            <select
-              value={filters.status}
-              onChange={(e) => filter("status", e.target.value)}
-            >
-              <option value="active">Все незавершённые</option>
-              <option value="all">Все поручения и документы</option>
-              <option value="unassigned">Без поручения</option>
-              {options &&
-                Object.entries(options.statuses).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Ответственный
-            <input
-              list="legal-assignees"
-              value={filters.assignee === "all" ? "" : filters.assignee}
-              onChange={(e) => filter("assignee", e.target.value || "all")}
-              placeholder="Все сотрудники"
-            />
-            <datalist id="legal-assignees">
-              <option value="unassigned">Не назначен</option>
-              {options?.assignees?.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </datalist>
-          </label>
-          <label>
-            Срок
-            <select
-              value={filters.due}
-              onChange={(e) => filter("due", e.target.value)}
-            >
-              <option value="all">Любой</option>
-              <option value="overdue">Просроченные</option>
-              <option value="week">Ближайшие 7 дней</option>
-              <option value="none">Не указан</option>
-            </select>
-          </label>
-          <label>
-            Порядок
-            <select
-              value={filters.sort}
-              onChange={(e) => filter("sort", e.target.value)}
-            >
-              <option value="priority">Сначала приоритетные</option>
-              <option value="due">По ближайшему сроку</option>
-              <option value="newest">Сначала новые документы</option>
-            </select>
-          </label>
-        </div>
-        <details className="legal-advanced-filters">
+        <details className="journey-filter-disclosure">
           <summary>
-            <Filter size={15} aria-hidden="true" />
-            Дополнительные фильтры
-            {advancedCount > 0 && (
-              <span className="legal-count">{advancedCount}</span>
+            Фильтры и подборки
+            {activeFilters.length > 0 && (
+              <span className="legal-count">{activeFilters.length}</span>
             )}
-            <ChevronDown
-              size={15}
-              className="disclosure-chevron"
-              aria-hidden="true"
-            />
+            <ChevronDown size={15} />
           </summary>
           <div className="legal-filter-grid">
             <label>
-              Приоритет
+              Статус
               <select
-                value={filters.priority}
-                onChange={(e) => filter("priority", e.target.value)}
+                value={filters.status}
+                onChange={(e) => filter("status", e.target.value)}
               >
-                <option value="all">Любой</option>
+                <option value="active">Все незавершённые</option>
+                <option value="all">Все поручения и документы</option>
+                <option value="unassigned">Без поручения</option>
                 {options &&
-                  Object.entries(options.priorities).map(([k, v]) => (
+                  Object.entries(options.statuses).map(([k, v]) => (
                     <option key={k} value={k}>
                       {v}
                     </option>
@@ -425,58 +401,139 @@ export default function LegalWorkspace({
               </select>
             </label>
             <label>
-              Вид работы
-              <select
-                value={filters.kind}
-                onChange={(e) => filter("kind", e.target.value)}
-              >
-                <option value="all">Любой</option>
-                {options &&
-                  Object.entries(options.kinds).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v}
-                    </option>
-                  ))}
-              </select>
-            </label>
-            <label>
-              Метка
+              Ответственный
               <input
-                maxLength={40}
-                value={filters.tag}
-                onChange={(e) => filter("tag", e.target.value)}
-                placeholder="Любая"
+                list="legal-assignees"
+                value={filters.assignee === "all" ? "" : filters.assignee}
+                onChange={(e) => filter("assignee", e.target.value || "all")}
+                placeholder="Все сотрудники"
               />
+              <datalist id="legal-assignees">
+                <option value="unassigned">Не назначен</option>
+                {options?.assignees?.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </datalist>
             </label>
             <label>
-              Тип документа
+              Срок
               <select
-                value={filters.document_type}
-                onChange={(e) => filter("document_type", e.target.value)}
+                value={filters.due}
+                onChange={(e) => filter("due", e.target.value)}
               >
                 <option value="all">Любой</option>
-                {[
-                  "court_order",
-                  "execution_writ",
-                  "fssp",
-                  "legal_act",
-                  "unknown",
-                ].map((t) => (
-                  <option key={t} value={t}>
-                    {typeLabel(t)}
-                  </option>
-                ))}
+                <option value="overdue">Просроченные</option>
+                <option value="week">Ближайшие 7 дней</option>
+                <option value="none">Не указан</option>
+              </select>
+            </label>
+            <label>
+              Порядок
+              <select
+                value={filters.sort}
+                onChange={(e) => filter("sort", e.target.value)}
+              >
+                <option value="priority">Сначала приоритетные</option>
+                <option value="due">По ближайшему сроку</option>
+                <option value="newest">Сначала новые документы</option>
               </select>
             </label>
           </div>
-          <label className="legal-checkbox">
-            <input
-              type="checkbox"
-              checked={filters.only_issues}
-              onChange={(e) => filter("only_issues", e.target.checked)}
+          <details className="legal-advanced-filters">
+            <summary>
+              <Filter size={15} aria-hidden="true" />
+              Дополнительные фильтры
+              {advancedCount > 0 && (
+                <span className="legal-count">{advancedCount}</span>
+              )}
+              <ChevronDown
+                size={15}
+                className="disclosure-chevron"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="legal-filter-grid">
+              <label>
+                Приоритет
+                <select
+                  value={filters.priority}
+                  onChange={(e) => filter("priority", e.target.value)}
+                >
+                  <option value="all">Любой</option>
+                  {options &&
+                    Object.entries(options.priorities).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Вид работы
+                <select
+                  value={filters.kind}
+                  onChange={(e) => filter("kind", e.target.value)}
+                >
+                  <option value="all">Любой</option>
+                  {options &&
+                    Object.entries(options.kinds).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Метка
+                <input
+                  maxLength={40}
+                  value={filters.tag}
+                  onChange={(e) => filter("tag", e.target.value)}
+                  placeholder="Любая"
+                />
+              </label>
+              <label>
+                Тип документа
+                <select
+                  value={filters.document_type}
+                  onChange={(e) => filter("document_type", e.target.value)}
+                >
+                  <option value="all">Любой</option>
+                  {[
+                    "court_order",
+                    "execution_writ",
+                    "fssp",
+                    "legal_act",
+                    "unknown",
+                  ].map((t) => (
+                    <option key={t} value={t}>
+                      {typeLabel(t)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label className="legal-checkbox">
+              <input
+                type="checkbox"
+                checked={filters.only_issues}
+                onChange={(e) => filter("only_issues", e.target.checked)}
+              />
+              С замечаниями к извлечению
+            </label>
+          </details>
+          {options && (
+            <SavedLegalViews
+              key={options.actor}
+              actor={options.actor}
+              filters={filters}
+              onApply={(next) => {
+                setFilters(next);
+                setPage(1);
+              }}
+              notify={notify}
             />
-            С замечаниями к извлечению
-          </label>
+          )}
         </details>
         {!!activeFilters.length && (
           <div
@@ -498,18 +555,6 @@ export default function LegalWorkspace({
           </div>
         )}
       </section>
-      {options && (
-        <SavedLegalViews
-          key={options.actor}
-          actor={options.actor}
-          filters={filters}
-          onApply={(next) => {
-            setFilters(next);
-            setPage(1);
-          }}
-          notify={notify}
-        />
-      )}
 
       {bulkOpen && options && (
         <BulkLegalWork
@@ -540,7 +585,7 @@ export default function LegalWorkspace({
           {selectionError}
         </div>
       )}
-      <div className={`legal-layout ${selected ? "legal-has-selection" : ""}`}>
+      <div className="legal-layout legal-has-selection journey-layout">
         <section
           className="legal-queue"
           aria-label="Документы в рабочей очереди"
@@ -552,184 +597,180 @@ export default function LegalWorkspace({
             </h2>
             <small>
               {data
-                ? `Показано ${data.items.length} из ${data.total}`
+                ? `${filters.status === "active" ? "Незавершённые · " : ""}Показано ${data.items.length} из ${data.total}`
                 : "Загружаем документы…"}
             </small>
           </div>
           {canBulk && (
-            <section
-              className={`legal-bulk-toolbar ${checkedCount ? "has-selection" : ""}`}
-              aria-label="Выбор для пакетной работы"
+            <details
+              className="journey-bulk-disclosure"
+              open={checkedCount > 0 || undefined}
             >
-              <strong>Выбрано: {checkedCount} / 100</strong>
-              <span>
-                На этой странице:{" "}
-                {data?.items.filter((i) => checked[i.document.id]).length || 0}
-              </span>
-              <button
-                className="button secondary small"
-                disabled={!data?.items.length || loading}
-                onClick={() => {
-                  const next = { ...checked };
-                  for (const item of data?.items || [])
-                    if (
-                      item.task?.status !== "completed" &&
-                      Object.keys(next).length < 100 &&
-                      !next[item.document.id]
-                    )
-                      next[item.document.id] = {
-                        document_id: item.document.id,
-                        task_id: item.task?.id || null,
-                        revision: item.task?.revision ?? null,
-                      };
-                  setChecked(next);
-                }}
+              <summary>
+                Пакетная работа
+                {checkedCount > 0 ? ` · выбрано ${checkedCount}` : ""}
+                <ChevronDown size={14} />
+              </summary>
+              <section
+                className={`legal-bulk-toolbar ${checkedCount ? "has-selection" : ""}`}
+                aria-label="Выбор для пакетной работы"
               >
-                Выбрать страницу
-              </button>
-              <button
-                className="button ghost small"
-                disabled={!checkedCount}
-                onClick={() => setChecked({})}
-              >
-                Снять выбор
-              </button>
-              <button
-                className="button primary small"
-                disabled={!checkedCount}
-                onClick={() => {
-                  setResumeId(undefined);
-                  setBulkOpen(true);
-                }}
-              >
-                Пакетное действие
-              </button>
-              <button
-                className="button ghost small"
-                onClick={() => {
-                  try {
-                    const id = window.localStorage.getItem(
-                      bulkHistoryKey(options!.actor),
-                    );
-                    if (!id) {
-                      notify("Пакетных операций в этом браузере ещё нет");
-                      return;
-                    }
-                    setResumeId(id);
+                <strong>Выбрано: {checkedCount} / 100</strong>
+                <span>
+                  На этой странице:{" "}
+                  {data?.items.filter((i) => checked[i.document.id]).length ||
+                    0}
+                </span>
+                <button
+                  className="button secondary small"
+                  disabled={!data?.items.length || loading}
+                  onClick={() => {
+                    const next = { ...checked };
+                    for (const item of data?.items || [])
+                      if (
+                        item.task?.status !== "completed" &&
+                        Object.keys(next).length < 100 &&
+                        !next[item.document.id]
+                      )
+                        next[item.document.id] = {
+                          document_id: item.document.id,
+                          task_id: item.task?.id || null,
+                          revision: item.task?.revision ?? null,
+                        };
+                    setChecked(next);
+                  }}
+                >
+                  Выбрать страницу
+                </button>
+                <button
+                  className="button ghost small"
+                  disabled={!checkedCount}
+                  onClick={() => setChecked({})}
+                >
+                  Снять выбор
+                </button>
+                <button
+                  className="button primary small"
+                  disabled={!checkedCount}
+                  onClick={() => {
+                    setResumeId(undefined);
                     setBulkOpen(true);
-                  } catch {
-                    notify("Не удалось прочитать последнюю операцию", true);
-                  }
-                }}
-              >
-                Последняя операция
-              </button>
-              {checkedCount > 0 && (
-                <small>
-                  Выбор сохраняется при смене страниц и фильтров. Перед
-                  применением проверьте полный список.
-                </small>
-              )}
-            </section>
+                  }}
+                >
+                  Пакетное действие
+                </button>
+                <button
+                  className="button ghost small"
+                  onClick={() => {
+                    try {
+                      const id = window.localStorage.getItem(
+                        bulkHistoryKey(options!.actor),
+                      );
+                      if (!id) {
+                        notify("Пакетных операций в этом браузере ещё нет");
+                        return;
+                      }
+                      setResumeId(id);
+                      setBulkOpen(true);
+                    } catch {
+                      notify("Не удалось прочитать последнюю операцию", true);
+                    }
+                  }}
+                >
+                  Последняя операция
+                </button>
+                {checkedCount > 0 && (
+                  <small>
+                    Выбор сохраняется при смене страниц и фильтров. Перед
+                    применением проверьте полный список.
+                  </small>
+                )}
+              </section>
+            </details>
           )}
           {loading && !data ? (
             <p role="status" className="legal-muted">
               Загрузка очереди…
             </p>
+          ) : error && !data ? (
+            <Empty icon={AlertCircle} title="Не удалось загрузить очередь">
+              <p>
+                Проверьте соединение и нажмите «Повторить» в сообщении выше.
+              </p>
+            </Empty>
           ) : !data?.items.length ? (
-            <Empty icon={Filter} title="По этим условиям документов нет">
-              <p>Измените фильтры или загрузите документы в реестр</p>
-              <button className="button secondary" onClick={reset}>
-                Сбросить фильтры
-              </button>
+            <Empty
+              icon={Filter}
+              title={
+                data?.summary.total === 0
+                  ? "Добавьте первый документ"
+                  : "По этим условиям документов нет"
+              }
+            >
+              <p>
+                {data?.summary.total === 0
+                  ? "Загрузите документ, чтобы сверить реквизиты и назначить поручение."
+                  : "Измените условия поиска или сбросьте фильтры."}
+              </p>
+              {data?.summary.total === 0 && onUpload ? (
+                <button className="button primary" onClick={onUpload}>
+                  Добавить документы
+                </button>
+              ) : (
+                <button className="button secondary" onClick={reset}>
+                  Сбросить фильтры
+                </button>
+              )}
             </Empty>
           ) : (
-            <div className="legal-queue-items">
-              {data.items.map((item) => (
-                <div key={item.document.id} className="legal-selectable-row">
-                  {canBulk && (
-                    <label className="legal-row-select">
-                      <input
-                        type="checkbox"
-                        aria-label={`Выбрать документ: ${shortFilename(item.document.filename)}`}
-                        checked={!!checked[item.document.id]}
-                        disabled={item.task?.status === "completed"}
-                        onChange={() => toggle(item)}
-                      />
-                    </label>
-                  )}
-                  <button
-                    className={`legal-queue-row ${selected?.document.id === item.document.id ? "is-selected" : ""}`}
-                    onClick={() => {
-                      setSelected(item);
-                      setTab("task");
-                    }}
-                    aria-label={`Открыть поручение: ${shortFilename(item.document.filename)}`}
+            <div className="journey-track">
+              {journeyGroups.map((group, index) => {
+                const entries = data.items.filter(
+                  (item) => journeyStage(item) === group.id,
+                );
+                if (!entries.length) return null;
+                return (
+                  <section
+                    className="journey-step"
+                    key={group.id}
+                    aria-label={group.label}
                   >
-                    <div className="legal-row-top">
-                      <span
-                        className={`legal-priority legal-priority-${item.task?.priority || "normal"}`}
-                      >
-                        {item.task
-                          ? options?.priorities[item.task.priority] ||
-                            item.task.priority
-                          : "Без поручения"}
-                      </span>
-                      <span className="legal-muted">
-                        {item.task
-                          ? options?.statuses[item.task.status]
-                          : typeLabel(item.document.document_type)}
-                      </span>
+                    <div className="journey-step-axis" aria-hidden="true">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <i />
                     </div>
-                    <strong>
-                      {item.task?.title ||
-                        shortFilename(item.document.filename)}
-                    </strong>
-                    <span className="legal-row-case">
-                      {firstValue(item, ["дело_номер", "IdDeloNo"]) ||
-                        "Номер дела не установлен"}
-                      {firstValue(item, ["фио", "DbtrName"])
-                        ? ` · ${firstValue(item, ["фио", "DbtrName"])}`
-                        : ""}
-                    </span>
-                    {item.task?.title && (
-                      <small>{shortFilename(item.document.filename)}</small>
-                    )}
-                    <div className="legal-row-bottom">
-                      <span>
-                        {item.task?.assignee || "Ответственный не назначен"}
-                      </span>
-                      {item.task?.due_at && (
-                        <span className={overdue(item) ? "legal-overdue" : ""}>
-                          <CalendarClock size={13} />
-                          {legalDate(item.task.due_at)}
-                          {overdue(item) ? " · просрочено" : ""}
-                        </span>
-                      )}
-                    </div>
-                    {!!item.task?.checklist.length && (
-                      <div className="legal-progress">
-                        <span
-                          style={{
-                            width: `${(100 * item.task.checklist.filter((c) => c.done).length) / item.task.checklist.length}%`,
+                    <div className="journey-step-content">
+                      <header>
+                        <h3>{group.label}</h3>
+                        <span>{entries.length} на странице</span>
+                        <p>{group.note}</p>
+                      </header>
+                      {entries.map((item) => (
+                        <LegalJourneyCard
+                          key={item.document.id}
+                          item={item}
+                          selected={selected?.document.id === item.document.id}
+                          canBulk={canBulk}
+                          checked={!!checked[item.document.id]}
+                          options={options}
+                          onToggle={() => toggle(item)}
+                          onOpen={() => {
+                            if (
+                              selected?.document.id === item.document.id &&
+                              tab === "task"
+                            )
+                              return;
+                            guard(() => {
+                              setSelected(item);
+                              setTab("task");
+                            });
                           }}
                         />
-                        <small>
-                          {item.task.checklist.filter((c) => c.done).length}/
-                          {item.task.checklist.length} проверок
-                        </small>
-                      </div>
-                    )}
-                    {!!item.task?.tags.length && (
-                      <div className="legal-tags">
-                        {item.task.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                    )}
-                  </button>
-                </div>
-              ))}
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
             </div>
           )}
           {data && (
@@ -741,7 +782,51 @@ export default function LegalWorkspace({
             />
           )}
         </section>
-        {selected && (
+        {!selected ? (
+          <aside className="journey-welcome" aria-label="Как начать работу">
+            <span className="eyebrow">Следующий шаг</span>
+            <h2>Начните с документа</h2>
+            <p>
+              Выберите поручение в очереди. Здесь откроется карточка с
+              оригиналом, источниками и формой работы.
+            </p>
+            <ol>
+              <li>
+                <strong>Выберите документ</strong>
+                <span>
+                  Нажмите «Открыть поручение» или «Создать поручение».
+                </span>
+              </li>
+              <li>
+                <strong>Сверьте и заполните</strong>
+                <span>
+                  Откройте оригинал, отметьте проверки, укажите срок и
+                  результат.
+                </span>
+              </li>
+              <li>
+                <strong>Сохраните работу</strong>
+                <span>
+                  Нажмите «Сохранить поручение». Только после этого изменения
+                  попадут в журнал.
+                </span>
+              </li>
+            </ol>
+            <button
+              className="button primary"
+              disabled={!data?.items.length || loading}
+              onClick={() => {
+                if (data?.items[0]) {
+                  setSelected(data.items[0]);
+                  setTab("task");
+                }
+              }}
+            >
+              Открыть первый документ
+              <ArrowRight size={16} />
+            </button>
+          </aside>
+        ) : (
           <section
             className="legal-detail"
             aria-label="Карточка юридической работы"
@@ -753,14 +838,18 @@ export default function LegalWorkspace({
                 <span className="eyebrow">
                   {typeLabel(selected.document.document_type)}
                 </span>
-                <h2>{shortFilename(selected.document.filename)}</h2>
+                <h2>{selected.task?.title || "Новое поручение"}</h2>
+                <small className="legal-muted">
+                  {shortFilename(selected.document.filename)}
+                </small>
               </div>
               <button
-                className="icon-button"
+                className="button secondary small"
                 aria-label="Закрыть поручение"
-                onClick={() => setSelected(null)}
+                title="Вернуться к выбору документа"
+                onClick={() => guard(() => setSelected(null))}
               >
-                <X size={18} />
+                <X size={14} /> К списку
               </button>
             </div>
             <div className="legal-detail-tools">
@@ -777,51 +866,59 @@ export default function LegalWorkspace({
                   : "Реквизиты требуют сверки"}
               </span>
             </div>
-            <div className="legal-facts">
-              {[
-                "дело_номер",
-                "IdDeloNo",
-                "фио",
-                "DbtrName",
-                "дело_дата",
-                "IdDeloDate",
-                "дз_осн",
-                "rub_deb",
-                "дз_пени",
-                "rub_peni",
-                "дз_пошлина",
-                "rub_poshlina",
-                "IpNo",
-              ]
-                .filter((k) => selected.document.facts[k])
-                .map((key) => {
-                  const fact = selected.document.facts[key];
-                  return (
-                    <div key={key}>
-                      <small>{fieldLabel(key)}</small>
-                      <strong>
-                        {fact.value === null
-                          ? "Не установлено"
-                          : String(fact.value)}
-                      </strong>
-                      {fact.status === "uncertain" && (
-                        <span className="legal-warning">Требует проверки</span>
-                      )}
-                      {fact.evidence?.quote && (
-                        <details>
-                          <summary>
-                            Источник
-                            {fact.evidence.page
-                              ? ` · стр. ${fact.evidence.page}`
-                              : ""}
-                          </summary>
-                          <p>{fact.evidence.quote}</p>
-                        </details>
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
+            <details className="journey-facts-disclosure">
+              <summary>
+                Сверить реквизиты и источники
+                <ChevronDown size={15} />
+              </summary>
+              <div className="legal-facts">
+                {[
+                  "дело_номер",
+                  "IdDeloNo",
+                  "фио",
+                  "DbtrName",
+                  "дело_дата",
+                  "IdDeloDate",
+                  "дз_осн",
+                  "rub_deb",
+                  "дз_пени",
+                  "rub_peni",
+                  "дз_пошлина",
+                  "rub_poshlina",
+                  "IpNo",
+                ]
+                  .filter((k) => selected.document.facts[k])
+                  .map((key) => {
+                    const fact = selected.document.facts[key];
+                    return (
+                      <div key={key}>
+                        <small>{fieldLabel(key)}</small>
+                        <strong>
+                          {fact.value === null
+                            ? "Не установлено"
+                            : String(fact.value)}
+                        </strong>
+                        {fact.status === "uncertain" && (
+                          <span className="legal-warning">
+                            Требует проверки
+                          </span>
+                        )}
+                        {fact.evidence?.quote && (
+                          <details>
+                            <summary>
+                              Показать источник
+                              {fact.evidence.page
+                                ? ` · стр. ${fact.evidence.page}`
+                                : ""}
+                            </summary>
+                            <p>{fact.evidence.quote}</p>
+                          </details>
+                        )}
+                      </div>
+                    );
+                  })}
+              </div>
+            </details>
             {!!selected.document.issues.length && (
               <details className="legal-issues">
                 <summary>
@@ -834,47 +931,56 @@ export default function LegalWorkspace({
                 </ul>
               </details>
             )}
-            <div
-              className="legal-tabs"
-              role="tablist"
-              aria-label="Юридическая работа"
+            <Tabs.Root
+              activationMode="manual"
+              value={tab}
+              onValueChange={(next) =>
+                guard(() => setTab(next as "task" | "case"))
+              }
             >
-              <button
-                role="tab"
-                aria-selected={tab === "task"}
-                onClick={() => setTab("task")}
-              >
-                <ClipboardList size={16} />
-                Поручение
-              </button>
-              <button
-                role="tab"
-                aria-selected={tab === "case"}
-                onClick={() => setTab("case")}
-              >
-                Документы дела
-              </button>
-            </div>
-            {tab === "task" && options && (
-              <LegalTaskEditor
-                key={selected.document.id + ":" + (selected.task?.id || "new")}
-                item={selected}
-                options={options}
-                onSaved={saved}
-                notify={notify}
-              />
-            )}
-            {tab === "case" && (
-              <LegalCasePanel
-                key={selected.document.id}
-                id={selected.document.id}
-                canLink={
-                  options?.role === "admin" || options?.role === "operator"
-                }
-                onOpen={onOpen}
-                notify={notify}
-              />
-            )}
+              <Tabs.List className="legal-tabs" aria-label="Юридическая работа">
+                <Tabs.Trigger
+                  value="task"
+                  onKeyDown={(event) => tabKey(event, "task")}
+                >
+                  <ClipboardList size={16} />
+                  Поручение
+                </Tabs.Trigger>
+                <Tabs.Trigger
+                  value="case"
+                  onKeyDown={(event) => tabKey(event, "case")}
+                >
+                  Документы дела
+                </Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.Content value="task">
+                {tab === "task" && options && (
+                  <LegalTaskEditor
+                    key={
+                      selected.document.id + ":" + (selected.task?.id || "new")
+                    }
+                    item={selected}
+                    options={options}
+                    onSaved={saved}
+                    notify={notify}
+                    onDirtyChange={onDirtyChange}
+                  />
+                )}
+              </Tabs.Content>
+              <Tabs.Content value="case">
+                {tab === "case" && (
+                  <LegalCasePanel
+                    key={selected.document.id}
+                    id={selected.document.id}
+                    canLink={
+                      options?.role === "admin" || options?.role === "operator"
+                    }
+                    onOpen={onOpen}
+                    notify={notify}
+                  />
+                )}
+              </Tabs.Content>
+            </Tabs.Root>
           </section>
         )}
       </div>

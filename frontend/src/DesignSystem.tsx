@@ -13,7 +13,6 @@ import AppearanceSettings from "./AppearanceSettings";
 import { applyAppearance, readAppearance, useAppearance } from "./appearance";
 import { PageHeader, StatusBadge } from "./ui";
 import "@fontsource-variable/golos-text";
-import "@fontsource-variable/literata";
 import "./styles/index.css";
 import "./styles/specimen.css";
 
@@ -32,7 +31,7 @@ function DesignSystem() {
           <BrandMark />
           <span className="brand-text">
             <strong>ЭнергоДело</strong>
-            <small>Поля дела · Визуальная система</small>
+            <small>Маршрут · Компоненты сервиса</small>
           </span>
         </a>
         <a className="button secondary" href="/">
@@ -41,15 +40,16 @@ function DesignSystem() {
       </nav>
       <main>
         <PageHeader
-          title="Поля дела"
+          title="Маршрут"
           section={{ index: "ЭД", label: "Дизайн-система · 01" }}
-          description="Порядок рабочего досье: ясные записи, заметные основания и спокойный ритм."
+          description="Рабочая система для судебных документов: ясные действия, проверяемые источники и спокойный ритм."
         />
         <div className="specimen-intro">
-          <p>Корешок. Лист. Отметка.</p>
+          <p>Документ. Поручение. Результат.</p>
           <span>
-            Номер раздела помогает ориентироваться. Линейка связывает записи.
-            Медный акцент отмечает выбранное и важное.
+            Светлые поверхности помогают читать длинные документы. Линия
+            маршрута связывает этапы работы. Лаймовый акцент выделяет основное
+            действие.
           </span>
         </div>
         <section className="specimen-section" aria-labelledby="palette-heading">
@@ -63,8 +63,8 @@ function DesignSystem() {
                 ["bg", "Бумага", "Фон рабочего пространства"],
                 ["surface", "Лист", "Документы и формы"],
                 ["text", "Чернила", "Текст и навигация"],
-                ["primary", "Сосна", "Действие и выбор"],
-                ["accent", "Медь", "Вкладка и важная отметка"],
+                ["primary", "Олива", "Навигация и источник"],
+                ["primary-fill", "Лайм", "Основное действие"],
               ] as const
             ).map(([token, name, hint]) => (
               <div className="specimen-swatch" key={token}>
@@ -83,8 +83,10 @@ function DesignSystem() {
           </div>
           <div className="specimen-type">
             <div>
-              <small>Literata · заголовки</small>
-              <p className="specimen-headline">Смысл — в деталях дела.</p>
+              <small>Golos Text · заголовки</small>
+              <p className="specimen-headline">
+                Проверить. Сохранить. Продолжить.
+              </p>
             </div>
             <div>
               <small>Golos Text · рабочий текст</small>
