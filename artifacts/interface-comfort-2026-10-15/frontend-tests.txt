@@ -47,4 +47,3 @@
       Tests  75 passed (75)
    Start at  00:09:03
    Duration  7.54s (transform 2.50s, setup 5.29s, collect 9.95s, tests 21.28s, environment 14.45s, prepare 2.59s)
-
