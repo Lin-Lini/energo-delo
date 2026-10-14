@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tasks_preserved": 5,
+  "originals_verified_by_sha256": 5,
+  "task_revisions_unchanged": true,
+  "extracted_results_and_audit_unchanged": true,
+  "calculated_deadline_preserved": true,
+  "saved_bulk_result_preserved": true,
+  "paid_api_calls": 0
+}

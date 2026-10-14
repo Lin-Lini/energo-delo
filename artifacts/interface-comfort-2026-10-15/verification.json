@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "code_commit": "6408bde5efc25420056af1e50bea9d3aebcbaccf",
+  "date": "2026-10-15",
+  "frontend_tests": 75,
+  "frontend_tests_docker_node22": 75,
+  "typescript_vite_build": "passed",
+  "prettier": "passed",
+  "docker_health": "passed",
+  "container_image": "sha256:c158805fb5906aa00dcfe25a5c83a7709a39a1a19a3caba16d769385bcb99677",
+  "source_and_assets_verified": true,
+  "persisted_tasks": 5,
+  "originals_sha256_verified": 5,
+  "paid_api_calls": 0,
+  "browser": {
+    "desktop_viewport": [
+      1280,
+      900
+    ],
+    "queue_top_before_px": 903.09375,
+    "queue_top_after_px": 506.2421875,
+    "ready_animation": "ready-breathe",
+    "ready_period_seconds": 3.6,
+    "reduced_motion_animation": "none",
+    "reduced_motion_halo_display": "none",
+    "theme_and_motion_survive_reload": true,
+    "responsive_widths_without_body_overflow": [
+      390,
+      900,
+      1280
+    ],
+    "mobile_task_width_px": 358,
+    "mobile_task_top_px": 72.0859375,
+    "mobile_task_receives_focus": true,
+    "advanced_filter_preserved_when_collapsed": true,
+    "individual_chip_removal": "passed",
+    "saved_view_manager_toggle": "passed",
+    "saved_waiting_view_shows_one_document": true,
+    "existing_bulk_report_opened": true,
+    "main_views_checked": [
+      "registry",
+      "legal",
+      "copilot",
+      "mail",
+      "quality",
+      "settings"
+    ],
+    "console_warnings_or_errors": 0,
+    "final_theme": "system",
+    "final_reduce_motion": false
+  },
+  "primary_button_dark_contrast": {
+    "normal": 4.97,
+    "hover": 4.61,
+    "scope": "These color pairs only; not a full accessibility audit"
+  },
+  "scope": "Frontend only. No OCR/model/legal-rule changes. No corpus rerun.",
+  "credential_scan": {
+    "files_checked": 14,
+    "matches": 0
+  }
+}
