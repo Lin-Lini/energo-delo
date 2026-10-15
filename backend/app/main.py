@@ -28,6 +28,7 @@ from app.mail import MailConfigurationError, MailService, check_smtp, validate_m
 from app.model_client import ModelClient
 from app.pdf_reader import render_page
 from app.pipeline import Worker
+from app.recoveries import recovery_router
 from app.runtime_keys import runtime_key
 from app.source_index import source_router
 from app.store import RevisionConflict, Store
@@ -83,6 +84,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
 
     app = FastAPI(title="ЭнергоДело", version="0.1.0", lifespan=lifespan)
     app.include_router(app_work_router)
+    app.include_router(recovery_router(work))
     app.include_router(deadline_router())
     app.include_router(bulk_router(work))
     app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
