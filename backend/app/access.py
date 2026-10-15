@@ -2,6 +2,7 @@
 
 import hashlib
 import hmac
+import re
 import tomllib
 from pathlib import Path
 from typing import Literal
@@ -47,6 +48,8 @@ class AccessControl:
     @staticmethod
     def permitted(role, method, path):
         if role == "admin" or method in ("GET", "HEAD"):
+            return True
+        if method == "POST" and re.fullmatch(r"/api/documents/[a-f0-9]{32}/source/(search|locate)", path):
             return True
         if path in ("/api/copilot/ask", "/api/deadlines/calculate"):
             return True
