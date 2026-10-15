@@ -34,9 +34,13 @@ import {
 import type { DocumentDetail, Field, SourceTarget } from "./types";
 import SourcePreview from "./SourcePreview";
 import DocumentSearch from "./DocumentSearch";
+import ReviewChecklist, { BackToReview } from "./ReviewChecklist";
+import { buildReviewPlan, type ReviewStep } from "./reviewPlan";
+import UnsavedChangesDialog from "./UnsavedChangesDialog";
+import { fieldSource } from "./documentSources";
 
 type Tab = "fields" | "markers" | "search" | "audit";
-type FieldFilter = "all" | "attention" | "missing";
+type FieldFilter = "all" | "attention" | "missing" | "review";
 
 /** Служебные колонки, которые сотрудник не редактирует. */
 const READONLY_FIELDS = [
@@ -93,8 +97,31 @@ export default function DocumentViewer({
   const [zoom, setZoom] = useState(1);
   const [imageError, setImageError] = useState(false);
   const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
+  const [reviewStepId, setReviewStepId] = useState<string | null>(null);
+  const [confirmClose, setConfirmClose] = useState(false);
+  const pendingNavigation = useRef<() => void>(() => {});
+  function navigateSafely(action: () => void) {
+    if (saving || confirmClose) return;
+    if (Object.keys(edits).length) {
+      pendingNavigation.current = action;
+      setConfirmClose(true);
+    } else action();
+  }
+  const closeAction = useRef<() => void>(() => {});
+  closeAction.current = () => navigateSafely(onClose);
+  const closeSafely = useCallback(() => closeAction.current(), []);
   const panel = useRef<HTMLDivElement>(null);
-  useDialog(panel, onClose);
+  useDialog(panel, closeSafely);
+
+  useEffect(() => {
+    if (!Object.keys(edits).length) return;
+    const preventLoss = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", preventLoss);
+    return () => window.removeEventListener("beforeunload", preventLoss);
+  }, [edits]);
 
   const refresh = useCallback(async () => {
     try {
@@ -191,13 +218,14 @@ export default function DocumentViewer({
 
   function selectField(name: string, field: Field) {
     setSelectedField(name);
-    if (field.evidence?.page) {
-      setPage(field.evidence.page);
-      setAnchor({
-        page: field.evidence.page,
-        quote: field.evidence.quote || "",
-        revision: document?.revision,
-      });
+    const target = fieldSource(
+      field,
+      document?.result?.pages || [],
+      document?.revision || 0,
+    );
+    if (target) {
+      setPage(target.page);
+      setAnchor(target);
     } else setAnchor(null);
   }
 
@@ -208,17 +236,47 @@ export default function DocumentViewer({
   }
 
   const result = document?.result;
+  const reviewSteps = buildReviewPlan(result || null);
+  const reviewStep = reviewSteps.find((step) => step.id === reviewStepId);
+  function selectReviewStep(step: ReviewStep | null) {
+    setReviewStepId(step?.id || null);
+    setFieldFilter(step ? "review" : "all");
+    setEditing(null);
+    if (step) {
+      const key =
+        step.fields.find(
+          (key) =>
+            result?.fields[key] &&
+            fieldSource(
+              result.fields[key],
+              result.pages,
+              document?.revision || 0,
+            )?.quote,
+        ) || step.fields[0];
+      if (key && result?.fields[key]) selectField(key, result.fields[key]);
+      else {
+        setSelectedField(null);
+        setAnchor(null);
+      }
+    }
+  }
+  function filterFields(filter: FieldFilter) {
+    setReviewStepId(null);
+    setFieldFilter(filter);
+  }
   const fields = Object.entries(result?.fields || {});
   const attentionCount = fields.filter(
     ([, field]) => field.status === "uncertain",
   ).length;
   const missingCount = fields.filter(([, field]) => isMissing(field)).length;
-  const visibleFields = fields.filter(([, field]) =>
-    fieldFilter === "attention"
-      ? field.status === "uncertain"
-      : fieldFilter === "missing"
-        ? isMissing(field)
-        : true,
+  const visibleFields = fields.filter(([name, field]) =>
+    fieldFilter === "review" && reviewStep
+      ? reviewStep.fields.includes(name)
+      : fieldFilter === "attention"
+        ? field.status === "uncertain"
+        : fieldFilter === "missing"
+          ? isMissing(field)
+          : true,
   );
   const currentPage = result?.pages.find((item) => item.number === page);
   const activeField = selectedField ? result?.fields[selectedField] : null;
@@ -233,7 +291,7 @@ export default function DocumentViewer({
     <div
       className="modal-backdrop"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) closeSafely();
       }}
     >
       <div
@@ -265,7 +323,7 @@ export default function DocumentViewer({
             {onLegal && (
               <button
                 className="button secondary"
-                onClick={onLegal}
+                onClick={() => navigateSafely(onLegal)}
                 aria-label="Поручение юристу"
                 title="Открыть поручение юристу"
                 disabled={!result || inProgress || document?.status === "error"}
@@ -279,7 +337,7 @@ export default function DocumentViewer({
             )}
             <button
               className="button secondary"
-              onClick={onCopilot}
+              onClick={() => navigateSafely(onCopilot)}
               aria-label="Спросить помощника"
               disabled={!result || inProgress || document?.status === "error"}
               title="Задать вопрос по документу"
@@ -293,7 +351,7 @@ export default function DocumentViewer({
             <button
               className="icon-button"
               aria-label="Закрыть карточку"
-              onClick={onClose}
+              onClick={closeSafely}
             >
               <X size={20} />
             </button>
@@ -503,6 +561,24 @@ export default function DocumentViewer({
                       </Empty>
                     ) : (
                       <>
+                        <ReviewChecklist
+                          steps={reviewSteps}
+                          activeId={reviewStepId}
+                          hasSource={
+                            !!reviewStep?.fields.some(
+                              (key) =>
+                                result?.fields[key] &&
+                                fieldSource(
+                                  result.fields[key],
+                                  result.pages,
+                                  document.revision,
+                                )?.quote,
+                            )
+                          }
+                          reviewed={document.reviewed}
+                          onSelect={selectReviewStep}
+                          onSearch={() => setTab("search")}
+                        />
                         {(result?.issues.length || 0) > 0 && (
                           <details className="issues">
                             <summary>
@@ -532,35 +608,45 @@ export default function DocumentViewer({
                         >
                           <button
                             aria-pressed={fieldFilter === "all"}
-                            onClick={() => setFieldFilter("all")}
+                            onClick={() => filterFields("all")}
                           >
                             Все · {fields.length}
                           </button>
                           <button
                             aria-pressed={fieldFilter === "attention"}
-                            onClick={() => setFieldFilter("attention")}
+                            onClick={() => filterFields("attention")}
                           >
                             Спорные · {attentionCount}
                           </button>
                           <button
                             aria-pressed={fieldFilter === "missing"}
-                            onClick={() => setFieldFilter("missing")}
+                            onClick={() => filterFields("missing")}
                           >
                             Не найдены · {missingCount}
                           </button>
+                          {reviewStep && (
+                            <button
+                              aria-pressed={fieldFilter === "review"}
+                              onClick={() => setFieldFilter("review")}
+                            >
+                              Пункт сверки · {reviewStep.fields.length}
+                            </button>
+                          )}
                         </div>
 
                         {visibleFields.length === 0 ? (
                           <Empty
                             title={
-                              fieldFilter === "attention"
-                                ? "Спорных значений нет"
-                                : "Пропусков нет"
+                              fieldFilter === "review" && reviewStep
+                                ? "Нет привязанных полей"
+                                : fieldFilter === "attention"
+                                  ? "Спорных значений нет"
+                                  : "Пропусков нет"
                             }
                           >
                             <button
                               className="button secondary small"
-                              onClick={() => setFieldFilter("all")}
+                              onClick={() => filterFields("all")}
                             >
                               Показать все поля
                             </button>
@@ -572,6 +658,12 @@ export default function DocumentViewer({
                                 key={name}
                                 name={name}
                                 field={field}
+                                source={fieldSource(
+                                  field,
+                                  result?.pages || [],
+                                  document.revision,
+                                )}
+                                xml={xml}
                                 selected={selectedField === name}
                                 editing={editing === name}
                                 draft={edits[name]}
@@ -646,14 +738,19 @@ export default function DocumentViewer({
                     ))}
 
                   {tab === "search" && result && (
-                    <DocumentSearch
-                      id={id}
-                      revision={document.revision}
-                      onSelect={(target) => {
-                        setSelectedField(null);
-                        showSource(target);
-                      }}
-                    />
+                    <>
+                      {reviewStep && (
+                        <BackToReview onClick={() => setTab("fields")} />
+                      )}
+                      <DocumentSearch
+                        id={id}
+                        revision={document.revision}
+                        onSelect={(target) => {
+                          setSelectedField(null);
+                          showSource(target);
+                        }}
+                      />
+                    </>
                   )}
 
                   {tab === "audit" && (
@@ -732,6 +829,12 @@ export default function DocumentViewer({
           </>
         )}
       </div>
+      {confirmClose && (
+        <UnsavedChangesDialog
+          onCancel={() => setConfirmClose(false)}
+          onDiscard={() => pendingNavigation.current()}
+        />
+      )}
     </div>
   );
 }
@@ -755,6 +858,8 @@ function methodText(method: string) {
 function FieldCard({
   name,
   field,
+  source,
+  xml,
   selected,
   editing,
   draft,
@@ -765,6 +870,8 @@ function FieldCard({
 }: {
   name: string;
   field: Field;
+  source: SourceTarget | null;
+  xml: boolean;
   selected: boolean;
   editing: boolean;
   draft?: string;
@@ -833,14 +940,14 @@ function FieldCard({
             </span>
           )}
         </span>
-        {field.evidence?.page && (
+        {source && (
           <button
             className="page-ref"
             onClick={onShowSource}
-            title="Показать в оригинале"
-            aria-label={`Показать источник: ${fieldLabel(name)}, страница ${field.evidence.page}`}
+            title={field.evidence?.locator || "Показать в оригинале"}
+            aria-label={`Показать источник: ${fieldLabel(name)}, ${xml ? "XML" : `страница ${source.page}`}`}
           >
-            стр. {field.evidence.page}
+            {xml ? "XML" : `стр. ${source.page}`}
             <ChevronRight size={12} />
           </button>
         )}
