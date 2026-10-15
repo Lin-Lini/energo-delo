@@ -26,6 +26,7 @@ from app.json_limits import JsonBodyLimit
 from app.legal_workspace import workspace_router
 from app.mail import MailConfigurationError, MailService, check_smtp, validate_mail_config
 from app.model_client import ModelClient
+from app.participants import participant_router
 from app.pdf_reader import render_page
 from app.pipeline import Worker
 from app.recoveries import recovery_router
@@ -87,6 +88,7 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     app.include_router(recovery_router(work))
     app.include_router(deadline_router())
     app.include_router(bulk_router(work))
+    app.include_router(participant_router(store))
     app.add_middleware(JsonBodyLimit, paths=("/a2a", "/api/copilot/ask"), max_bytes=128 * 1024, concurrent=4)
     app.state.store, app.state.mail = store, mail
     app.state.copilot = copilot
