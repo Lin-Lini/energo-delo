@@ -31,9 +31,11 @@ import {
   typeLabel,
   useDialog,
 } from "./ui";
-import type { DocumentDetail, Field } from "./types";
+import type { DocumentDetail, Field, SourceTarget } from "./types";
+import SourcePreview from "./SourcePreview";
+import DocumentSearch from "./DocumentSearch";
 
-type Tab = "fields" | "markers" | "audit";
+type Tab = "fields" | "markers" | "search" | "audit";
 type FieldFilter = "all" | "attention" | "missing";
 
 /** Служебные колонки, которые сотрудник не редактирует. */
@@ -56,6 +58,7 @@ const isMissing = (field: Field) => field.value === null || field.value === "";
 
 type Props = {
   id: string;
+  source?: SourceTarget | null;
   onClose: () => void;
   onChange: () => void;
   notify: (message: string, error?: boolean) => void;
@@ -65,6 +68,7 @@ type Props = {
 
 export default function DocumentViewer({
   id,
+  source,
   onClose,
   onChange,
   notify,
@@ -73,16 +77,20 @@ export default function DocumentViewer({
 }: Props) {
   const [document, setDocument] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(source?.page || 1);
+  const [anchor, setAnchor] = useState<SourceTarget | null>(source || null);
   const [tab, setTab] = useState<Tab>("fields");
   // На телефоне документ и данные показываются по очереди.
-  const [mobilePane, setMobilePane] = useState<"source" | "data">("data");
+  const [mobilePane, setMobilePane] = useState<"source" | "data">(
+    source ? "source" : "data",
+  );
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [showText, setShowText] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [imageError, setImageError] = useState(false);
   const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
   const panel = useRef<HTMLDivElement>(null);
@@ -112,6 +120,14 @@ export default function DocumentViewer({
   }, [document?.status, refresh]);
 
   useEffect(() => setImageError(false), [page]);
+
+  useEffect(() => {
+    setAnchor(source || null);
+    if (source) {
+      setPage(source.page);
+      setMobilePane("source");
+    }
+  }, [source]);
 
   useEffect(() => {
     if (document?.document_type === "legal_act") setTab("markers");
@@ -175,11 +191,19 @@ export default function DocumentViewer({
 
   function selectField(name: string, field: Field) {
     setSelectedField(name);
-    if (field.evidence?.page) setPage(field.evidence.page);
+    if (field.evidence?.page) {
+      setPage(field.evidence.page);
+      setAnchor({
+        page: field.evidence.page,
+        quote: field.evidence.quote || "",
+        revision: document?.revision,
+      });
+    } else setAnchor(null);
   }
 
-  function showSourcePage(sourcePage?: number) {
-    if (sourcePage) setPage(sourcePage);
+  function showSource(target: SourceTarget) {
+    setPage(target.page);
+    setAnchor(target);
     setMobilePane("source");
   }
 
@@ -323,6 +347,21 @@ export default function DocumentViewer({
                         : "Текстовый слой PDF"}
                   </span>
                   <div className="source-actions">
+                    {!xml && !showAsText && (
+                      <select
+                        className="source-zoom"
+                        aria-label="Масштаб оригинала"
+                        value={zoom}
+                        onChange={(event) =>
+                          setZoom(Number(event.target.value))
+                        }
+                      >
+                        <option value={1}>По ширине</option>
+                        <option value={1.25}>125%</option>
+                        <option value={1.5}>150%</option>
+                        <option value={2}>200%</option>
+                      </select>
+                    )}
                     {!xml && (
                       <button
                         className="button ghost small"
@@ -343,20 +382,18 @@ export default function DocumentViewer({
                   </div>
                 </div>
 
-                <div className={`source-canvas ${showAsText ? "as-text" : ""}`}>
-                  {showAsText ? (
-                    <pre className="source-text">
-                      {currentPage?.text || "Текст страницы пока не извлечён."}
-                    </pre>
-                  ) : (
-                    <img
-                      className="source-page"
-                      src={`/api/documents/${encodeURIComponent(id)}/pages/${page}`}
-                      alt={`Страница ${page} документа ${document.filename}`}
-                      onError={() => setImageError(true)}
-                    />
-                  )}
-                </div>
+                <SourcePreview
+                  id={id}
+                  filename={document.filename}
+                  revision={document.revision}
+                  page={page}
+                  text={currentPage?.text || ""}
+                  asText={showAsText}
+                  anchor={anchor}
+                  zoom={zoom}
+                  onImageError={() => setImageError(true)}
+                  onShowText={() => setShowText(true)}
+                />
 
                 {activeField?.evidence?.quote && selectedField && (
                   <div className="source-quote">
@@ -410,6 +447,13 @@ export default function DocumentViewer({
                     <span className="segmented-count">
                       {result?.markers.length || 0}
                     </span>
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected={tab === "search"}
+                    onClick={() => setTab("search")}
+                  >
+                    Поиск
                   </button>
                   <button
                     role="tab"
@@ -542,9 +586,10 @@ export default function DocumentViewer({
                                     [name]: value,
                                   }))
                                 }
-                                onShowSource={() =>
-                                  showSourcePage(field.evidence?.page)
-                                }
+                                onShowSource={() => {
+                                  selectField(name, field);
+                                  setMobilePane("source");
+                                }}
                               />
                             ))}
                           </div>
@@ -566,7 +611,12 @@ export default function DocumentViewer({
                               key={`${marker.marker_id}-${index}`}
                               onClick={() => {
                                 setSelectedField(null);
-                                showSourcePage(marker.page);
+                                if (marker.page)
+                                  showSource({
+                                    page: marker.page,
+                                    quote: marker.quote,
+                                    revision: document.revision,
+                                  });
                               }}
                             >
                               <span className="marker-heading">
@@ -594,6 +644,17 @@ export default function DocumentViewer({
                         <p>Документ не нужно направлять юристу.</p>
                       </Empty>
                     ))}
+
+                  {tab === "search" && result && (
+                    <DocumentSearch
+                      id={id}
+                      revision={document.revision}
+                      onSelect={(target) => {
+                        setSelectedField(null);
+                        showSource(target);
+                      }}
+                    />
+                  )}
 
                   {tab === "audit" && (
                     <>
@@ -773,7 +834,12 @@ function FieldCard({
           )}
         </span>
         {field.evidence?.page && (
-          <button className="page-ref" onClick={onShowSource}>
+          <button
+            className="page-ref"
+            onClick={onShowSource}
+            title="Показать в оригинале"
+            aria-label={`Показать источник: ${fieldLabel(name)}, страница ${field.evidence.page}`}
+          >
             стр. {field.evidence.page}
             <ChevronRight size={12} />
           </button>

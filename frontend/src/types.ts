@@ -126,3 +126,20 @@ export interface Evaluation {
   available?: boolean;
   [key: string]: unknown;
 }
+
+/** Python source offsets count Unicode code points, including characters outside the BMP. */
+export interface SourceTarget {
+  page: number;
+  quote: string;
+  revision?: number;
+  start?: number | null;
+  end?: number | null;
+  page_text_sha256?: string | null;
+}
+
+export interface SourceMatch extends SourceTarget {
+  start: number;
+  end: number;
+  snippet: { text: string; start: number; end: number };
+  boxes?: [number, number, number, number][];
+}

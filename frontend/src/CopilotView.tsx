@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { request } from "./api";
 import { PageHeader, messageOf, shortFilename } from "./ui";
-import type { DocumentSummary } from "./types";
+import type { DocumentSummary, SourceTarget } from "./types";
 
 type Source = {
   id: string;
@@ -21,6 +21,10 @@ type Source = {
   field: string | null;
   kind: string;
   text: string;
+  revision?: number;
+  start?: number | null;
+  end?: number | null;
+  page_text_sha256?: string | null;
 };
 type Answer = {
   id: string;
@@ -34,6 +38,11 @@ type Answer = {
   citations: { source_id: string; quote: string }[];
   actions: { type: string; document_id: string; label: string }[];
   context_limited: boolean;
+  search_scope?: {
+    pages_searched: number;
+    documents_searched: number;
+    method: string;
+  };
   trace: { node: string; status: string; duration_ms: number }[];
 };
 type Capabilities = {
@@ -44,7 +53,7 @@ type Capabilities = {
 };
 type Props = {
   initialDocumentId: string | null;
-  onOpen: (id: string) => void;
+  onOpen: (id: string, source?: SourceTarget) => void;
   onMail: () => void;
 };
 
@@ -385,7 +394,7 @@ function AnswerCard({
   onMail,
 }: {
   answer: Answer;
-  onOpen: (id: string) => void;
+  onOpen: (id: string, source?: SourceTarget) => void;
   onMail: () => void;
 }) {
   // Если модель привела цитаты, показываем их; иначе — все использованные источники.
@@ -393,6 +402,11 @@ function AnswerCard({
     ? answer.citations.map((citation) => ({
         ...answer.sources.find((source) => source.id === citation.source_id)!,
         text: citation.quote,
+        // Citation offsets are valid only for an unambiguous subquote of the sent fragment.
+        ...citationAnchor(
+          answer.sources.find((source) => source.id === citation.source_id)!,
+          citation.quote,
+        ),
       }))
     : answer.sources;
 
@@ -404,9 +418,14 @@ function AnswerCard({
           {ANSWER_MODES[answer.mode] || "Обзор по данным реестра"}
         </span>
         <p className="copilot-answer-text">{answer.answer}</p>
-        {answer.context_limited && (
+        {(answer.context_limited || answer.search_scope) && (
           <p className="section-hint">
-            Документ длинный: в ответ вошла только его часть.
+            {answer.search_scope
+              ? `Поиск по всем обработанным страницам: ${answer.search_scope.pages_searched}. `
+              : ""}
+            {answer.context_limited
+              ? "Для ответа отобраны фрагменты. Отсутствие ответа не подтверждает отсутствие факта в оригинале."
+              : ""}
           </p>
         )}
         {answer.actions.length > 0 && (
@@ -434,7 +453,20 @@ function AnswerCard({
                   className="link-button"
                   disabled={!source.document_id}
                   onClick={() =>
-                    source.document_id && onOpen(source.document_id)
+                    source.document_id &&
+                    onOpen(
+                      source.document_id,
+                      source.kind === "document" && source.page
+                        ? {
+                            page: source.page,
+                            quote: source.text,
+                            revision: source.revision,
+                            start: source.start,
+                            end: source.end,
+                            page_text_sha256: source.page_text_sha256,
+                          }
+                        : undefined,
+                    )
                   }
                 >
                   {source.filename}
@@ -469,4 +501,17 @@ function AnswerCard({
       </div>
     </article>
   );
+}
+
+/** Match Python's Unicode offsets, and let the viewer disambiguate repeated subquotes. */
+function citationAnchor(source: Source, quote: string) {
+  const index = source.text.indexOf(quote);
+  if (
+    source.start == null ||
+    index < 0 ||
+    source.text.indexOf(quote, index + 1) >= 0
+  )
+    return { start: null, end: null };
+  const start = source.start + Array.from(source.text.slice(0, index)).length;
+  return { start, end: start + Array.from(quote).length };
 }
