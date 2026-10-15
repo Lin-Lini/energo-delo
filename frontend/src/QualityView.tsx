@@ -149,7 +149,7 @@ export default function QualityView({
   const header = (
     <PageHeader
       title="Качество извлечения"
-      section={{ index: "05", label: "Контроль качества" }}
+      section={{ index: "05.1", label: "Диагностика и исследования" }}
       description="Сверка результатов с эталонной разметкой учебного набора"
       actions={
         <>

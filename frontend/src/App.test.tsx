@@ -69,6 +69,7 @@ function api() {
     "GET /outbox": [makeMail()],
     "GET /documents": { items: [makeDocument()], total: 1, page: 1 },
     "GET /settings": { mail_to: "lawyer@demo.local", auto_mail: true },
+    "GET /evaluation": { available: false },
   });
 }
 
@@ -124,6 +125,43 @@ describe("App", () => {
     expect(
       await screen.findByText("Нет соединения с сервером обработки"),
     ).toBeVisible();
+  });
+
+  it("открывает исследовательский отчёт из настроек и возвращает обратно", async () => {
+    const fetchMock = api();
+    render(<App />);
+    const navs = screen.getAllByRole("navigation", {
+      name: "Основная навигация",
+    });
+    for (const nav of navs) {
+      expect(within(nav).getAllByRole("button")).toHaveLength(5);
+      expect(
+        within(nav).queryByRole("button", { name: /Качество/ }),
+      ).not.toBeInTheDocument();
+    }
+    expect(callsTo(fetchMock, "/evaluation")).toHaveLength(0);
+    await userEvent.click(
+      within(navs[0]).getByRole("button", { name: "Настройки" }),
+    );
+    expect(callsTo(fetchMock, "/evaluation")).toHaveLength(0);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Отчёт о качестве распознавания" }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Качество извлечения" }),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(callsTo(fetchMock, "/evaluation")).toHaveLength(1),
+    );
+    for (const nav of navs) {
+      expect(
+        within(nav).getByRole("button", { name: "Настройки" }),
+      ).toHaveAttribute("aria-current", "page");
+    }
+    await userEvent.click(
+      screen.getByRole("button", { name: "Назад в настройки" }),
+    );
+    expect(screen.getByRole("heading", { name: "Настройки" })).toBeVisible();
   });
 });
 

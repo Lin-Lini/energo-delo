@@ -1,6 +1,5 @@
 import BrandMark from "./BrandMark";
 import {
-  Activity,
   LayoutList,
   Mail,
   MessageSquare,
@@ -37,12 +36,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: MessageSquare,
   },
   { page: "mail", label: "Почта юристу", shortLabel: "Почта", icon: Mail },
-  {
-    page: "quality",
-    label: "Качество извлечения",
-    shortLabel: "Качество",
-    icon: Activity,
-  },
   {
     page: "settings",
     label: "Настройки",
@@ -113,7 +106,11 @@ export function Sidebar({
             key={page}
             className="sidebar-link"
             aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
-            aria-current={view === page ? "page" : undefined}
+            aria-current={
+              view === page || (view === "quality" && page === "settings")
+                ? "page"
+                : undefined
+            }
             title={label}
             onClick={() => onNavigate(page)}
           >
@@ -167,7 +164,11 @@ export function BottomNav({ view, onNavigate, alerts }: NavProps) {
         <button
           key={page}
           className="bottom-nav-link"
-          aria-current={view === page ? "page" : undefined}
+          aria-current={
+            view === page || (view === "quality" && page === "settings")
+              ? "page"
+              : undefined
+          }
           onClick={() => onNavigate(page)}
         >
           <span className="bottom-nav-icon">

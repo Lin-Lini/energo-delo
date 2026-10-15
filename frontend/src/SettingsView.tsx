@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Cpu, Mail, RefreshCw, Workflow } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  Cpu,
+  Mail,
+  RefreshCw,
+  Workflow,
+} from "lucide-react";
 import { request } from "./api";
 import { PageHeader, messageOf } from "./ui";
 import type { Overview } from "./types";
@@ -26,10 +33,12 @@ export default function SettingsView({
   overview,
   appearance,
   onAppearanceChange,
+  onQuality,
 }: {
   overview: Overview | null;
   appearance: Appearance;
   onAppearanceChange: (value: Appearance) => void;
+  onQuality: () => void;
 }) {
   const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
@@ -62,7 +71,7 @@ export default function SettingsView({
     <>
       <PageHeader
         title="Настройки"
-        section={{ index: "06", label: "Параметры сервиса" }}
+        section={{ index: "05", label: "Параметры сервиса" }}
         description="Оформление под вас, подключение модели и параметры обработки"
       />
       {error && (
@@ -188,6 +197,16 @@ export default function SettingsView({
           </details>
         </section>
       </div>
+      <section className="settings-research" aria-labelledby="research-title">
+        <h2 id="research-title">Диагностика и исследования</h2>
+        <p>
+          Сверка распознавания с эталонной разметкой учебного набора. Для
+          настройки и сравнения моделей.
+        </p>
+        <button className="link-button" onClick={onQuality}>
+          Отчёт о качестве распознавания <ArrowRight size={15} />
+        </button>
+      </section>
     </>
   );
 }

@@ -115,13 +115,15 @@ export default function MailView({
                   onClick={() => setSelectedId(item.id)}
                 >
                   <span className="mail-item-top">
-                    <span className="mail-item-to">{item.to}</span>
+                    <span className="mail-item-to" title={item.to}>
+                      {item.to}
+                    </span>
                     <time>{prettyDate(item.created_at)}</time>
                   </span>
-                  <strong>{item.subject}</strong>
+                  <strong title={item.subject}>{item.subject}</strong>
                   <span className="mail-item-file">
                     <FileText size={13} />
-                    {item.filename}
+                    <span title={item.filename}>{item.filename}</span>
                   </span>
                   {isFailed(item.status) && (
                     <span className="badge badge-error">

@@ -97,7 +97,10 @@ describe("BottomNav", () => {
       .map((button) => button.textContent);
     expect(labels).toEqual(NAV_ITEMS.map((item) => item.shortLabel));
 
-    await userEvent.click(screen.getByRole("button", { name: "Качество" }));
-    expect(onNavigate).toHaveBeenCalledWith("quality");
+    expect(
+      screen.queryByRole("button", { name: /Качество/ }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Настройки" }));
+    expect(onNavigate).toHaveBeenCalledWith("settings");
   });
 });

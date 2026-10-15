@@ -58,8 +58,9 @@
   --backdrop: rgb(22 35 29 / 0.52);
   --sidebar-width: 264px;
   --rail-width: 76px;
-  --mobile-header-height: 60px;
-  --bottom-nav-height: 64px;
+  --desktop-header-height: 88px;
+  --mobile-header-height: 68px;
+  --bottom-nav-height: 70px;
 }
 
 :root[data-theme="dark"] {

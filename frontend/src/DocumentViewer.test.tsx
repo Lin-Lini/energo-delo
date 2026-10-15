@@ -17,6 +17,35 @@ function renderViewer() {
 }
 
 describe("DocumentViewer", () => {
+  it("сохраняет названия действий, когда подписи широкого экрана скрыты", async () => {
+    mockApi({ "GET /documents/doc-1": makeDetail() });
+    const onLegal = vi.fn();
+    const onCopilot = vi.fn();
+    render(
+      <DocumentViewer
+        id="doc-1"
+        onClose={vi.fn()}
+        onChange={vi.fn()}
+        notify={vi.fn()}
+        onLegal={onLegal}
+        onCopilot={onCopilot}
+      />,
+    );
+    await screen.findByText("Иванова");
+    // Моделируем скрытие длинных подписей мобильным media query.
+    document
+      .querySelectorAll(".viewer-actions .hide-on-mobile")
+      .forEach((label) => label.setAttribute("hidden", ""));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Поручение юристу" }),
+    );
+    expect(onLegal).toHaveBeenCalledOnce();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Спросить помощника" }),
+    );
+    expect(onCopilot).toHaveBeenCalledOnce();
+  });
+
   it("сразу показывает спорные поля, если они есть", async () => {
     mockApi({ "GET /documents/doc-1": makeDetail() });
     renderViewer();

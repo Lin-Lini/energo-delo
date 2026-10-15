@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, Check, RefreshCw, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, Check, RefreshCw, X } from "lucide-react";
 import { request } from "./api";
 import { BottomNav, MobileHeader, Sidebar, serviceStatus } from "./Navigation";
 import RegistryView from "./RegistryView";
@@ -198,12 +198,23 @@ export default function App() {
               notify={notify}
             />
           )}
-          {view === "quality" && <QualityView onOpen={setOpenDocumentId} />}
+          {view === "quality" && (
+            <>
+              <button
+                className="link-button settings-back"
+                onClick={() => navigate("settings")}
+              >
+                <ArrowLeft size={15} /> Назад в настройки
+              </button>
+              <QualityView onOpen={setOpenDocumentId} />
+            </>
+          )}
           {view === "settings" && (
             <SettingsView
               overview={overview}
               appearance={appearance}
               onAppearanceChange={changeAppearance}
+              onQuality={() => navigate("quality")}
             />
           )}
           {view === "legal" && (
