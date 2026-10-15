@@ -1,17 +1,29 @@
-/** Собственный знак: лист дела, корешок и три строки, образующие букву «Э». */
-export default function BrandMark() {
+/** Собственный знак ЭнергоДела. Та же геометрия используется в favicon.svg. */
+export default function BrandMark({
+  size = 40,
+  monochrome = false,
+}: {
+  size?: number;
+  monochrome?: boolean;
+}) {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 44" fill="none">
-        <path d="M5 3h22l8 8v30H5V3Z" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M27 3v9h8M11 3v38" stroke="currentColor" strokeWidth="1.4" />
-        <path
-          d="M17 17h7c4 0 6 2 6 6s-2 6-6 6h-7m1-6h12"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path className="brand-mark-tab" d="M2 32h9v4H2z" fill="currentColor" />
-      </svg>
-    </span>
+    <svg
+      className="brand-symbol"
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M8 4H35V13H20L11 24H4V8C4 5.79 5.79 4 8 4ZM29 16H36V32C36 34.21 34.21 36 32 36H5V27H20L29 16Z"
+        fill="currentColor"
+      />
+      <path
+        d="M26 4H35V13L26 4Z"
+        fill={monochrome ? "currentColor" : "var(--brand-facet)"}
+      />
+    </svg>
   );
 }

@@ -1,0 +1,17 @@
+{
+  "code_commit": "e57fc3d9f141df1d685f49a60f2e2b99ebb98693",
+  "date": "2026-10-15",
+  "scope": "Historical comparison prototypes, before the selected Route was implemented in the main service",
+  "frontend_tests_host": 79,
+  "frontend_tests_node22_docker": 79,
+  "all_three_entries_served": true,
+  "browser_prototypes_checked": [
+    "route",
+    "desk",
+    "index"
+  ],
+  "selected_by_user": "route",
+  "desk_not_selected": true,
+  "read_only_api": true,
+  "paid_api_calls": 0
+}

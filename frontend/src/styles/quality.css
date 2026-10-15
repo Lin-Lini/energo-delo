@@ -194,6 +194,18 @@
     padding: 16px;
   }
 
+  .section .segmented {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .section .segmented > button {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+  }
+
   /* На телефоне метрики — строками: подпись слева, значение справа. */
   .metric-row,
   .metric-row-4 {
@@ -321,4 +333,59 @@
   .theme-option {
     padding: 14px;
   }
+}
+
+.settings-card,
+.section,
+.metric,
+.stat-card {
+  min-width: 0;
+}
+.section-title,
+.settings-card-head h2,
+.theme-option strong,
+.theme-option small {
+  overflow-wrap: anywhere;
+}
+.details-list dt,
+.details-list dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.data-table .link-button {
+  overflow-wrap: anywhere;
+}
+
+.settings-research {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px 4px 4px;
+  border-top: 1px solid var(--border);
+}
+.settings-research h2 {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text-2);
+}
+.settings-research p {
+  max-width: 560px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.settings-research .link-button,
+.settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  text-align: left;
+}
+.settings-research .link-button > svg,
+.settings-back > svg {
+  flex: none;
+}
+.settings-back {
+  align-self: flex-start;
 }

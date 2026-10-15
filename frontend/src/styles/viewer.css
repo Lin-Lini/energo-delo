@@ -594,3 +594,56 @@ button.page-ref:hover {
     flex-basis: 100%;
   }
 }
+
+.viewer-action-short {
+  display: none;
+}
+.field-card,
+.marker-card,
+.audit-entry > div {
+  min-width: 0;
+}
+.field-quote,
+.source-quote,
+.marker-card blockquote,
+.audit-note {
+  overflow-wrap: anywhere;
+}
+.source-quote > div {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .viewer-header {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+  .viewer-title {
+    padding-right: 36px;
+  }
+  .viewer-title h2 {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .viewer-actions {
+    gap: 8px;
+  }
+  .viewer-actions > .button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .viewer-actions > .icon-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .viewer-action-short {
+    display: inline;
+  }
+}

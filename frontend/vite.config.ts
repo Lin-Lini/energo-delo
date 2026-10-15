@@ -8,6 +8,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        visualDirections: fileURLToPath(
+          new URL("./visual-directions.html", import.meta.url),
+        ),
         app: fileURLToPath(new URL("./index.html", import.meta.url)),
         designSystem: fileURLToPath(
           new URL("./design-system.html", import.meta.url),

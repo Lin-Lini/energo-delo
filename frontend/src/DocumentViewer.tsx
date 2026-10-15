@@ -242,20 +242,29 @@ export default function DocumentViewer({
               <button
                 className="button secondary"
                 onClick={onLegal}
+                aria-label="Поручение юристу"
+                title="Открыть поручение юристу"
                 disabled={!result || inProgress || document?.status === "error"}
               >
                 <ClipboardList size={16} />
                 <span className="hide-on-mobile">Поручение юристу</span>
+                <span className="viewer-action-short" aria-hidden="true">
+                  Поручение
+                </span>
               </button>
             )}
             <button
               className="button secondary"
               onClick={onCopilot}
+              aria-label="Спросить помощника"
               disabled={!result || inProgress || document?.status === "error"}
               title="Задать вопрос по документу"
             >
               <MessageSquare size={16} />
               <span className="hide-on-mobile">Спросить помощника</span>
+              <span className="viewer-action-short" aria-hidden="true">
+                Помощник
+              </span>
             </button>
             <button
               className="icon-button"

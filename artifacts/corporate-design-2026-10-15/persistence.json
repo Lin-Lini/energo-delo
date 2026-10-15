@@ -1,0 +1,10 @@
+{
+  "code_commit": "19e8dd4df28ca0e2f2734cea41b90690d0d77f84",
+  "status": "passed",
+  "tasks_unchanged": 5,
+  "documents_unchanged": 5,
+  "original_checksums_match": true,
+  "includes_facts_and_audit": true,
+  "paid_api_calls": 0,
+  "server_business_mutations": 0
+}

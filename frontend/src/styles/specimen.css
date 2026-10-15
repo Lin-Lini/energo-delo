@@ -68,7 +68,7 @@
 .specimen-swatch > div {
   height: 100px;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 14px;
   margin-bottom: 8px;
 }
 .specimen-swatch strong {
@@ -127,7 +127,7 @@
   padding: 24px;
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: 3px;
+  border-radius: 14px;
 }
 .specimen-document-title {
   display: flex;
@@ -224,4 +224,26 @@
   .specimen-footer {
     flex-direction: column;
   }
+}
+
+.specimen-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+.specimen-source-links a {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+.specimen-component-note {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.specimen-component-note a {
+  text-decoration: underline;
 }

@@ -1,0 +1,19 @@
+{
+  "source_commit": "f0fb7812e5e01f25d9894c38dbcd7df4744579cf",
+  "production_vulnerable_packages": [],
+  "existing_dev_findings": {
+    "@vitest/mocker": {
+      "severity": "moderate",
+      "direct": false
+    },
+    "tinypool": {
+      "severity": "critical",
+      "direct": false
+    },
+    "vitest": {
+      "severity": "critical",
+      "direct": true
+    }
+  },
+  "major_test_stack_upgrade_not_included": true
+}

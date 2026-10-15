@@ -8,12 +8,13 @@ import {
   Search,
   X,
 } from "lucide-react";
+import QueueLens from "./QueueLens";
 import BrandMark from "./BrandMark";
+import DocumentStamp from "./DocumentStamp";
 import AppearanceSettings from "./AppearanceSettings";
 import { applyAppearance, readAppearance, useAppearance } from "./appearance";
 import { PageHeader, StatusBadge } from "./ui";
-import "@fontsource-variable/golos-text";
-import "@fontsource-variable/literata";
+import "@fontsource-variable/onest";
 import "./styles/index.css";
 import "./styles/specimen.css";
 
@@ -32,7 +33,7 @@ function DesignSystem() {
           <BrandMark />
           <span className="brand-text">
             <strong>ЭнергоДело</strong>
-            <small>Поля дела · Визуальная система</small>
+            <small>Маршрут · Компоненты сервиса</small>
           </span>
         </a>
         <a className="button secondary" href="/">
@@ -41,17 +42,43 @@ function DesignSystem() {
       </nav>
       <main>
         <PageHeader
-          title="Поля дела"
+          title="Маршрут"
           section={{ index: "ЭД", label: "Дизайн-система · 01" }}
-          description="Порядок рабочего досье: ясные записи, заметные основания и спокойный ритм."
+          description="Рабочая система для судебных документов: ясные действия, проверяемые источники и спокойный ритм."
         />
         <div className="specimen-intro">
-          <p>Корешок. Лист. Отметка.</p>
+          <p>Документ. Поручение. Результат.</p>
           <span>
-            Номер раздела помогает ориентироваться. Линейка связывает записи.
-            Медный акцент отмечает выбранное и важное.
+            Светлые поверхности помогают читать длинные документы. Линия
+            маршрута связывает этапы работы. Лаймовый акцент выделяет основное
+            действие.
           </span>
         </div>
+        <section className="specimen-section" aria-labelledby="sources-heading">
+          <div className="specimen-label">
+            <span>И</span>
+            <h2 id="sources-heading">Система и ориентиры</h2>
+          </div>
+          <p>
+            Собственные визуальные компоненты ЭнергоДела: знак, документ,
+            очередь, маршрут поручения. Внешние системы использованы для
+            проверки поведения и доступности.
+          </p>
+          <div className="specimen-source-links">
+            <a href="https://designsystem.digital.gov/components/table/">
+              USWDS · табличный журнал ↗
+            </a>
+            <a href="https://design-system.service.gov.uk/components/summary-list/">
+              GOV.UK · сверка реквизитов ↗
+            </a>
+            <a href="https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states">
+              Carbon · пустые состояния ↗
+            </a>
+            <a href="https://www.radix-ui.com/primitives/docs/components/alert-dialog">
+              Radix · диалог защиты правок ↗
+            </a>
+          </div>
+        </section>
         <section className="specimen-section" aria-labelledby="palette-heading">
           <div className="specimen-label">
             <span>01</span>
@@ -63,8 +90,8 @@ function DesignSystem() {
                 ["bg", "Бумага", "Фон рабочего пространства"],
                 ["surface", "Лист", "Документы и формы"],
                 ["text", "Чернила", "Текст и навигация"],
-                ["primary", "Сосна", "Действие и выбор"],
-                ["accent", "Медь", "Вкладка и важная отметка"],
+                ["primary", "Олива", "Навигация и источник"],
+                ["primary-fill", "Лайм", "Основное действие"],
               ] as const
             ).map(([token, name, hint]) => (
               <div className="specimen-swatch" key={token}>
@@ -76,6 +103,33 @@ function DesignSystem() {
             ))}
           </div>
         </section>
+        <section
+          className="specimen-section"
+          aria-labelledby="queue-components-heading"
+        >
+          <div className="specimen-label">
+            <span>К</span>
+            <h2 id="queue-components-heading">Компоненты рабочей очереди</h2>
+          </div>
+          <p className="specimen-component-note">
+            Учебные числа. Здесь работает тот же QueueLens, что в сервисе;
+            нажатие меняет сообщение примера.
+          </p>
+          <QueueLens
+            items={[
+              { label: "Всего документов", value: 12 },
+              { label: "Без поручения", value: 3 },
+              { label: "Просрочено", value: 1, danger: true },
+              { label: "Ожидают ответа", value: 2 },
+            ].map((item) => ({
+              ...item,
+              action: () => setMessage(`Учебный отбор: ${item.label}`),
+            }))}
+          />
+          <div className="specimen-feedback" role="status">
+            {message || "Выберите срез очереди выше"}
+          </div>
+        </section>
         <section className="specimen-section" aria-labelledby="type-heading">
           <div className="specimen-label">
             <span>02</span>
@@ -83,11 +137,13 @@ function DesignSystem() {
           </div>
           <div className="specimen-type">
             <div>
-              <small>Literata · заголовки</small>
-              <p className="specimen-headline">Смысл — в деталях дела.</p>
+              <small>Onest · заголовки</small>
+              <p className="specimen-headline">
+                Проверить. Сохранить. Продолжить.
+              </p>
             </div>
             <div>
-              <small>Golos Text · рабочий текст</small>
+              <small>Onest · рабочий текст</small>
               <p>
                 Проверьте реквизиты, сверьте документ с источником и назначьте
                 следующий шаг.
@@ -239,21 +295,64 @@ function DesignSystem() {
             <h2 id="brand-heading">Знак и подпись</h2>
           </div>
           <div className="specimen-brand">
-            <BrandMark />
+            <BrandMark size={64} />
             <span className="brand-text">
               <strong>ЭнергоДело</strong>
               <small>Судебные документы</small>
             </span>
             <p>
-              Лист с корешком, буква «Э» из строк и небольшая закладка. Один
-              знак в меню, на телефоне и во вкладке браузера.
+              Две встречные формы и диагональный просвет. Знак работает без
+              подложки; геометрия одинакова в шапке и во вкладке браузера.
             </p>
           </div>
         </section>
+        <section className="specimen-section" aria-label="Проверка знака">
+          <h2>Один силуэт в разных размерах</h2>
+          <div className="brand-proof">
+            {[16, 24, 32, 48, 64].map((size) => (
+              <div key={size}>
+                <BrandMark size={size} />
+                <small>{size} px</small>
+              </div>
+            ))}
+            <div className="brand-proof-dark">
+              <BrandMark size={48} />
+              <small>Тёмный фон</small>
+            </div>
+            <div>
+              <BrandMark size={48} monochrome />
+              <small>Один цвет</small>
+            </div>
+          </div>
+          <a
+            className="legal-text-button"
+            href="/favicon.svg"
+            download="energo-delo.svg"
+          >
+            Скачать SVG знака ↗
+          </a>
+          <div className="document-stamp-proof">
+            {[
+              "court_order",
+              "execution_writ",
+              "fssp",
+              "legal_act",
+              "unknown",
+            ].map((type) => (
+              <DocumentStamp type={type} key={type} />
+            ))}
+          </div>
+        </section>
+        <p className="specimen-component-note">
+          Шрифт Onest · SIL Open Font License 1.1 ·{" "}
+          <a href="/licenses/onest-OFL.txt">текст лицензии</a>. Знак и
+          визуальные компоненты созданы в этом репозитории. Radix управляет
+          фокусом диалогов и вкладок.
+        </p>
         <AppearanceSettings value={appearance} onChange={changeAppearance} />
       </main>
       <footer className="specimen-footer">
-        <span>ЭнергоДело / Поля дела / Версия 1</span>
+        <span>ЭнергоДело / Маршрут / Компоненты и источники</span>
         <a href="/">
           Вернуться к работе <ArrowUpRight size={13} />
         </a>

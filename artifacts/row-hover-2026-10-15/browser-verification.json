@@ -1,0 +1,56 @@
+{
+  "source_commit": "aad0a931c38c14e0db495e50d2c6ba726c35cfb8",
+  "desktop": {
+    "buttonRight": 1372,
+    "checkboxLeft": 116,
+    "columns": 5,
+    "hover": true,
+    "leftGutter": 12,
+    "leftRadius": "12px 0px 0px 12px",
+    "overflow": false,
+    "rightGutter": 12,
+    "rightRadius": "0px 12px 12px 0px",
+    "width": 1440
+  },
+  "mobile": {
+    "background": "rgba(245, 247, 241, 0.855)",
+    "leftGutter": 8,
+    "overflow": false,
+    "rightGutter": 8,
+    "width": 390
+  },
+  "tablet": {
+    "background": "rgb(245, 247, 241)",
+    "buttonRight": 854.7109375,
+    "checkboxLeft": 94,
+    "columns": 5,
+    "hover": true,
+    "leftPadding": "12px",
+    "leftRadius": "12px 0px 0px 12px",
+    "overflow": false,
+    "rect": {
+      "bottom": 503.953125,
+      "height": 108.296875,
+      "left": 82,
+      "right": 866,
+      "top": 395.65625,
+      "width": 784,
+      "x": 82,
+      "y": 395.65625
+    },
+    "rightPadding": "12px",
+    "rightRadius": "0px 12px 12px 0px",
+    "width": 900
+  },
+  "selected": {
+    "background": "rgb(245, 247, 241)",
+    "checked": true,
+    "hover": false
+  },
+  "keyboard": {
+    "focusWithin": true,
+    "focused": "Открыть поручение: bulk-demo-order.pdf"
+  },
+  "openActionWorks": true,
+  "console": []
+}

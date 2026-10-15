@@ -141,16 +141,29 @@ describe("Рабочая очередь юриста", () => {
     expect(
       screen.getByRole("region", { name: "Карточка юридической работы" }),
     ).toHaveFocus();
+    await userEvent.click(screen.getByText("Сверить реквизиты и источники"));
     expect(screen.getByText("Требует проверки")).toBeVisible();
-    await userEvent.click(screen.getByText("Источник · стр. 2"));
+    await userEvent.click(screen.getByText("Показать источник · стр. 2"));
     expect(screen.getByText("Просит взыскать 12000 рублей")).toBeVisible();
     await userEvent.click(
       screen.getByRole("button", { name: "Открыть оригинал и поля" }),
     );
     expect(onOpen).toHaveBeenCalledWith("doc-1");
+    expect(
+      screen.queryByRole("table", { name: "Документы: В работе" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Закрыть поручение" }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Открыть поручение: Приказ.pdf" }),
+      ).toHaveFocus(),
+    );
     const filters = within(
       screen.getByRole("region", { name: "Фильтры рабочей очереди" }),
     );
+    await userEvent.click(filters.getByText("Фильтры и подборки"));
     await userEvent.click(filters.getByText("Дополнительные фильтры"));
     await userEvent.selectOptions(
       filters.getByLabelText("Приоритет"),
@@ -169,7 +182,7 @@ describe("Рабочая очередь юриста", () => {
       callsTo(api, "/legal-workspace").at(-1)?.url.searchParams.get("page"),
     ).toBe("1");
     // Свернутые условия остаются видимыми и удаляются без раскрытия панели.
-    await userEvent.click(filters.getByText("Дополнительные фильтры"));
+    await userEvent.click(filters.getByText("Фильтры и подборки"));
     expect(filters.getByLabelText("Приоритет")).not.toBeVisible();
     await userEvent.click(
       filters.getByRole("button", {
@@ -425,4 +438,31 @@ it("сохраняет явный выбор между страницами и 
     { document_id: "doc-1", task_id: task.id, revision: task.revision },
     { document_id: "doc-2", task_id: "task-2", revision: 7 },
   ]);
+});
+
+it("не теряет набранный пункт проверки при сохранении формы", async () => {
+  const api = mockApi({});
+  const dirty = vi.fn();
+  render(
+    <LegalTaskEditor
+      item={item}
+      options={options}
+      onSaved={() => {}}
+      notify={() => {}}
+      onDirtyChange={dirty}
+    />,
+  );
+  await userEvent.type(
+    screen.getByLabelText("Новый пункт проверки"),
+    "Запросить оригинал",
+  );
+  expect(dirty).toHaveBeenLastCalledWith(true);
+  await userEvent.click(
+    screen.getByRole("button", { name: "Сохранить поручение" }),
+  );
+  expect(screen.getByRole("alert")).toHaveTextContent("Нажмите «Добавить»");
+  expect(screen.getByLabelText("Новый пункт проверки")).toHaveValue(
+    "Запросить оригинал",
+  );
+  expect(callsTo(api, "/legal-tasks/task-1")).toHaveLength(0);
 });

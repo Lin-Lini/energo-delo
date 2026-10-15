@@ -1,0 +1,174 @@
+{
+  "source_commit": "19e8dd4df28ca0e2f2734cea41b90690d0d77f84",
+  "checked_at_utc": "2026-10-14T23:31:44.279356+00:00",
+  "status": "passed",
+  "scope": "Frontend design iteration, not a full accessibility or legal audit",
+  "frontend_tests": {
+    "host": 82,
+    "docker_node22": 82,
+    "test_files": 16
+  },
+  "browser": {
+    "widths_without_horizontal_overflow": [
+      390,
+      900,
+      1440
+    ],
+    "queue_documents_shown": 4,
+    "own_brand_symbol_and_favicon": true,
+    "case_identity_visible": true,
+    "facts_and_saved_quote_open": true,
+    "original_document_image_open": true,
+    "dirty_note_preserved_after_cancel": true,
+    "unsaved_probe_never_saved_to_server": true,
+    "mobile_save_panel_bottom": 768,
+    "mobile_viewport_height": 844,
+    "light_and_dark_theme_checked": true,
+    "reduced_motion_disables_ready_animation": true,
+    "preferences_restored": "system theme and motion",
+    "console_warnings_and_errors": 0
+  },
+  "contrast_pairs": [
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "colors": [
+        "#ede9dc",
+        "#222a21"
+      ],
+      "ratio": 12.17,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "text-2",
+      "background": "surface",
+      "colors": [
+        "#c3c6b7",
+        "#222a21"
+      ],
+      "ratio": 8.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "text-3",
+      "background": "surface",
+      "colors": [
+        "#a1ad9b",
+        "#222a21"
+      ],
+      "ratio": 6.31,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "primary",
+      "background": "surface",
+      "colors": [
+        "#a0c7ae",
+        "#222a21"
+      ],
+      "ratio": 7.93,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-primary",
+      "background": "primary-fill",
+      "colors": [
+        "#28361d",
+        "#d9ef6b"
+      ],
+      "ratio": 10.09,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "border-strong",
+      "background": "surface",
+      "colors": [
+        "#71826e",
+        "#222a21"
+      ],
+      "ratio": 3.6,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "surface",
+      "colors": [
+        "#252e28",
+        "#ffffff"
+      ],
+      "ratio": 14.0,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "text-2",
+      "background": "surface",
+      "colors": [
+        "#53604f",
+        "#ffffff"
+      ],
+      "ratio": 6.66,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "text-3",
+      "background": "surface",
+      "colors": [
+        "#626f5b",
+        "#ffffff"
+      ],
+      "ratio": 5.32,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "primary",
+      "background": "surface",
+      "colors": [
+        "#4b6532",
+        "#ffffff"
+      ],
+      "ratio": 6.55,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "on-primary",
+      "background": "primary-fill",
+      "colors": [
+        "#28361d",
+        "#d9ef6b"
+      ],
+      "ratio": 10.09,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "border-strong",
+      "background": "surface",
+      "colors": [
+        "#89967c",
+        "#ffffff"
+      ],
+      "ratio": 3.13,
+      "minimum": 3
+    }
+  ],
+  "contrast_scope": "Computed foreground/background tokens only; not a full WCAG audit",
+  "runtime": {
+    "docker_healthy": true,
+    "frontend_sources_verified": 84,
+    "served_resources_verified": 28,
+    "persistence": "Five documents and five tasks exactly preserved including checksums, facts, deadlines, revisions and audit"
+  },
+  "paid_api_calls": 0,
+  "visual_acceptance": "Pending user review"
+}

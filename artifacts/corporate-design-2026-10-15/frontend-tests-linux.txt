@@ -1,0 +1,47 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 /ui
+
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 4020ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  1872ms
+   ✓ Рабочая очередь юриста > не теряет несохранённую заметку при обнаружении чужой ревизии  491ms
+   ✓ Рабочая очередь юриста > отправляет отметки, результат, ревизию и явное удаление срока  351ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  477ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  519ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 4569ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  1995ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  1026ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  660ms
+   ✓ ignores an older calculation response after the receipt changes  554ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 2568ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  1342ms
+   ✓ retries the same operation ID after a lost response  536ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 933ms
+   ✓ keeps the selected document when changing composition and never writes to the API  456ms
+ ✓ src/App.test.tsx (5 tests) 4375ms
+   ✓ App > открывается на журнале и даёт явное действие для документа  1284ms
+   ✓ App > переключает разделы через меню  673ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  1466ms
+   ✓ требует явного отказа от правок при закрытии карточки  804ms
+ ✓ src/RegistryView.test.tsx (7 tests) 702ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 728ms
+ ✓ src/CopilotView.test.tsx (3 tests) 988ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  372ms
+   ✓ CopilotView > отправляет вопрос по Enter  345ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 535ms
+   ✓ saves multiple named filters and restores each without selecting documents  350ms
+ ✓ src/Navigation.test.tsx (7 tests) 275ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 348ms
+ ✓ src/appearance.test.tsx (3 tests) 289ms
+ ✓ src/MailView.test.tsx (4 tests) 245ms
+ ✓ src/ui.test.tsx (6 tests) 102ms
+ ✓ src/Pagination.test.tsx (5 tests) 142ms
+ ✓ src/QualityView.test.tsx (2 tests) 199ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  23:28:28
+   Duration  20.01s (transform 2.18s, setup 2.34s, collect 5.46s, tests 21.02s, environment 7.37s, prepare 1.38s)

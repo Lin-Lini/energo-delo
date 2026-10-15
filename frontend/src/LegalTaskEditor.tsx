@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertCircle,
   Check,
@@ -27,12 +27,14 @@ type Props = {
   options: WorkspaceOptions;
   onSaved: (task: LegalTask) => void;
   notify: (message: string, error?: boolean) => void;
+  onDirtyChange?: (dirty: boolean) => void;
 };
 export default function LegalTaskEditor({
   item,
   options,
   onSaved,
   notify,
+  onDirtyChange,
 }: Props) {
   const task = item.task;
   const initial = () => ({
@@ -64,6 +66,7 @@ export default function LegalTaskEditor({
       [],
   });
   const [form, setForm] = useState(initial);
+  const [baseline, setBaseline] = useState(() => JSON.stringify(form));
   const [revision, setRevision] = useState(task?.revision ?? 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -72,6 +75,11 @@ export default function LegalTaskEditor({
   );
   const [deadlineDirty, setDeadlineDirty] = useState(false);
   const [point, setPoint] = useState("");
+  const dirty = JSON.stringify(form) !== baseline || !!point.trim();
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+  useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
   const [preset, setPreset] = useState(options.checklists[0]?.id || "empty");
   const canWork =
     options.role === "admin" ||
@@ -96,7 +104,10 @@ export default function LegalTaskEditor({
     setForm((old) => ({ ...old, [key]: value }));
   }
   function reload() {
-    setForm(initial());
+    const fresh = initial();
+    setForm(fresh);
+    setBaseline(JSON.stringify(fresh));
+    setPoint("");
     setRevision(task?.revision ?? 0);
     setError("");
     setCalculation(task?.deadline_calculation || null);
@@ -130,6 +141,12 @@ export default function LegalTaskEditor({
   }
   async function save(event: React.FormEvent) {
     event.preventDefault();
+    if (point.trim()) {
+      setError(
+        "Нажмите «Добавить» у нового пункта проверки или очистите его перед сохранением.",
+      );
+      return;
+    }
     if (!deadlineReady) {
       setError("Дождитесь расчёта и подтвердите исходные сведения о сроке");
       return;
@@ -194,6 +211,7 @@ export default function LegalTaskEditor({
       setRevision(saved.revision);
       setCalculation(saved.deadline_calculation || null);
       setDeadlineDirty(false);
+      setBaseline(JSON.stringify(form));
       onSaved(saved);
       notify(task ? "Поручение сохранено" : "Поручение создано");
     } catch (e) {
@@ -210,9 +228,9 @@ export default function LegalTaskEditor({
       aria-label="Поручение юристу"
       onSubmit={(e) => void save(e)}
     >
-      <div className="legal-section-heading">
+      <div className="legal-section-heading" id="task-parameters">
         <div>
-          <h3>{task ? "Поручение" : "Новое поручение"}</h3>
+          <h3>{task ? "Параметры поручения" : "Новое поручение"}</h3>
           <p>
             {task
               ? `Изменено ${legalDate(task.updated_at)}`
@@ -413,7 +431,7 @@ export default function LegalTaskEditor({
             <strong>Основание:</strong> {task.reason}
           </p>
         )}
-        <div className="legal-check-heading">
+        <div className="legal-check-heading" id="task-result">
           <h3>Проверка по пунктам</h3>
           <span>
             {form.checklist.filter((i) => i.done).length} /{" "}
@@ -538,7 +556,15 @@ export default function LegalTaskEditor({
           </p>
         )}
         <div className="legal-save">
-          <small>Изменения записываются в журнал документа</small>
+          <small role="status">
+            {busy
+              ? "Сохраняем изменения…"
+              : dirty
+                ? "Есть несохранённые изменения"
+                : task
+                  ? "Изменения сохранены"
+                  : "Поручение ещё не создано"}
+          </small>
           <button
             className="button primary"
             disabled={busy || hasConflict || !editable || !deadlineReady}

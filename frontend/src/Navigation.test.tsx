@@ -62,7 +62,7 @@ describe("Sidebar", () => {
     expect(screen.getByText("Готов к работе")).toBeVisible();
   });
 
-  it("переходит в выбранный раздел, а логотип ведёт в реестр", async () => {
+  it("переходит в выбранный раздел, а логотип ведёт в рабочую очередь", async () => {
     const onNavigate = vi.fn();
     render(
       <Sidebar
@@ -77,7 +77,7 @@ describe("Sidebar", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "ЭнергоДело — на главную" }),
     );
-    expect(onNavigate.mock.calls).toEqual([["settings"], ["registry"]]);
+    expect(onNavigate.mock.calls).toEqual([["settings"], ["legal"]]);
   });
 });
 
@@ -97,7 +97,10 @@ describe("BottomNav", () => {
       .map((button) => button.textContent);
     expect(labels).toEqual(NAV_ITEMS.map((item) => item.shortLabel));
 
-    await userEvent.click(screen.getByRole("button", { name: "Качество" }));
-    expect(onNavigate).toHaveBeenCalledWith("quality");
+    expect(
+      screen.queryByRole("button", { name: /Качество/ }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Настройки" }));
+    expect(onNavigate).toHaveBeenCalledWith("settings");
   });
 });

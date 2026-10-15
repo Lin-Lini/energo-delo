@@ -1,6 +1,5 @@
-import { Fragment } from "react";
+import BrandMark from "./BrandMark";
 import {
-  Activity,
   LayoutList,
   Mail,
   MessageSquare,
@@ -9,7 +8,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Overview, PageName } from "./types";
-import BrandMark from "./BrandMark";
 
 type NavItem = {
   page: PageName;
@@ -38,12 +36,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: MessageSquare,
   },
   { page: "mail", label: "Почта юристу", shortLabel: "Почта", icon: Mail },
-  {
-    page: "quality",
-    label: "Качество извлечения",
-    shortLabel: "Качество",
-    icon: Activity,
-  },
   {
     page: "settings",
     label: "Настройки",
@@ -98,7 +90,7 @@ export function Sidebar({
     <aside className="sidebar">
       <button
         className="brand"
-        onClick={() => onNavigate("registry")}
+        onClick={() => onNavigate("legal")}
         aria-label="ЭнергоДело — на главную"
       >
         <BrandMark />
@@ -109,35 +101,28 @@ export function Sidebar({
       </button>
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
-        {NAV_ITEMS.map(({ page, label, icon: Icon }, index) => (
-          <Fragment key={page}>
-            {(page === "legal" || page === "quality") && (
-              <span className="sidebar-group-label">
-                {page === "legal" ? "Рабочее пространство" : "Сервис"}
-              </span>
+        {NAV_ITEMS.map(({ page, label, shortLabel, icon: Icon }) => (
+          <button
+            key={page}
+            className="sidebar-link"
+            aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
+            aria-current={
+              view === page || (view === "quality" && page === "settings")
+                ? "page"
+                : undefined
+            }
+            title={label}
+            onClick={() => onNavigate(page)}
+          >
+            <span className="sidebar-link-icon">
+              <Icon size={19} strokeWidth={1.8} />
+              {alerts[page] && <i className="alert-dot" />}
+            </span>
+            <span className="sidebar-link-label">{shortLabel}</span>
+            {!!counters[page] && (
+              <span className="sidebar-counter">{counters[page]}</span>
             )}
-            <button
-              className="sidebar-link"
-              aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
-              aria-current={view === page ? "page" : undefined}
-              title={label}
-              onClick={() => onNavigate(page)}
-            >
-              <span className="sidebar-link-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="sidebar-link-icon">
-                <Icon size={19} strokeWidth={1.8} />
-                {alerts[page] && <i className="alert-dot" />}
-              </span>
-              <span className="sidebar-link-label">
-                {page === "legal" ? "Рабочая очередь" : label}
-              </span>
-              {!!counters[page] && (
-                <span className="sidebar-counter">{counters[page]}</span>
-              )}
-            </button>
-          </Fragment>
+          </button>
         ))}
       </nav>
 
@@ -179,7 +164,11 @@ export function BottomNav({ view, onNavigate, alerts }: NavProps) {
         <button
           key={page}
           className="bottom-nav-link"
-          aria-current={view === page ? "page" : undefined}
+          aria-current={
+            view === page || (view === "quality" && page === "settings")
+              ? "page"
+              : undefined
+          }
           onClick={() => onNavigate(page)}
         >
           <span className="bottom-nav-icon">

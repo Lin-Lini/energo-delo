@@ -1,0 +1,27 @@
+
+> energodelo-web@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 1689 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/visual-directions.html                                       0.75 kB │ gzip:  0.41 kB
+dist/design-system.html                                           0.88 kB │ gzip:  0.46 kB
+dist/index.html                                                   1.28 kB │ gzip:  0.59 kB
+dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2   17.51 kB
+dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2      19.18 kB
+dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2       22.03 kB
+dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2          37.92 kB
+dist/assets/index-CakD9Zj6.css                                    1.27 kB │ gzip:  0.46 kB
+dist/assets/designSystem-Bh39ufJa.css                             3.32 kB │ gzip:  0.91 kB
+dist/assets/visualDirections-Duq6AnqI.css                        19.00 kB │ gzip:  4.26 kB
+dist/assets/index-DLItcDSH.css                                   98.74 kB │ gzip: 17.57 kB
+dist/assets/api-SrHGAzXD.js                                       1.77 kB │ gzip:  0.94 kB
+dist/assets/index-DyIC2ZRg.js                                     5.70 kB │ gzip:  2.17 kB
+dist/assets/designSystem-DHrFvZD_.js                              9.24 kB │ gzip:  3.01 kB
+dist/assets/visualDirections-CULZ_aez.js                         18.38 kB │ gzip:  5.63 kB
+dist/assets/app-CNNzbuBV.js                                     221.04 kB │ gzip: 62.61 kB
+dist/assets/index-Dco0wktr.js                                   234.94 kB │ gzip: 73.08 kB
+✓ built in 2.58s

@@ -1,0 +1,107 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.42kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.8.22
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 0.4s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#4 DONE 1.1s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.8.22
+#2 DONE 2.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 280B done
+#5 DONE 0.0s
+
+#6 [frontend 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1  1/16] FROM docker.io/library/python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 0.0s done
+#7 DONE 0.0s
+
+#8 FROM ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1
+#8 resolve ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 99.31MB 2.0s done
+#9 DONE 2.0s
+
+#10 [frontend 2/6] WORKDIR /ui
+#10 CACHED
+
+#11 [frontend 3/6] COPY frontend/package*.json ./
+#11 CACHED
+
+#12 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#12 CACHED
+
+#13 [frontend 5/6] COPY frontend/ ./
+#13 CACHED
+
+#14 [frontend 6/6] RUN npm run build
+#14 CACHED
+
+#15 [stage-1  8/16] COPY config/models.example.toml config/secrets.example.toml config/
+#15 CACHED
+
+#16 [stage-1  9/16] COPY config/copilot.example.toml config/
+#16 CACHED
+
+#17 [stage-1 10/16] COPY config/app.example.toml config/
+#17 CACHED
+
+#18 [stage-1 14/16] COPY data/legal_markers.txt data/legal_markers.txt
+#18 CACHED
+
+#19 [stage-1  5/16] COPY pyproject.toml uv.lock ./
+#19 CACHED
+
+#20 [stage-1  4/16] WORKDIR /app
+#20 CACHED
+
+#21 [stage-1  6/16] RUN uv sync --frozen --no-dev
+#21 CACHED
+
+#22 [stage-1 11/16] COPY scripts/ scripts/
+#22 CACHED
+
+#23 [stage-1  3/16] COPY --from=ghcr.io/astral-sh/uv:0.8.22 /uv /usr/local/bin/uv
+#23 CACHED
+
+#24 [stage-1  7/16] COPY backend/ backend/
+#24 CACHED
+
+#25 [stage-1 13/16] COPY data/legal_acts/ data/legal_acts/
+#25 CACHED
+
+#26 [stage-1  2/16] RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng libgomp1 && rm -rf /var/lib/apt/lists/*
+#26 CACHED
+
+#27 [stage-1 12/16] COPY data/raw/ data/raw/
+#27 CACHED
+
+#28 [stage-1 15/16] COPY data/knowledge/ data/knowledge/
+#28 CACHED
+
+#29 [stage-1 16/16] COPY --from=frontend /ui/dist frontend/dist/
+#29 DONE 0.1s
+
+#30 exporting to image
+#30 exporting layers 0.1s done
+#30 exporting manifest sha256:a7913cbee76a3cdfce885e1b5d7e554b9822bec4ce0150d5ac61ab7e1b5043e1 done
+#30 exporting config sha256:4d67f9699d7058be15f963c6f1182a01c50ed2fe17ca195ee7dc70dc60293b47 done
+#30 exporting attestation manifest sha256:26cce7ea82bccbbfcc8bea981d655ae8cf676068f4e3a5ab9467d51956713f25 0.0s done
+#30 exporting manifest list sha256:d7d686fb789c8cde13f0cbe5722daf653f01023a1ee3c29d35b525698081de38 done
+#30 naming to docker.io/library/energo-delo:legal-workspace done
+#30 unpacking to docker.io/library/energo-delo:legal-workspace 0.0s done
+#30 DONE 0.2s

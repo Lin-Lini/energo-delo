@@ -756,3 +756,32 @@ progress::-moz-progress-bar {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+.button > svg,
+.icon-button > svg {
+  flex-shrink: 0;
+}
+.search-field input:focus-visible,
+.compose-box textarea:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.chips button {
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 6px 12px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notice,
+.inline-error {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .main :where(button, a, input, select, textarea, summary) {
+    scroll-margin-block: calc(var(--mobile-header-height) + 12px)
+      calc(var(--bottom-nav-height) + 12px);
+  }
+}

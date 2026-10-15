@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, Check, RefreshCw, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, Check, RefreshCw, X } from "lucide-react";
 import { request } from "./api";
 import { BottomNav, MobileHeader, Sidebar, serviceStatus } from "./Navigation";
 import RegistryView from "./RegistryView";
@@ -12,12 +12,13 @@ import SettingsView from "./SettingsView";
 import LegalWorkspace from "./LegalWorkspace";
 import { messageOf } from "./ui";
 import { useAppearance } from "./appearance";
+import UnsavedChangesDialog from "./UnsavedChangesDialog";
 import type { Batch, MailItem, Overview, PageName } from "./types";
 
 type Toast = { message: string; error: boolean };
 
 export default function App() {
-  const [view, setView] = useState<PageName>("registry");
+  const [view, setView] = useState<PageName>("legal");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [batches, setBatches] = useState<Batch[]>([]);
   const [mail, setMail] = useState<MailItem[]>([]);
@@ -31,6 +32,25 @@ export default function App() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [legalDocumentId, setLegalDocumentId] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [legalDirty, setLegalDirty] = useState(false);
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+  const guard = useCallback(
+    (action: () => void) => {
+      if (legalDirty) setPendingAction(() => action);
+      else action();
+    },
+    [legalDirty],
+  );
+  const cancelLeave = useCallback(() => setPendingAction(null), []);
+  useEffect(() => {
+    if (!legalDirty) return;
+    const prevent = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", prevent);
+    return () => window.removeEventListener("beforeunload", prevent);
+  }, [legalDirty]);
 
   const notify = useCallback(
     (message: string, error = false) => setToast({ message, error }),
@@ -72,8 +92,11 @@ export default function App() {
   }, [toast]);
 
   function navigate(page: PageName) {
-    setView(page);
-    window.scrollTo(0, 0);
+    if (page === view) return;
+    guard(() => {
+      setView(page);
+      window.scrollTo(0, 0);
+    });
   }
 
   async function sendMail(ids?: string[]) {
@@ -175,12 +198,23 @@ export default function App() {
               notify={notify}
             />
           )}
-          {view === "quality" && <QualityView onOpen={setOpenDocumentId} />}
+          {view === "quality" && (
+            <>
+              <button
+                className="link-button settings-back"
+                onClick={() => navigate("settings")}
+              >
+                <ArrowLeft size={15} /> Назад в настройки
+              </button>
+              <QualityView onOpen={setOpenDocumentId} />
+            </>
+          )}
           {view === "settings" && (
             <SettingsView
               overview={overview}
               appearance={appearance}
               onAppearanceChange={changeAppearance}
+              onQuality={() => navigate("quality")}
             />
           )}
           {view === "legal" && (
@@ -189,12 +223,26 @@ export default function App() {
               initialDocumentId={legalDocumentId}
               onOpen={setOpenDocumentId}
               notify={notify}
+              guard={guard}
+              onDirtyChange={setLegalDirty}
+              onUpload={() => setUploadOpen(true)}
             />
           )}
         </div>
       </main>
 
       <BottomNav {...navProps} />
+      {pendingAction && (
+        <UnsavedChangesDialog
+          onCancel={cancelLeave}
+          onDiscard={() => {
+            const action = pendingAction;
+            setPendingAction(null);
+            setLegalDirty(false);
+            action();
+          }}
+        />
+      )}
 
       {openDocumentId && (
         <DocumentViewer

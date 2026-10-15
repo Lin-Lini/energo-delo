@@ -1,0 +1,41 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 <workspace>/frontend
+
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 1804ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  636ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  347ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 2889ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  946ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  662ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  473ms
+   ✓ ignores an older calculation response after the receipt changes  525ms
+ ✓ src/CopilotView.test.tsx (3 tests) 878ms
+   ✓ CopilotView > отправляет вопрос по Enter  321ms
+ ✓ src/App.test.tsx (5 tests) 1943ms
+   ✓ App > открывается на журнале и даёт явное действие для документа  326ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  845ms
+   ✓ требует явного отказа от правок при закрытии карточки  522ms
+ ✓ src/RegistryView.test.tsx (7 tests) 646ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 817ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  452ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 775ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 756ms
+   ✓ keeps the selected document when changing composition and never writes to the API  335ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 549ms
+   ✓ saves multiple named filters and restores each without selecting documents  368ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 376ms
+ ✓ src/appearance.test.tsx (3 tests) 283ms
+ ✓ src/QualityView.test.tsx (2 tests) 264ms
+ ✓ src/Navigation.test.tsx (7 tests) 264ms
+ ✓ src/MailView.test.tsx (4 tests) 319ms
+ ✓ src/ui.test.tsx (6 tests) 128ms
+ ✓ src/Pagination.test.tsx (5 tests) 176ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  02:27:27
+   Duration  15.93s (transform 701ms, setup 2.22s, collect 3.53s, tests 12.87s, environment 6.81s, prepare 1.36s)

@@ -32,6 +32,9 @@
 }
 
 .mail-list {
+  min-width: 0;
+  padding: 0 8px 8px;
+  scroll-padding: 8px;
   max-height: 760px;
   border-right: 1px solid var(--border);
   overflow: auto;
@@ -44,6 +47,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-inline: -8px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
@@ -57,9 +61,10 @@
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  padding: 12px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--border);
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   background: none;
   text-align: left;
   transition: background-color 0.12s;
@@ -94,6 +99,10 @@
 }
 
 .mail-item strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 550;
   line-height: 1.35;
 }
@@ -263,5 +272,39 @@
 
   .mail-preview-head {
     flex-direction: column;
+  }
+}
+
+.mail-item strong,
+.mail-preview-head h2,
+.mail-reason strong,
+.attachment strong {
+  overflow-wrap: anywhere;
+}
+.mail-preview-head {
+  flex-wrap: wrap;
+}
+.mail-preview-head h2 {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.mail-preview-head .button {
+  flex: none;
+}
+.mail-item-file > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mail-item-top {
+  flex-wrap: wrap;
+}
+.mail-reason > svg,
+.attachment > svg {
+  flex: none;
+}
+@media (max-width: 767px) {
+  .mail-preview-head h2 {
+    flex-basis: auto;
   }
 }

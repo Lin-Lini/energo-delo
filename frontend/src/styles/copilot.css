@@ -4,8 +4,9 @@
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 16px;
-  height: calc(100vh - 180px);
-  min-height: 520px;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
 }
 
 .copilot-picker {
@@ -16,6 +17,7 @@
 }
 
 .copilot-picker-head {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -66,8 +68,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-height: 0;
+  padding: 4px;
+  scroll-padding: 4px;
   overflow: auto;
 }
 
@@ -247,6 +251,7 @@
 }
 
 .copilot-compose {
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -355,5 +360,29 @@
     bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
     padding: 10px 12px 12px;
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+@media (min-width: 768px) {
+  .page:has(.copilot) {
+    height: calc(100dvh - var(--desktop-header-height));
+    padding-bottom: 28px;
+  }
+  .page:has(.copilot) > :not(.copilot) {
+    flex: none;
+  }
+  .copilot {
+    flex: 1;
+  }
+}
+.copilot-question,
+.copilot-answer,
+.copilot-source {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .copilot-compose {
+    bottom: calc(var(--bottom-nav-height) + 8px + env(safe-area-inset-bottom));
   }
 }
