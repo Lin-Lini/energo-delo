@@ -18,6 +18,7 @@ from app.integrations.gateway import call_connector
 from app.model_client import ModelClient, ModelError
 from app.privacy import personal_hints
 from app.privacy_client import PrivacyUnavailable, protect
+from app.source_index import occurrences, retrieve, text_hash
 from app.store import Store, now
 from app.workflow import AGENTS, Trace
 
@@ -57,6 +58,10 @@ class Source(BaseModel):
     field: str | None = None
     kind: Literal["registry", "document", "guidance", "calculation"]
     text: str
+    revision: int | None = None
+    start: int | None = None
+    end: int | None = None
+    page_text_sha256: str | None = None
 
 
 class Citation(BaseModel):
@@ -78,24 +83,47 @@ class NumericEvidenceError(ValueError):
 
 
 def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple[list[Source], bool]:
-    sources, used, limited = [], 0, False
+    sources, used, limited, seen = [], 0, False, set()
 
-    def add(row, kind, text, page=None, field=None):
+    def add(row, kind, text, page=None, field=None, start=None):
         nonlocal used, limited
+        text = text[:800]
+        page_data = next((p for p in row["result"]["pages"] if p["number"] == page), None)
+        if kind == "document":
+            if not page_data:
+                return
+            if start is None:
+                matches = list(occurrences(page_data["text"], text))
+                if not matches:
+                    return  # A stitched marker summary is not a verbatim document source.
+                left, right = matches[0]
+                text = page_data["text"][left:right][:800]
+                if len(matches) == 1:
+                    start = left
+            elif page_data["text"][start : start + len(text)] != text:
+                return
+        key = (row["id"], kind, page, field, text, start)
+        if key in seen:
+            return
         source = Source(
             id=f"S{len(sources) + 1:03d}",
             document_id=row["id"],
             filename=Path(row["filename"]).name,
+            revision=row["revision"],
             page=page,
             field=field,
             kind=kind,
-            text=text[:800],
+            text=text,
+            start=start,
+            end=start + len(text) if start is not None else None,
+            page_text_sha256=text_hash(page_data["text"]) if page_data else None,
         )
         size = len(source.model_dump_json())
         if used + size > max_chars:
             limited = True
         else:
             sources.append(source)
+            seen.add(key)
             used += size
 
     for row in rows:
@@ -105,6 +133,14 @@ def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple
             "registry",
             f"Состояние реестра: {row['status']}; revision={row['revision']}; требует юриста={result['needs_lawyer']}.",
         )
+    # Reserve evidence space before registry fields can exhaust the budget. Every page is searched.
+    ranked = retrieve(rows, question)
+    for row, page, start, end in ranked[:10]:
+        add(row, "document", page["text"][start:end], page=page["number"], start=start)
+    if len(ranked) > 10:
+        limited = True
+    for row in rows:
+        result = row["result"]
         for issue in result["issues"]:
             add(row, "registry", issue["message"], field=issue.get("field"))
         for marker in result["markers"]:
@@ -139,11 +175,25 @@ def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple
             evidence = value.get("evidence") or {}
             quote = evidence.get("quote", "")
             page = next((p for p in result["pages"] if p["number"] == evidence.get("page")), None)
-            if quote and page and quote in page["text"]:
+            if quote and page:
                 add(row, "document", quote, page=page["number"], field=key)
-        for page in result["pages"][:2]:
-            if page["text"].strip():
-                add(row, "document", page["text"].strip(), page=page["number"])
+    for row in rows:
+        for page in row["result"]["pages"]:
+            spans = sorted(
+                (s.start, s.end)
+                for s in sources
+                if s.document_id == row["id"]
+                and s.page == page["number"]
+                and s.kind == "document"
+                and s.start is not None
+            )
+            cursor = 0
+            for start, end in spans:
+                if page["text"][cursor:start].strip():
+                    limited = True
+                cursor = max(cursor, end)
+            if page["text"][cursor:].strip():
+                limited = True
     return sources, limited
 
 
@@ -433,6 +483,11 @@ class CopilotService:
                 "sources": [s.model_dump() for s in sources],
                 "actions": actions,
                 "context_limited": limited,
+                "search_scope": {
+                    "pages_searched": sum(len(r["result"]["pages"]) for r in rows),
+                    "documents_searched": len(rows),
+                    "method": "lexical-all-pages-v1",
+                },
                 "model_run": model_run,
             }
         response["trace"] = trace.events

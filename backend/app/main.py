@@ -29,6 +29,7 @@ from app.model_client import ModelClient
 from app.pdf_reader import render_page
 from app.pipeline import Worker
 from app.runtime_keys import runtime_key
+from app.source_index import source_router
 from app.store import RevisionConflict, Store
 from app.validation import validate_result, validate_value
 from app.work_items import WorkService, work_router
@@ -228,12 +229,19 @@ def create_app(config: Settings = settings, run_worker: bool = True) -> FastAPI:
     ):
         return store.list_documents(page, page_size, query, status, document_type)
 
+    app.include_router(source_router(store, config.cache_dir))
+
     @app.get("/api/documents/{doc_id}")
     def document(doc_id: str):
         row = get_document(doc_id)
         summary = store.document_summary(doc_id)
         return summary | {
-            "result": row["result"],
+            "result": (
+                row["result"]
+                | {"pages": [{k: v for k, v in p.items() if k != "words"} for p in row["result"]["pages"]]}
+            )
+            if row["result"]
+            else None,
             "audit": row["audit"],
             "reviewed": bool(row["reviewed"]),
             "error": row["error"],
