@@ -38,8 +38,9 @@ import ReviewChecklist, { BackToReview } from "./ReviewChecklist";
 import { buildReviewPlan, type ReviewStep } from "./reviewPlan";
 import UnsavedChangesDialog from "./UnsavedChangesDialog";
 import { fieldSource } from "./documentSources";
+import ParticipantsPanel from "./ParticipantsPanel";
 
-type Tab = "fields" | "markers" | "search" | "audit";
+type Tab = "fields" | "participants" | "markers" | "search" | "audit";
 type FieldFilter = "all" | "attention" | "missing" | "review";
 
 /** Служебные колонки, которые сотрудник не редактирует. */
@@ -56,6 +57,7 @@ const AUDIT_ACTIONS: Record<string, string> = {
   edit: "Исправлены значения полей",
   processed: "Обработка завершена",
   task_bulk_applied: "Пакетное изменение поручения",
+  participant_selected: "Выбран должник для реестра",
 };
 
 const isMissing = (field: Field) => field.value === null || field.value === "";
@@ -99,10 +101,12 @@ export default function DocumentViewer({
   const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
   const [reviewStepId, setReviewStepId] = useState<string | null>(null);
   const [confirmClose, setConfirmClose] = useState(false);
+  const [participantDraft, setParticipantDraft] = useState(false);
+  const [participantBusy, setParticipantBusy] = useState(false);
   const pendingNavigation = useRef<() => void>(() => {});
   function navigateSafely(action: () => void) {
-    if (saving || confirmClose) return;
-    if (Object.keys(edits).length) {
+    if (saving || participantBusy || confirmClose) return;
+    if (Object.keys(edits).length || participantDraft) {
       pendingNavigation.current = action;
       setConfirmClose(true);
     } else action();
@@ -114,14 +118,19 @@ export default function DocumentViewer({
   useDialog(panel, closeSafely);
 
   useEffect(() => {
-    if (!Object.keys(edits).length) return;
+    if (!Object.keys(edits).length && !participantDraft) return;
     const preventLoss = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
     };
     window.addEventListener("beforeunload", preventLoss);
     return () => window.removeEventListener("beforeunload", preventLoss);
-  }, [edits]);
+  }, [edits, participantDraft]);
+
+  function switchTab(next: Tab) {
+    if (participantDraft) navigateSafely(() => setTab(next));
+    else if (!participantBusy) setTab(next);
+  }
 
   const refresh = useCallback(async () => {
     try {
@@ -188,6 +197,8 @@ export default function DocumentViewer({
       });
       setEdits({});
       setEditing(null);
+      setAnchor(null);
+      setSelectedField(null);
       await refresh();
       onChange();
       notify(
@@ -491,15 +502,22 @@ export default function DocumentViewer({
                   <button
                     role="tab"
                     aria-selected={tab === "fields"}
-                    onClick={() => setTab("fields")}
+                    onClick={() => switchTab("fields")}
                   >
                     Поля{" "}
                     <span className="segmented-count">{fields.length}</span>
                   </button>
                   <button
                     role="tab"
+                    aria-selected={tab === "participants"}
+                    onClick={() => switchTab("participants")}
+                  >
+                    Участники
+                  </button>
+                  <button
+                    role="tab"
                     aria-selected={tab === "markers"}
-                    onClick={() => setTab("markers")}
+                    onClick={() => switchTab("markers")}
                   >
                     Юристу{" "}
                     <span className="segmented-count">
@@ -509,14 +527,14 @@ export default function DocumentViewer({
                   <button
                     role="tab"
                     aria-selected={tab === "search"}
-                    onClick={() => setTab("search")}
+                    onClick={() => switchTab("search")}
                   >
                     Поиск
                   </button>
                   <button
                     role="tab"
                     aria-selected={tab === "audit"}
-                    onClick={() => setTab("audit")}
+                    onClick={() => switchTab("audit")}
                   >
                     История
                   </button>
@@ -578,6 +596,7 @@ export default function DocumentViewer({
                           reviewed={document.reviewed}
                           onSelect={selectReviewStep}
                           onSearch={() => setTab("search")}
+                          onParticipants={() => switchTab("participants")}
                         />
                         {(result?.issues.length || 0) > 0 && (
                           <details className="issues">
@@ -753,6 +772,31 @@ export default function DocumentViewer({
                     </>
                   )}
 
+                  {tab === "participants" && result && (
+                    <ParticipantsPanel
+                      id={id}
+                      revision={document.revision}
+                      hasFieldEdits={hasEdits}
+                      onSource={(target) => {
+                        setSelectedField(null);
+                        showSource(target);
+                      }}
+                      onSaved={async () => {
+                        setAnchor(null);
+                        setSelectedField(null);
+                        setMobilePane("data");
+                        await refresh();
+                        onChange();
+                        notify(
+                          "Должник для реестра выбран. Проверьте обновлённые реквизиты.",
+                        );
+                      }}
+                      onDirty={setParticipantDraft}
+                      onBusy={setParticipantBusy}
+                      onRefresh={refresh}
+                    />
+                  )}
+
                   {tab === "audit" && (
                     <>
                       <ol className="audit-list">
@@ -805,7 +849,9 @@ export default function DocumentViewer({
                   )}
                   <button
                     className="button secondary"
-                    disabled={!hasEdits || saving}
+                    disabled={
+                      !hasEdits || saving || participantBusy || participantDraft
+                    }
                     onClick={() => void save(false)}
                   >
                     {saving ? (
@@ -817,7 +863,13 @@ export default function DocumentViewer({
                   </button>
                   <button
                     className="button primary"
-                    disabled={saving || !result || inProgress}
+                    disabled={
+                      saving ||
+                      !result ||
+                      inProgress ||
+                      participantBusy ||
+                      participantDraft
+                    }
                     onClick={() => void save(true)}
                   >
                     <CheckCheck size={16} />

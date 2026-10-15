@@ -9,6 +9,7 @@ export default function ReviewChecklist({
   reviewed,
   onSelect,
   onSearch,
+  onParticipants,
 }: {
   steps: ReviewStep[];
   activeId: string | null;
@@ -16,6 +17,7 @@ export default function ReviewChecklist({
   reviewed: boolean;
   onSelect: (step: ReviewStep | null) => void;
   onSearch: () => void;
+  onParticipants?: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const index = steps.findIndex((s) => s.id === activeId);
@@ -92,6 +94,15 @@ export default function ReviewChecklist({
             <Search size={14} />
             Поиск по всем страницам
           </button>
+          {onParticipants &&
+            (active.id === "participants" ||
+              active.fields.some((k) =>
+                ["фио", "инн", "дата рождения", "DbtrName"].includes(k),
+              )) && (
+              <button className="link-button" onClick={onParticipants}>
+                Открыть карточки участников →
+              </button>
+            )}
         </>
       ) : (
         <ol className="review-route-list">
