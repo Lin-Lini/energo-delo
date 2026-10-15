@@ -102,13 +102,13 @@ def native_words(page, text: str, sort: bool) -> list[SourceWord]:
     return words
 
 
-def ocr_data(image, psm: int, width: int, height: int):
+def ocr_data(image, psm: int, width: int, height: int, *, timeout=90):
     data = pytesseract.image_to_data(
         image,
         lang="rus+eng",
         config=f"--psm {psm}",
         output_type=pytesseract.Output.DICT,
-        timeout=90,
+        timeout=timeout,
     )
     chunks, words, confidences, previous, length = [], [], [], None, 0
     for j, raw in enumerate(data["text"]):

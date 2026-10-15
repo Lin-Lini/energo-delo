@@ -183,11 +183,12 @@ def test_workflow_fixed_stages_and_no_local_model_call(tmp_path):
     assert [r["node"] for r in result.workflow_trace] == [
         "reader",
         "extractor.rules",
+        "reader.refine",
         "legal",
         "extractor.model",
         "verifier",
     ]
-    assert result.workflow_trace[3]["status"] == "skipped"
+    assert result.workflow_trace[4]["status"] == "skipped"
     assert result.fields and result.workflow_trace[0]["source_sha256"]
 
 

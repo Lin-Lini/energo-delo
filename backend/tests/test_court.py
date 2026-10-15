@@ -177,7 +177,9 @@ def test_normalization_handles_anonymized_surnames(source, expected):
     assert normalize_name(source) == expected
 
 
-@pytest.mark.parametrize("source", ["31.02.2024", "35.01.2026", "10.10.0026", "unknown"])
+@pytest.mark.parametrize(
+    "source", ["31.02.2024", "35.01.2026", "10.10.0026", "01.11.20217", "123.01.2026", "unknown"]
+)
 def test_invalid_dates_remain_missing(source):
     assert parse_date(source) is None
 
