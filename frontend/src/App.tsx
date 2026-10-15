@@ -13,7 +13,13 @@ import LegalWorkspace from "./LegalWorkspace";
 import { messageOf } from "./ui";
 import { useAppearance } from "./appearance";
 import UnsavedChangesDialog from "./UnsavedChangesDialog";
-import type { Batch, MailItem, Overview, PageName } from "./types";
+import type {
+  Batch,
+  MailItem,
+  Overview,
+  PageName,
+  SourceTarget,
+} from "./types";
 
 type Toast = { message: string; error: boolean };
 
@@ -26,6 +32,11 @@ export default function App() {
   const [lastUpdate, setLastUpdate] = useState(0);
   const [sendingMail, setSendingMail] = useState(false);
   const [openDocumentId, setOpenDocumentId] = useState<string | null>(null);
+  const [openSource, setOpenSource] = useState<SourceTarget | null>(null);
+  const openDocument = useCallback((id: string, source?: SourceTarget) => {
+    setOpenSource(source || null);
+    setOpenDocumentId(id);
+  }, []);
   const [copilotDocumentId, setCopilotDocumentId] = useState<string | null>(
     null,
   );
@@ -173,7 +184,7 @@ export default function App() {
               batches={batches}
               lastUpdate={lastUpdate}
               sendingMail={sendingMail}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               onUpload={() => setUploadOpen(true)}
               onRefresh={handleChange}
               onSendToLawyer={sendMail}
@@ -183,7 +194,7 @@ export default function App() {
           {view === "copilot" && (
             <CopilotView
               initialDocumentId={copilotDocumentId}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               onMail={() => navigate("mail")}
             />
           )}
@@ -194,7 +205,7 @@ export default function App() {
               busy={sendingMail}
               local={overview?.mail_mode !== "smtp"}
               onSend={() => void sendMail()}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               notify={notify}
             />
           )}
@@ -206,7 +217,7 @@ export default function App() {
               >
                 <ArrowLeft size={15} /> Назад в настройки
               </button>
-              <QualityView onOpen={setOpenDocumentId} />
+              <QualityView onOpen={openDocument} />
             </>
           )}
           {view === "settings" && (
@@ -221,7 +232,7 @@ export default function App() {
             <LegalWorkspace
               lastUpdate={lastUpdate}
               initialDocumentId={legalDocumentId}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               notify={notify}
               guard={guard}
               onDirtyChange={setLegalDirty}
@@ -246,7 +257,9 @@ export default function App() {
 
       {openDocumentId && (
         <DocumentViewer
+          key={openDocumentId}
           id={openDocumentId}
+          source={openSource}
           onClose={closeDocument}
           onChange={handleChange}
           notify={notify}

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import DocumentViewer from "./DocumentViewer";
@@ -179,5 +179,76 @@ describe("DocumentViewer", () => {
     expect(
       await screen.findByText("Не удалось открыть документ"),
     ).toBeVisible();
+  });
+});
+
+it("из поиска открывает совпадение на последней странице и выделяет его", async () => {
+  const detail = makeDetail({ pages_count: 3 });
+  detail.result!.pages.push({
+    number: 3,
+    text: "Итого 5000 руб.",
+    method: "text",
+    confidence: 1,
+  });
+  const match = {
+    page: 3,
+    start: 6,
+    end: 10,
+    quote: "5000",
+    page_text_sha256: "a".repeat(64),
+    snippet: { text: "Итого 5000 руб.", start: 6, end: 10 },
+    boxes: [[0.1, 0.8, 0.2, 0.83]],
+  };
+  mockApi({
+    "GET /documents/doc-1": detail,
+    "POST /documents/doc-1/source/search": {
+      matches: [match],
+      total: 1,
+      offset: 0,
+      pages_searched: 3,
+      empty_pages: 0,
+    },
+    "POST /documents/doc-1/source/locate": {
+      matches: [match],
+      total: 1,
+      page: 3,
+      original_available: true,
+    },
+  });
+  renderViewer();
+  await screen.findByText("Иванова");
+  await userEvent.click(screen.getByRole("tab", { name: "Поиск" }));
+  await userEvent.type(screen.getByRole("searchbox"), "5000{Enter}");
+  await userEvent.click(
+    await screen.findByRole("button", { name: /Страница 3/ }),
+  );
+  const image = screen.getByRole("img", { name: /Страница 3 документа/ });
+  expect(image).toHaveAttribute("src", "/api/documents/doc-1/pages/3");
+  fireEvent.load(image);
+  expect(
+    await screen.findByRole("img", { name: "Выделенный фрагмент источника" }),
+  ).toBeVisible();
+  expect(screen.getByText("Стр. 3 из 3")).toBeVisible();
+});
+
+it("увеличивает оригинал без растягивания диалога", async () => {
+  mockApi({ "GET /documents/doc-1": makeDetail() });
+  const { container } = render(
+    <DocumentViewer
+      id="doc-1"
+      onClose={vi.fn()}
+      onChange={vi.fn()}
+      notify={vi.fn()}
+      onCopilot={vi.fn()}
+    />,
+  );
+  await screen.findByText("Иванова");
+  await userEvent.selectOptions(
+    screen.getByRole("combobox", { name: "Масштаб оригинала" }),
+    "2",
+  );
+  expect(container.querySelector(".source-sheet")).toHaveStyle({
+    width: "200%",
+    maxWidth: "1560px",
   });
 });

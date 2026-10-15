@@ -122,3 +122,44 @@ describe("CopilotView", () => {
     });
   });
 });
+
+it("открывает цитату помощника на нужной странице с точными границами", async () => {
+  const source = {
+    ...answer.sources[0],
+    text: "😀 Сумма 5000 руб.",
+    start: 1000,
+    end: 1017,
+    revision: 4,
+    page_text_sha256: "b".repeat(64),
+  };
+  api({
+    "GET /copilot/history": [
+      {
+        ...answer,
+        sources: [source],
+        citations: [{ source_id: source.id, quote: "5000" }],
+        search_scope: { pages_searched: 12, documents_searched: 1 },
+      },
+    ],
+  });
+  const onOpen = vi.fn();
+  render(
+    <CopilotView initialDocumentId="doc-1" onOpen={onOpen} onMail={vi.fn()} />,
+  );
+  await screen.findByText(answer.answer);
+  await userEvent.click(screen.getByText("Источники · 1"));
+  await userEvent.click(
+    screen.getByRole("button", { name: "ocr_001.pdf, стр. 2" }),
+  );
+  expect(onOpen).toHaveBeenCalledWith("doc-1", {
+    page: 2,
+    quote: "5000",
+    start: 1008,
+    end: 1012,
+    revision: 4,
+    page_text_sha256: "b".repeat(64),
+  });
+  expect(
+    screen.getByText(/Поиск по всем обработанным страницам: 12/),
+  ).toBeVisible();
+});
