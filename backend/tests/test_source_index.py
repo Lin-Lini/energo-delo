@@ -226,3 +226,22 @@ def test_partial_word_coverage_never_claims_a_full_quote(sources):
         f"/api/documents/{doc_id}/source/locate", json={"revision": 0, "page": 1, "quote": "ALPHA absent"}
     ).json()
     assert data["matches"][0]["boxes"] == []
+
+
+def test_copilot_does_not_promote_stitched_marker_summary_to_document_quote():
+    result = ExtractionResult(pages=[PageText(number=1, text="Вернуть заявителю\n  уплаченную пошлину.")])
+    raw = result.model_dump()
+    raw["markers"] = [{"quote": "Вернуть заявителю пошлину", "page": 1}]
+    row = {"id": "a" * 32, "filename": "source.pdf", "status": "ready", "revision": 0, "result": raw}
+    sources, _ = build_context([row], 4000, "Пошлина")
+    assert not any(s.text == "Вернуть заявителю пошлину" for s in sources if s.kind == "document")
+    raw["fields"] = {
+        "fact": {
+            "value": "returned",
+            "status": "extracted",
+            "evidence": {"page": 1, "quote": "Вернуть заявителю уплаченную пошлину."},
+        }
+    }
+    sources, _ = build_context([row], 4000, "Пошлина")
+    field_source = next(s for s in sources if s.kind == "document" and s.field == "fact")
+    assert field_source.text == raw["pages"][0]["text"][field_source.start : field_source.end]

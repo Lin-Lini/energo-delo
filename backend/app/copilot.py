@@ -18,7 +18,7 @@ from app.integrations.gateway import call_connector
 from app.model_client import ModelClient, ModelError
 from app.privacy import personal_hints
 from app.privacy_client import PrivacyUnavailable, protect
-from app.source_index import retrieve, text_hash
+from app.source_index import occurrences, retrieve, text_hash
 from app.store import Store, now
 from app.workflow import AGENTS, Trace
 
@@ -89,11 +89,19 @@ def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple
         nonlocal used, limited
         text = text[:800]
         page_data = next((p for p in row["result"]["pages"] if p["number"] == page), None)
-        if kind == "document" and page_data:
+        if kind == "document":
+            if not page_data:
+                return
             if start is None:
-                first = page_data["text"].find(text)
-                if first >= 0 and page_data["text"].find(text, first + 1) < 0:
-                    start = first
+                matches = list(occurrences(page_data["text"], text))
+                if not matches:
+                    return  # A stitched marker summary is not a verbatim document source.
+                left, right = matches[0]
+                text = page_data["text"][left:right][:800]
+                if len(matches) == 1:
+                    start = left
+            elif page_data["text"][start : start + len(text)] != text:
+                return
         key = (row["id"], kind, page, field, text, start)
         if key in seen:
             return
@@ -167,7 +175,7 @@ def build_context(rows: list[dict], max_chars: int, question: str = "") -> tuple
             evidence = value.get("evidence") or {}
             quote = evidence.get("quote", "")
             page = next((p for p in result["pages"] if p["number"] == evidence.get("page")), None)
-            if quote and page and quote in page["text"]:
+            if quote and page:
                 add(row, "document", quote, page=page["number"], field=key)
     for row in rows:
         for page in row["result"]["pages"]:
