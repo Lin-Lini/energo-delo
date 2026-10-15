@@ -61,6 +61,7 @@ def test_recovers_only_missing_act_date_keeps_conflicts_and_source_offsets():
     assert primary_text(result.pages[0].text) == before
     page = result.pages[0]
     quote = result.fields["дело_дата"].evidence.quote
+    assert quote == "07.09.2027"
     assert list(occurrences(page.text, quote))
     assert all(page.text[w.start : w.end].strip() for w in page.words)
     assert len(calls) <= 5

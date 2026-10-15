@@ -329,6 +329,9 @@ def refine_court(path, result, cache_dir=None, *, reader=read_region):
                 reading, (value, quote), confidence = resolved
                 if key == "дз_пошлина" and fields[key].value != value:
                     continue
+                if key in {"дело_дата", "дело_номер"}:
+                    start, end = value_span(reading, key, value)
+                    quote = reading.page.text[start:end]
                 if id(reading) not in appended:
                     append_reading(page, reading)
                     appended.add(id(reading))
