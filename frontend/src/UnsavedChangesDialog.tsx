@@ -31,7 +31,7 @@ export default function UnsavedChangesDialog({
           <AlertCircle size={24} aria-hidden="true" />
           <AlertDialog.Title>Сначала сохраните изменения</AlertDialog.Title>
           <AlertDialog.Description>
-            В поручении остались несохранённые правки. Можно вернуться к ним или
+            На странице остались несохранённые правки. Можно вернуться к ним или
             перейти дальше без сохранения.
           </AlertDialog.Description>
           <div>
