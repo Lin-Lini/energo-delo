@@ -75,6 +75,7 @@ type Props = {
   guard?: (action: () => void) => void;
   onDirtyChange?: (dirty: boolean) => void;
   onUpload?: () => void;
+  onRecoveries?: (documentId?: string) => void;
 };
 export default function LegalWorkspace({
   lastUpdate,
@@ -84,6 +85,7 @@ export default function LegalWorkspace({
   guard = runDirectly,
   onDirtyChange,
   onUpload,
+  onRecoveries,
 }: Props) {
   const [filters, setFilters] = useState(defaults);
   const [page, setPage] = useState(1);
@@ -308,15 +310,33 @@ export default function LegalWorkspace({
         }
         actions={
           selected ? (
-            <button
-              className="button secondary"
-              onClick={() => onOpen(selected.document.id)}
-            >
-              <ExternalLink size={16} />
-              Открыть оригинал и поля
-            </button>
+            <>
+              {onRecoveries && (
+                <button
+                  className="button secondary"
+                  onClick={() => onRecoveries(selected.document.id)}
+                >
+                  Карточка взыскания
+                </button>
+              )}
+              <button
+                className="button secondary"
+                onClick={() => onOpen(selected.document.id)}
+              >
+                <ExternalLink size={16} />
+                Открыть оригинал и поля
+              </button>
+            </>
           ) : (
             <>
+              {onRecoveries && (
+                <button
+                  className="button secondary"
+                  onClick={() => onRecoveries()}
+                >
+                  Взыскания
+                </button>
+              )}
               {onUpload && (
                 <button className="button primary" onClick={onUpload}>
                   <Plus size={16} />

@@ -12,6 +12,7 @@ import {
 
 function api() {
   return mockApi({
+    "GET /recoveries": { items: [], total: 0, page: 1, page_size: 20 },
     "GET /legal-workspace/options": {
       actor: "Анна",
       role: "admin",
@@ -243,4 +244,43 @@ it("требует явного отказа от правок при закры
     screen.getByRole("table", { name: "Документы: В работе" }),
   ).toBeVisible();
   expect(callsTo(fetchMock, "/legal-tasks/task-1")).toHaveLength(0);
+});
+
+it("открывает взыскания из работы и защищает черновик при выходе", async () => {
+  const fetchMock = api();
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(await screen.findByRole("button", { name: "Взыскания" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Создать взыскание" }),
+  );
+  await user.type(
+    screen.getByLabelText("Компания", { exact: true }),
+    "Учебная компания",
+  );
+  const nav = within(
+    screen.getAllByRole("navigation", { name: "Основная навигация" })[0],
+  );
+  await user.click(nav.getByRole("button", { name: /Реестр документов/ }));
+  const dialog = await screen.findByRole("alertdialog", {
+    name: "Сначала сохраните изменения",
+  });
+  await user.click(
+    within(dialog).getByRole("button", { name: "Продолжить редактирование" }),
+  );
+  expect(screen.getByLabelText("Компания", { exact: true })).toHaveValue(
+    "Учебная компания",
+  );
+  await user.click(screen.getByRole("button", { name: "К списку взысканий" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Перейти без сохранения" }),
+  );
+  expect(
+    await screen.findByRole("heading", { name: "Взыскания" }),
+  ).toBeVisible();
+  expect(
+    callsTo(fetchMock, "/recoveries").every(
+      (call) => !call.init?.method || call.init.method === "GET",
+    ),
+  ).toBe(true);
 });

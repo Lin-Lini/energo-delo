@@ -10,6 +10,7 @@ import QualityView from "./QualityView";
 import MailView from "./MailView";
 import SettingsView from "./SettingsView";
 import LegalWorkspace from "./LegalWorkspace";
+import RecoveryWorkspace from "./RecoveryWorkspace";
 import { messageOf } from "./ui";
 import { useAppearance } from "./appearance";
 import UnsavedChangesDialog from "./UnsavedChangesDialog";
@@ -41,6 +42,10 @@ export default function App() {
     null,
   );
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [recoveryContext, setRecoveryContext] = useState<{
+    documentId?: string;
+    matterId?: string | null;
+  } | null>(null);
   const [legalDocumentId, setLegalDocumentId] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const [legalDirty, setLegalDirty] = useState(false);
@@ -228,7 +233,24 @@ export default function App() {
               onQuality={() => navigate("quality")}
             />
           )}
-          {view === "legal" && (
+          {view === "legal" && recoveryContext && (
+            <RecoveryWorkspace
+              initialDocumentId={recoveryContext.documentId}
+              initialMatterId={recoveryContext.matterId}
+              lastUpdate={lastUpdate}
+              onOpen={openDocument}
+              notify={notify}
+              guard={guard}
+              onDirtyChange={setLegalDirty}
+              onSelectMatter={(id) =>
+                setRecoveryContext((old) =>
+                  old ? { ...old, matterId: id } : old,
+                )
+              }
+              onBack={() => guard(() => setRecoveryContext(null))}
+            />
+          )}
+          {view === "legal" && !recoveryContext && (
             <LegalWorkspace
               lastUpdate={lastUpdate}
               initialDocumentId={legalDocumentId}
@@ -237,6 +259,12 @@ export default function App() {
               guard={guard}
               onDirtyChange={setLegalDirty}
               onUpload={() => setUploadOpen(true)}
+              onRecoveries={(documentId) =>
+                guard(() => {
+                  setLegalDocumentId(documentId || null);
+                  setRecoveryContext({ documentId });
+                })
+              }
             />
           )}
         </div>
@@ -263,16 +291,21 @@ export default function App() {
           onClose={closeDocument}
           onChange={handleChange}
           notify={notify}
-          onCopilot={() => {
-            setCopilotDocumentId(openDocumentId);
-            setOpenDocumentId(null);
-            navigate("copilot");
-          }}
-          onLegal={() => {
-            setLegalDocumentId(openDocumentId);
-            setOpenDocumentId(null);
-            navigate("legal");
-          }}
+          onCopilot={() =>
+            guard(() => {
+              setCopilotDocumentId(openDocumentId);
+              setOpenDocumentId(null);
+              setView("copilot");
+            })
+          }
+          onLegal={() =>
+            guard(() => {
+              setLegalDocumentId(openDocumentId);
+              setOpenDocumentId(null);
+              setRecoveryContext(null);
+              setView("legal");
+            })
+          }
         />
       )}
       {uploadOpen && (
