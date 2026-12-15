@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "code_commit": "32b662f93765a961dfcad72ce603f8fdd53600aa",
+  "date": "2026-10-15",
+  "frontend_tests_host": 75,
+  "frontend_tests_docker_node22": 75,
+  "typescript_vite_build": "passed",
+  "prettier": "passed",
+  "docker_health": "passed",
+  "image_id": "sha256:7ec6a232f0126d469d139e7affe46710b9450ada7797c5f41c1babddcb8d93ce",
+  "frontend_source_files_verified": 24,
+  "served_assets_verified": 21,
+  "entry_points": [
+    "/",
+    "/design-system.html"
+  ],
+  "fonts_served_locally": true,
+  "font_licenses_served": true,
+  "browser": {
+    "app_widths_without_body_overflow": [
+      390,
+      900,
+      1280
+    ],
+    "catalog_widths_without_body_overflow": [
+      390,
+      1280
+    ],
+    "actual_heading_font": "Literata Variable",
+    "light_and_dark_checked": true,
+    "mobile_task_top_px": 76.1953125,
+    "mobile_task_width_px": 358,
+    "mobile_task_receives_focus": true,
+    "catalog_button_and_tab_interactions": "passed",
+    "catalog_search_accepts_input": true,
+    "ready_indicator_animation": "ready-breathe",
+    "app_console_warnings_errors": 0,
+    "catalog_console_warnings_errors": 0
+  },
+  "contrast_spot_checks": {
+    "primary_button_light": 8.1,
+    "primary_button_dark": 7.31,
+    "field_border_light": 3.11,
+    "field_border_dark": 3.65,
+    "scope": "Color pairs only, not a full accessibility audit"
+  },
+  "dependency_audit": {
+    "existing_unchanged_dev_packages": [
+      "@vitest/mocker",
+      "tinypool",
+      "vitest"
+    ],
+    "new_font_has_advisory": false,
+    "major_test_stack_upgrade_not_included": true
+  },
+  "preserved_tasks": 5,
+  "originals_sha256_verified": 5,
+  "paid_api_calls": 0,
+  "scope": "Design system and frontend only. No OCR, legal rules or API changes. No corpus rerun.",
+  "credential_scan": {
+    "files_checked": 14,
+    "matches": 0
+  }
+}

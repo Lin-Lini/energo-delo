@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "code_commit": "72be022e586b351b29a524ba699fc0e30a0db582",
+  "scope": "Remove the rejected icon only; overall visual direction is not accepted and remains unfinished",
+  "docker_node22_tests_passed": 82,
+  "frontend_source_files_verified": 77,
+  "http_resources_verified": 20,
+  "running_image": "sha256:1b7686fe17964e17e72c35dac43dddc836a618b152bd0676cba5f924d81591f0",
+  "brand_marks_removed": true,
+  "favicon_removed": true,
+  "all_5_task_document_and_audit_snapshots_preserved": true,
+  "paid_api_calls": 0,
+  "comparison": "docs/design-calibration.md",
+  "user_visual_references_requested": true
+}

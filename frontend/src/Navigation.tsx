@@ -1,10 +1,10 @@
+import BrandMark from "./BrandMark";
 import {
-  Activity,
   LayoutList,
   Mail,
   MessageSquare,
   Settings2,
-  Zap,
+  ClipboardList,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Overview, PageName } from "./types";
@@ -17,6 +17,12 @@ type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
+  {
+    page: "legal",
+    label: "Рабочая очередь юриста",
+    shortLabel: "Работа",
+    icon: ClipboardList,
+  },
   {
     page: "registry",
     label: "Реестр документов",
@@ -31,12 +37,6 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { page: "mail", label: "Почта юристу", shortLabel: "Почта", icon: Mail },
   {
-    page: "quality",
-    label: "Качество извлечения",
-    shortLabel: "Качество",
-    icon: Activity,
-  },
-  {
     page: "settings",
     label: "Настройки",
     shortLabel: "Настройки",
@@ -45,7 +45,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export type ServiceStatus = {
-  tone: "ok" | "busy" | "error";
+  tone: "ok" | "busy" | "error" | "checking";
   label: string;
   mode: string;
 };
@@ -59,6 +59,12 @@ export function serviceStatus(
       ? "OCR + модель через API"
       : "Локальная обработка";
   if (connectionError) return { tone: "error", label: "Нет связи", mode };
+  if (!overview)
+    return {
+      tone: "checking",
+      label: "Подключаемся…",
+      mode: "Проверяем готовность сервиса",
+    };
   if (overview?.processing)
     return { tone: "busy", label: "Идёт обработка", mode };
   return { tone: "ok", label: "Готов к работе", mode };
@@ -73,14 +79,6 @@ type NavProps = {
   alerts: Partial<Record<PageName, boolean>>;
 };
 
-function BrandMark() {
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      <Zap size={18} strokeWidth={2} fill="currentColor" />
-    </span>
-  );
-}
-
 export function Sidebar({
   view,
   onNavigate,
@@ -92,7 +90,7 @@ export function Sidebar({
     <aside className="sidebar">
       <button
         className="brand"
-        onClick={() => onNavigate("registry")}
+        onClick={() => onNavigate("legal")}
         aria-label="ЭнергоДело — на главную"
       >
         <BrandMark />
@@ -103,11 +101,16 @@ export function Sidebar({
       </button>
 
       <nav className="sidebar-nav" aria-label="Основная навигация">
-        {NAV_ITEMS.map(({ page, label, icon: Icon }) => (
+        {NAV_ITEMS.map(({ page, label, shortLabel, icon: Icon }) => (
           <button
             key={page}
             className="sidebar-link"
-            aria-current={view === page ? "page" : undefined}
+            aria-label={`${label}${counters[page] ? ` ${counters[page]}` : ""}`}
+            aria-current={
+              view === page || (view === "quality" && page === "settings")
+                ? "page"
+                : undefined
+            }
             title={label}
             onClick={() => onNavigate(page)}
           >
@@ -115,7 +118,7 @@ export function Sidebar({
               <Icon size={19} strokeWidth={1.8} />
               {alerts[page] && <i className="alert-dot" />}
             </span>
-            <span className="sidebar-link-label">{label}</span>
+            <span className="sidebar-link-label">{shortLabel}</span>
             {!!counters[page] && (
               <span className="sidebar-counter">{counters[page]}</span>
             )}
@@ -161,7 +164,11 @@ export function BottomNav({ view, onNavigate, alerts }: NavProps) {
         <button
           key={page}
           className="bottom-nav-link"
-          aria-current={view === page ? "page" : undefined}
+          aria-current={
+            view === page || (view === "quality" && page === "settings")
+              ? "page"
+              : undefined
+          }
           onClick={() => onNavigate(page)}
         >
           <span className="bottom-nav-icon">

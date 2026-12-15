@@ -1,0 +1,54 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /ui
+
+ ✓ src/Navigation.test.tsx (7 tests) 549ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 971ms
+   ✓ UploadDialog > кнопка загрузки неактивна, пока файлы не выбраны  311ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 1445ms
+   ✓ saves multiple named filters and restores each without selecting documents  895ms
+   ✓ undoing deletion preserves views saved after that deletion  544ms
+ ✓ src/CopilotView.test.tsx (3 tests) 1602ms
+   ✓ CopilotView > просит выбрать документ, пока ничего не выбрано  345ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  526ms
+   ✓ CopilotView > отправляет вопрос по Enter  729ms
+ ✓ src/RegistryView.test.tsx (7 tests) 1995ms
+   ✓ RegistryView > загружает первую страницу реестра и показывает документы  450ms
+   ✓ RegistryView > направляет юристу только подходящие выбранные документы  351ms
+   ✓ RegistryView > запускает учебный пакет  417ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 2145ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  1062ms
+   ✓ retries the same operation ID after a lost response  423ms
+   ✓ does not interpret a blank assigned name as clearing the assignee  332ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 2244ms
+   ✓ DocumentViewer > сразу показывает спорные поля, если они есть  491ms
+   ✓ DocumentViewer > переключает фильтр полей  347ms
+   ✓ DocumentViewer > сохраняет исправленное значение с номером ревизии  614ms
+ ✓ src/appearance.test.tsx (3 tests) 753ms
+   ✓ remembers explicit theme and motion choices across remounts  536ms
+ ✓ src/ui.test.tsx (6 tests) 254ms
+ ✓ src/MailView.test.tsx (4 tests) 650ms
+   ✓ MailView > открывает выбранное письмо и карточку документа  306ms
+ ✓ src/Pagination.test.tsx (5 tests) 244ms
+ ✓ src/QualityView.test.tsx (2 tests) 394ms
+ ✓ src/App.test.tsx (3 tests) 775ms
+   ✓ App > открывается на реестре документов  409ms
+ ✓ src/LegalWorkspace.test.tsx (7 tests) 4334ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  1626ms
+   ✓ Рабочая очередь юриста > не теряет несохранённую заметку при обнаружении чужой ревизии  791ms
+   ✓ Рабочая очередь юриста > отправляет отметки, результат, ревизию и явное удаление срока  660ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  720ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  432ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 4874ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  1723ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  1461ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  784ms
+   ✓ ignores an older calculation response after the receipt changes  550ms
+
+ Test Files  15 passed (15)
+      Tests  75 passed (75)
+   Start at  21:10:38
+   Duration  7.26s (transform 2.12s, setup 5.20s, collect 6.88s, tests 23.23s, environment 12.52s, prepare 3.42s)

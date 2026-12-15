@@ -1,0 +1,41 @@
+{
+  "ranking": [
+    {
+      "document_id": "zpp-64422",
+      "mean_disagreement": 0.14031323634541165
+    },
+    {
+      "document_id": "zpp-54480",
+      "mean_disagreement": 0.09637343270978282
+    },
+    {
+      "document_id": "zpp-335417",
+      "mean_disagreement": 0.05298135645906685
+    },
+    {
+      "document_id": "zpp-53100",
+      "mean_disagreement": 0.04902132305992239
+    },
+    {
+      "document_id": "zpp-65278",
+      "mean_disagreement": 0.04756369262506446
+    },
+    {
+      "document_id": "zpp-87563",
+      "mean_disagreement": 0.031465202975130814
+    },
+    {
+      "document_id": "zpp-574516",
+      "mean_disagreement": 0.014789955069196944
+    },
+    {
+      "document_id": "zpp-134685",
+      "mean_disagreement": 0.010148012446127267
+    }
+  ],
+  "selected": [
+    "zpp-64422",
+    "zpp-54480"
+  ],
+  "rule": "Frozen protocol; no annotation access; empty OCR pair excluded, no visual blank label read."
+}

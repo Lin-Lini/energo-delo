@@ -1,0 +1,67 @@
+{
+  "schema": "energo-layout-analysis/1",
+  "created_at": "2026-10-13T15:13:22.261956+00:00",
+  "state": "completed",
+  "source_sha256": "9e78533db217ac5cfeb8d50788d14d8aaded0bfc6e93325b625b8fe137662aa8",
+  "policy": {
+    "schema": "energo-layout-policy/1",
+    "frozen_at": "2026-10-13T15:02:53.901829+00:00",
+    "source_sha256": {
+      "scripts/scan_layout_research.py": "6612f88304a4df5b7fa2c46ccc22d439d3e41326fe37919da662f90182f1893f",
+      "scripts/hard_scan_analysis.py": "fa42930a40dfae6809ebdf0c9ab5299113e8cfb4a124db5419b19c720d37bde3",
+      "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+      "backend/app/extraction/court.py": "9da972b50e7f79ddbfcbd643e1b493e512ea9a4e529f7d6263462274d49b5ccb"
+    },
+    "development": "regional-hard-scans-v1 is exposed. No independent improvement claim.",
+    "fresh_validation": "Unseen PDF contents from GIS ZPP 324927, 137516, 336167; additional candidates may be selected by scan/topic before OCR. Freeze PDFs, gold, pages before inference. Same Achinsk court is a template transfer probe, not court-held-out. No policy changes after evaluation.",
+    "fields": "v2 case boundary before NFKC; only scoped Latin a suffix; join year spaces without digit repair; unique header case/date; explicit title and narrative boundary; suppress obligation fallback after unreadable explicit claims disposition. v1 paired comparator.",
+    "layout": "After frozen OSD confidence >=5; landscape ratio >=1.25; central 45-55% cut minimizing 8-bit column ink average then distance to center. Gray<180, y8-92%, strip radius .008W, ink <=.015, overall ink >=.001, no OCR box crossing strip. No labels/manual angles. Compare original order, left-right bbox reorder, separate crop OCR. This heuristic is not table/layout classifier.",
+    "engines": "Existing Tesseract5.5.3 PSM3 and Apple accurate3; EasyOCR1.7.2 CPU ru/en greedy canvas2560. Dev layout ablation on EasyOCR-OSD; fresh baseline all3, fresh split/order EasyOCR-OSD.",
+    "metrics": "Strict five fields per document; present correct, absence correct, abstain, wrong, failed; mechanically supported quotes; selected pages only. Paired field deltas not significance. No CER/WER without full transcription.",
+    "paid_calls": 0,
+    "training_overlap": "unknown",
+    "annotation_review": "assistant visual, human reviewer pending",
+    "supersedes": "policy-v2.json; evaluation-only addition for new visually redacted date: unreadable/ambiguous gold requires uncertain prediction. Inference policy unchanged. Before fresh OCR and all scoring."
+  },
+  "policy_sha256": "ba5ec5cd2840b8f9ce16be048cf513b0d6219fbe51fa9096ee135cf2036a3abe",
+  "corpus_sha256": "b5e1bb4b47d94ba98ff8058a10ac2caec9e1a81fff33211c2ad87ad58661497f",
+  "protocol_sha256": "3c761a3aa36513fc1bd203d4f14d656aadbacb9359f6a96a96d17242049813d6",
+  "runs": {
+    "tesseract": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/tesseract",
+      "manifest_sha256": "2fe4abc7cf84747d2062259df72b27202612230d0a7f752449772e69b265752c",
+      "predictions_sha256": "71f137fa9137f03bb2941e14f312ddf38fcb898dc65968a4e28d00d188328c97"
+    },
+    "apple-vision": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/apple-vision",
+      "manifest_sha256": "44d2376dd22b8a7bcc0555a0f4dfbc1e915a5e20f287a33999e4fc38865d1d6d",
+      "predictions_sha256": "a3bfbc39ee3fe248a16224f7c0e6e6848735f626f8173696fbc7efc211eeef9e"
+    },
+    "easyocr": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/easyocr",
+      "manifest_sha256": "0534b50efa69ee82e076df88fb49dbd54a875dee7ec5658dafc33dbc3838a159",
+      "predictions_sha256": "2a71feca9acedfa4fa5d5e3a72779092f6f506f765e873bf52f68e234a068674"
+    },
+    "tesseract-osd": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/tesseract-osd",
+      "manifest_sha256": "e0e1b142013bdd79f06448a69da9cba43aedb6e9d65d612349d942271821c039",
+      "predictions_sha256": "a94fe9a71527e185ce63eee7392d553d89bde5b27e9ef76a4aec3cf66f23f062"
+    },
+    "easyocr-osd": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/easyocr-osd",
+      "manifest_sha256": "65515f41fb12a7df038f2ffc30696059fecc08acdb53b689e95517e29535786f",
+      "predictions_sha256": "6dd65681b40a2a852726f228c593a6c3749d1f301253df5c595e1b134d68753a"
+    },
+    "easyocr-osd-order": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/easyocr-osd-order",
+      "manifest_sha256": "e140e584892a6bc89d5e3659db8089132bae608fc69d2c4128514244202edb37",
+      "predictions_sha256": "438b4188f69531691af759b8b3e2e9c34600eb7256361b526072ea24964f80cc"
+    },
+    "easyocr-osd-split": {
+      "path": "artifacts/layout-research-2026-10-13/fresh/ocr/easyocr-osd-split",
+      "manifest_sha256": "687db3f8a157a7359431c6a34d3b31cb8df089b50f0fbd0fea0cf4958be2aeab",
+      "predictions_sha256": "2fe144b737970e7381e323554cf62ef31fedbc60bfc501424c186a189077d9f5"
+    }
+  },
+  "predictions_sha256": "39510720a83a51f0342796da4367385b2fe3a932d4ee000bee5840a55f52cd93"
+}

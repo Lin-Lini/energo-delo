@@ -1,0 +1,133 @@
+/* Сверка использует рабочую палитру и остаётся частью карточки документа. */
+.review-route {
+  flex: none;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.review-route > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.review-route h3,
+.review-route h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.review-route > header > span,
+.review-route-note {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.review-route-note {
+  margin: 10px 0 0;
+}
+.review-route-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+}
+.review-route-list button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.review-route-list button:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.review-route-list button > span:not(.review-route-number) {
+  flex: 1;
+  min-width: 0;
+}
+.review-route-number,
+.review-route-list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary-text);
+}
+.review-route-number {
+  width: 20px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.review-route-list strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.review-route-list small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.review-route-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.review-route-navigation > .link-button {
+  margin-left: auto;
+}
+.review-route h4:focus {
+  outline: 0;
+}
+.review-route-reasons {
+  margin: 8px 0 12px;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.review-route-reasons li + li {
+  margin-top: 6px;
+}
+.review-route-guidance {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.review-route-guidance p {
+  margin: 0;
+}
+.review-route > .link-button {
+  margin-top: 8px;
+}
+@media (max-width: 420px) {
+  .review-route {
+    padding: 12px;
+  }
+  .review-route-navigation > .link-button {
+    margin-left: 8px;
+  }
+}

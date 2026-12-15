@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "calendar_controls": [
+    {
+      "rule": "gpk_order_objection",
+      "received": "2026-10-14",
+      "expected": "2026-10-28",
+      "actual": "2026-10-28"
+    },
+    {
+      "rule": "gpk_order_objection",
+      "received": "2026-12-25",
+      "expected": "2027-01-19",
+      "actual": "2027-01-19"
+    },
+    {
+      "rule": "gpk_default_cancellation",
+      "received": "2026-03-06",
+      "expected": "2026-03-18",
+      "actual": "2026-03-18"
+    },
+    {
+      "rule": "fssp_voluntary",
+      "received": "2026-05-08",
+      "expected": "2026-05-18",
+      "actual": "2026-05-18"
+    },
+    {
+      "rule": "fssp_voluntary",
+      "received": "2027-02-19",
+      "expected": "2027-03-01",
+      "actual": "2027-03-01"
+    },
+    {
+      "rule": "fssp_complaint_knowledge",
+      "received": "2027-05-07",
+      "expected": "2027-05-24",
+      "actual": "2027-05-24"
+    }
+  ],
+  "regional_timezone_control": "2026-10-29T23:59:59.999999+12:00",
+  "unsupported_year_rejected": true,
+  "unconfirmed_save_rejected": true,
+  "revision_conflict_rejected": true,
+  "migration_prior_tasks_unchanged": 3,
+  "task_id": "9116e5b3bf9b4486b7ec45d06f62df49",
+  "document_id": "2727b01708cd4d49a7265db589334899",
+  "original_sha256": "355fb4dfd1f6ba4bd4346933f836b36392256256a5333352fb1abaf4e288fc60",
+  "paid_api_calls": 0,
+  "receipt_event": "synthetic"
+}

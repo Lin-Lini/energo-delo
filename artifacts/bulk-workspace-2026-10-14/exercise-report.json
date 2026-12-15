@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "plan_id": "6d0e740d28d54a33aef58a37f2ba26d3",
+  "selected": 4,
+  "preview_ready": 3,
+  "applied": 2,
+  "calculated_deadline_preserved": true,
+  "changed_revision_rejected": true,
+  "repeated_request_result_equal": true,
+  "repeat_did_not_change_revisions_or_audit": true,
+  "new_assignment_created": true,
+  "extracted_facts_preserved": true,
+  "paid_api_calls": 0
+}

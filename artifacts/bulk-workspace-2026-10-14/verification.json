@@ -1,0 +1,53 @@
+{
+  "status": "passed_for_changed_functionality",
+  "tested_code_commit": "511100d6739e7e4fe15af2eb74778e6ea00d181e",
+  "tested_source_sha256": {
+    "backend/app/access.py": "a0733c1bf00f4cedb16f8c04e2d98dfa56ba89abea7934fb4a32e419872cd47d",
+    "backend/app/bulk_work.py": "92861ad640c1979ddc5d5755e9fbf4327e03b5d29a86e2c1328dfd0bcfd9dcf7",
+    "backend/app/main.py": "6246e69bbabe72901810ff82c3d5fd3acbf637dca7f16782345f235072a539da",
+    "backend/app/work_items.py": "75437a95c976667780fc9e16453e4876f5334f09ccbc376afd7782d4205cf5ba",
+    "backend/tests/test_bulk_work.py": "0b16714ab8b4121224b13996fd9d33a2af3e7c77e6208983f8b91faffef2fa93",
+    "backend/tests/test_product_workflow.py": "c8154db74c605070cdcae66f11de9f49768f1df1be380dfff4f4d50e44222b40",
+    "frontend/src/BulkLegalWork.tsx": "86e01891a5a72c01b3cc8c2aadeff7c7ada9ec9464e8f71c3e8f62ed537d2dae",
+    "frontend/src/BulkLegalWork.test.tsx": "dcada0e6759117f3bb0080889344edfed79b6fa7244a8221c88b51a020c8c497",
+    "frontend/src/DocumentViewer.tsx": "daa04f7f71a99560996ea84d3c71631bcd6b35d35d6ff3f9163937f18e3d81ff",
+    "frontend/src/LegalWorkspace.tsx": "7b274932635ccebe0ea2caf8ba02d0436dd1cbbac779963f18f498b2948a4ea8",
+    "frontend/src/LegalWorkspace.test.tsx": "53e614a5b406166b309bffcc377efca12055aa8232519a008876d0cd0894a1c1",
+    "frontend/src/SavedLegalViews.tsx": "9f201b378d6ef65ee407afae4fa889fb58a65b90313d2d66150b04d0d8c73cd6",
+    "frontend/src/SavedLegalViews.test.tsx": "01fde161c1b8333a9302389469093f4a8489e8f770631c47b5b6a051c45a2b5b",
+    "frontend/src/legalViews.ts": "41fc1ebef66a389a742f41b4e18445d5ad82e03ec1a519871af656f6e24484fb",
+    "frontend/src/styles/legal.css": "3a5575564654b18c45be2f839c2007d45a745dafa90eed7852f9043875043ad1",
+    "scripts/verify_bulk_workspace.py": "00308d60ad66a7b5c983d2fbff85cbcbc2153e5fbd96a1c62a816c9f87737f73",
+    "pyproject.toml": "2803d38ced722d9db36014fb24a3db6baa5eacd3b9d88ee5542594a11b61d403",
+    "uv.lock": "c27577b0d0e3151bc467c8b8d45673cc3b9a278a2b3dc7af32471528fb80b04e",
+    "frontend/package-lock.json": "91065f01de14d38627aeab5afe1d8f5dbf3bf62c351e8aa1d3cc97be20ae3d48"
+  },
+  "docker_image_id": "sha256:bf5f8af5527f6985afeacd63e9f87b3a15a4fb0f63340309c71819b4ec937baa",
+  "host_container_source_and_frontend_assets_equal": true,
+  "python_macos_passed": 414,
+  "frontend_macos_passed": 71,
+  "backend_linux_related_passed": 68,
+  "frontend_linux_node22_passed": 71,
+  "pipeline_linux": "passed",
+  "restart_preserved_tasks": 5,
+  "original_sha256_verified": 5,
+  "paid_api_calls": 0,
+  "credential_scan_matches": 0,
+  "browser": {
+    "bulk_selected": 4,
+    "bulk_applied": 4,
+    "csv_download_rows": 4,
+    "named_views_saved_and_restored": 2,
+    "operation_result_restored_after_reload": true,
+    "mobile_width": 390,
+    "body_scroll_width": 390,
+    "console_warnings_and_errors": 0
+  },
+  "limits": [
+    "Bulk operations require operator or admin and an explicit preview; up to 100 selected documents.",
+    "A plan expires in 15 minutes; applied results are retained and repeat requests do not replay mutations.",
+    "Named views and the last-operation shortcut are stored in this browser per actor, not shared server views.",
+    "The pre-existing full production-container pytest limitation involving privacy_service UID changes remains; the 68 related tests and full application pipeline passed separately."
+  ],
+  "macos_frontend_test_command": "NODE_OPTIONS=--no-experimental-webstorage npm --prefix frontend test -- --run"
+}

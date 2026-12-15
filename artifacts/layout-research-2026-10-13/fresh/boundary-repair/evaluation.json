@@ -1,0 +1,1324 @@
+{
+  "summary": {
+    "tesseract": {
+      "correct_present": 11,
+      "correct_absence": 7,
+      "abstained": 1,
+      "correct_abstention": 1
+    },
+    "apple-vision": {
+      "correct_present": 9,
+      "correct_absence": 7,
+      "abstained": 3,
+      "correct_abstention": 1
+    },
+    "easyocr": {
+      "correct_present": 7,
+      "correct_absence": 7,
+      "abstained": 4,
+      "wrong": 1,
+      "correct_abstention": 1
+    }
+  },
+  "fields": [
+    {
+      "document_id": "zpp-324927",
+      "engine": "tesseract",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-196/2021",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-196/2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "tesseract",
+      "field": "act_date",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2021-12-15",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "15 декабря 2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "tesseract",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "tesseract",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "tesseract",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "tesseract",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-667/18",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-667/18"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "tesseract",
+      "field": "act_date",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2018-07-05",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "05 июля 2018"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "tesseract",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "tesseract",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": 12000,
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "12000"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": 12000.0,
+        "page": 5,
+        "quote": "Взыскать с ГП AO \"Южный водоканал\" в доход бюджета бюджетной системы Российской Федерации государственную пошлину в сумме 12 000 рублей.",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "tesseract",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "tesseract",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-3800/2022",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-3800/2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-3800/2022",
+        "page": 1,
+        "quote": "2-3800/2022",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "tesseract",
+      "field": "act_date",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2022-11-02",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "02 ноября 2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2022-11-02",
+        "page": 1,
+        "quote": "02 ноября 2022",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "tesseract",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 5,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "tesseract",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "tesseract",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "tesseract",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-287/2017",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-287/2017"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2- 287/2017",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "tesseract",
+      "field": "act_date",
+      "outcome": "correct_abstention",
+      "gold": {
+        "state": "unreadable",
+        "value": null,
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "08 июня [год удалён] года"
+          }
+        ],
+        "scope": "Year redacted. Expected uncertain; neither guessed full date nor absent."
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "tesseract",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Обязать"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 8,
+        "quote": "Обязать",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "tesseract",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "tesseract",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "apple-vision",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-196/2021",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-196/2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "apple-vision",
+      "field": "act_date",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2021-12-15",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "15 декабря 2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "apple-vision",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "apple-vision",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "apple-vision",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "apple-vision",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-667/18",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-667/18"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "apple-vision",
+      "field": "act_date",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2018-07-05",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "05 июля 2018"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "apple-vision",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "apple-vision",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": 12000,
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "12000"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": 12000.0,
+        "page": 5,
+        "quote": "Взыскать с ГП ЯО \"Южный водоканал\" в доход бюджета бюджетной системы Российской Федерации государственную пошлину в сумме 12 000 рублей.",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "apple-vision",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "apple-vision",
+      "field": "case_number",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2-3800/2022",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-3800/2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "apple-vision",
+      "field": "act_date",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2022-11-02",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "02 ноября 2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2022-11-02",
+        "page": 1,
+        "quote": "02 ноября 2022",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "apple-vision",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 5,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "apple-vision",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "apple-vision",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "apple-vision",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-287/2017",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-287/2017"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2-287/2017",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "apple-vision",
+      "field": "act_date",
+      "outcome": "correct_abstention",
+      "gold": {
+        "state": "unreadable",
+        "value": null,
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "08 июня [год удалён] года"
+          }
+        ],
+        "scope": "Year redacted. Expected uncertain; neither guessed full date nor absent."
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "apple-vision",
+      "field": "disposition",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Обязать"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "apple-vision",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "apple-vision",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "easyocr",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-196/2021",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-196/2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "easyocr",
+      "field": "act_date",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2021-12-15",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "15 декабря 2021"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "easyocr",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "easyocr",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-324927",
+      "engine": "easyocr",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "easyocr",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-667/18",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-667/18"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "easyocr",
+      "field": "act_date",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2018-07-05",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "05 июля 2018"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "easyocr",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "easyocr",
+      "field": "awarded_fee_rub",
+      "outcome": "wrong",
+      "gold": {
+        "state": "present",
+        "value": 12000,
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "12000"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "engine": "easyocr",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "easyocr",
+      "field": "case_number",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2-3800/2022",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-3800/2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "easyocr",
+      "field": "act_date",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "2022-11-02",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "02 ноября 2022"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "easyocr",
+      "field": "disposition",
+      "outcome": "abstained",
+      "gold": {
+        "state": "present",
+        "value": "partial_grant",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "удовлетворить частично"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "easyocr",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "engine": "easyocr",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "easyocr",
+      "field": "case_number",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "2-287/2017",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "2-287/2017"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2-287/2017",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "easyocr",
+      "field": "act_date",
+      "outcome": "correct_abstention",
+      "gold": {
+        "state": "unreadable",
+        "value": null,
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "08 июня [год удалён] года"
+          }
+        ],
+        "scope": "Year redacted. Expected uncertain; neither guessed full date nor absent."
+      },
+      "prediction": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "easyocr",
+      "field": "disposition",
+      "outcome": "correct_present",
+      "gold": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Обязать"
+          }
+        ]
+      },
+      "prediction": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 8,
+        "quote": "Обязать",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "easyocr",
+      "field": "awarded_fee_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "engine": "easyocr",
+      "field": "awarded_principal_rub",
+      "outcome": "correct_absence",
+      "gold": {
+        "state": "absent",
+        "value": null,
+        "evidence": [],
+        "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+      },
+      "prediction": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    }
+  ]
+}

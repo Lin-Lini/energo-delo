@@ -1,0 +1,1177 @@
+{
+  "schema": "energo-case-evaluation/1",
+  "run": {
+    "schema": "energo-case-ocr/1",
+    "state": "completed",
+    "started_at": "2026-10-13T12:55:10.182454+00:00",
+    "corpus_sha256": "824cc01c30d6a3671caee63d63cd0d7c9ea6ebd0f9565fc04d0d238b28571a54",
+    "protocol_sha256": "b9c08946954d4b798190cf2ec39b44b785e8e88fbf2e535853c06e85f3feb6e6",
+    "protocol": {
+      "schema": "energo-ocr-protocol/1",
+      "frozen_at": "2026-10-13T12:55:09.651229+00:00",
+      "corpus_sha256": "824cc01c30d6a3671caee63d63cd0d7c9ea6ebd0f9565fc04d0d238b28571a54",
+      "annotations_sha256": "4aaac500440c8062e43ee89f4bba648d2fc3bf56ed2a50903b99c9e8bf9f6111",
+      "annotation_scope": "case-field-only",
+      "case_source_files": {
+        "scripts/case_ocr.py": "bd96fcc2fb86aa9e441658e7c7ae628d2ecb03598e105674fee4783ade6517d0",
+        "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+        "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7"
+      },
+      "settings": {
+        "dpi": 300,
+        "heading_fraction": 0.35,
+        "tesseract_languages": "rus+eng",
+        "tesseract_page_psm": 3,
+        "tesseract_heading_psm": 6,
+        "repeat_heading": "first page only, primary text > 50 characters, same as production reader",
+        "grammar": "arbitration А1..999-number/(19|20)yy; administrative АКПИyy-number or АПЛyy-number",
+        "normalization": "whitespace and dash typography; optionally leading Latin A -> Cyrillic А only",
+        "selection": "first-page administrative candidate in top 35% takes precedence; otherwise unique full-page candidate",
+        "fallback": "only on first page when canonical heading baseline abstains; disagreements remain abstentions",
+        "no_digit_repair": true,
+        "api_calls": 0
+      },
+      "policies": [
+        "tesseract-page",
+        "tesseract-heading",
+        "tesseract-heading-canonical",
+        "selective-apple-crop",
+        "selective-apple-page",
+        "apple-page-canonical"
+      ],
+      "metrics": [
+        "exact case value; present correct/abstained/wrong; absent correct/false-positive",
+        "paired regressions against same-parser heading baseline",
+        "OCR calls, area, observed time; no isolated timing claim"
+      ],
+      "independence_audit": {
+        "files_checked": 84,
+        "duplicate_hash_or_case_found": [],
+        "scope": "Exact PDF/XML SHA256 and primary/related case strings in old tables, saved results and first pilot manifest. No model training independence claim."
+      },
+      "limitations": [
+        "Only four new cases, same publisher, no generalization or statistical significance claim",
+        "Assistant verified fields visually; independent human review pending",
+        "Excerpts are not full transcription and must not be used for CER/WER",
+        "After evaluation this set is exposed; future tuning needs new holdout",
+        "Contains public source personal names; private research copy, no blanket public redistribution license",
+        "Case grammar/selection is an experimental parser, not production end-to-end extraction; unsupported formats remain unresolved"
+      ]
+    },
+    "settings": {
+      "dpi": 300,
+      "heading_fraction": 0.35,
+      "tesseract_languages": "rus+eng",
+      "tesseract_page_psm": 3,
+      "tesseract_heading_psm": 6,
+      "repeat_heading": "first page only, primary text > 50 characters, same as production reader",
+      "grammar": "arbitration А1..999-number/(19|20)yy; administrative АКПИyy-number or АПЛyy-number",
+      "normalization": "whitespace and dash typography; optionally leading Latin A -> Cyrillic А only",
+      "selection": "first-page administrative candidate in top 35% takes precedence; otherwise unique full-page candidate",
+      "fallback": "only on first page when canonical heading baseline abstains; disagreements remain abstentions",
+      "no_digit_repair": true,
+      "api_calls": 0
+    },
+    "engines": {
+      "apple": {
+        "engine": "apple-vision",
+        "packages": {
+          "pymupdf": "1.27.2.3",
+          "pillow": "12.3.0",
+          "pytesseract": "0.3.13"
+        },
+        "binary_sha256": "a957ca6688a3e9dadfd636e02f0e4f37c01c7c714ac53e56541f59e83c1a00be",
+        "source_sha256": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+        "settings": {
+          "revision": 3,
+          "level": "accurate",
+          "languages": [
+            "ru-RU",
+            "en-US"
+          ],
+          "language_correction": true
+        },
+        "os_build": "ProductName:\t\tmacOS\nProductVersion:\t\t26.5.2\nBuildVersion:\t\t25F84\n"
+      },
+      "tesseract": {
+        "engine": "tesseract",
+        "packages": {
+          "pymupdf": "1.27.2.3",
+          "pillow": "12.3.0",
+          "pytesseract": "0.3.13"
+        },
+        "version": "5.5.3",
+        "weights": {
+          "rus": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+          "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        },
+        "settings": {
+          "lang": "rus+eng",
+          "psm": 3,
+          "repeat_heading": false
+        }
+      }
+    },
+    "source_sha256": "b92c0b58414881828498d6b241478ab2f4813c75e5984da137790a85a444dc15",
+    "source_files": {
+      "scripts/case_ocr.py": "bd96fcc2fb86aa9e441658e7c7ae628d2ecb03598e105674fee4783ade6517d0",
+      "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+      "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7",
+      "config/requirements-ocr-macos-arm64.txt": "20e54faedc229b9356189b568030b015a20ba0c7144ff579948fcb410e9e2f1c"
+    },
+    "commit": "be94591c9e0f783cce916f7dc64f9667f244ed53",
+    "page_ids": [
+      "vsrf-2377398-p1",
+      "vsrf-2377398-p11",
+      "vsrf-2445322-p1",
+      "vsrf-2445322-p9",
+      "vsrf-2460310-p1",
+      "vsrf-2460310-p11",
+      "vsrf-2458274-p1",
+      "vsrf-2458274-p17"
+    ],
+    "api_calls": 0,
+    "predictions_sha256": "cd711f21be7da1fed3a969fa4e6c70a4b9d34048a7384784613b76a25e28e64d"
+  },
+  "annotations_sha256": "4aaac500440c8062e43ee89f4bba648d2fc3bf56ed2a50903b99c9e8bf9f6111",
+  "human_review": "pending",
+  "reference_provenance": "assistant-visual-reviewed-case-fields-only",
+  "evaluator_sha256": "75185c16a7be0109624f86fdd9dcc4995164f43acf5e4e4973b8e0c02c079307",
+  "pages": [
+    {
+      "id": "vsrf-2377398-p1",
+      "document_id": "vsrf-2377398",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "АПЛ24-224",
+        "surface": "АПЛ24-224",
+        "quote": "АПЛ24-224",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.8187699580012122,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.2542934580014844,
+            "page_equivalents": 1.34998588766582,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.2542934580014844,
+            "page_equivalents": 1.34998588766582,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.2542934580014844,
+            "page_equivalents": 1.34998588766582,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.2542934580014844,
+            "page_equivalents": 1.34998588766582,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "АПЛ24-224",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9799423329986894,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2377398-p11",
+      "document_id": "vsrf-2377398",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.197243749998961,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.197243749998961,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.197243749998961,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.197243749998961,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.197243749998961,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.7731314590000693,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2445322-p1",
+      "document_id": "vsrf-2445322",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "АПЛ24-510",
+        "surface": "АПЛ24-510",
+        "quote": "АПЛ24-510",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.7081223749992205,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9778308749991993,
+            "page_equivalents": 1.3498864926220204,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9778308749991993,
+            "page_equivalents": 1.3498864926220204,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9778308749991993,
+            "page_equivalents": 1.3498864926220204,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.9778308749991993,
+            "page_equivalents": 1.3498864926220204,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "АПЛ24-510",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9507550830003311,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2445322-p9",
+      "document_id": "vsrf-2445322",
+      "stratum": "published-scan",
+      "expected": {
+        "field": "case_number",
+        "state": "absent",
+        "value": null,
+        "surface": null,
+        "quote": null,
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6549893750016054,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6549893750016054,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6549893750016054,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6549893750016054,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6549893750016054,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct-absence",
+          "value": null,
+          "status": "missing",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.9747067499993136,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2460310-p1",
+      "document_id": "vsrf-2460310",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А69-1429/2023",
+        "surface": "А69-1429/2023",
+        "quote": "А69-1429/2023",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.5355130830012058,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7835204160019202,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7835204160019202,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7835204160019202,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 1.7835204160019202,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8698840420001943,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2460310-p11",
+      "document_id": "vsrf-2460310",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А69-1429/2023",
+        "surface": "А69-1429/2023",
+        "quote": "А69-1429/2023",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9040342089992919,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9040342089992919,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9040342089992919,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9040342089992919,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 0.9040342089992919,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А69-1429/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.6966820000016014,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2458274-p1",
+      "document_id": "vsrf-2458274",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-85715/2023",
+        "surface": "А56-85715/2023",
+        "quote": "А56-85715/2023",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.930046040999514,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1911068330009584,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1911068330009584,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1911068330009584,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 2,
+            "apple_calls": 0,
+            "seconds": 2.1911068330009584,
+            "page_equivalents": 1.3497719498289624,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 1.023597041999892,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "vsrf-2458274-p17",
+      "document_id": "vsrf-2458274",
+      "stratum": "born-digital-forced-ocr",
+      "expected": {
+        "field": "case_number",
+        "state": "present",
+        "value": "А56-85715/2023",
+        "surface": "А56-85715/2023",
+        "quote": "А56-85715/2023",
+        "scope": "current appellate case for administrative acts; underlying arbitration case for economic acts; selected page only",
+        "reviewer": "assistant",
+        "human_review": "pending"
+      },
+      "trigger": false,
+      "policies": {
+        "tesseract-page": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6653694169999653,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6653694169999653,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "tesseract-heading-canonical": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6653694169999653,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-crop": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6653694169999653,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "selective-apple-page": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 0,
+            "seconds": 1.6653694169999653,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        },
+        "apple-page-canonical": {
+          "outcome": "correct",
+          "value": "А56-85715/2023",
+          "status": "accepted",
+          "cost": {
+            "calls": 1,
+            "apple_calls": 1,
+            "seconds": 0.8627475419998518,
+            "page_equivalents": 1.0,
+            "failed_calls": 0
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "tesseract-page": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 8,
+      "apple_calls": 0,
+      "seconds": 12.414088208000976,
+      "page_equivalents": 8.0,
+      "failed_calls": 0
+    },
+    "tesseract-heading": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 12,
+      "apple_calls": 0,
+      "seconds": 13.628388333003386,
+      "page_equivalents": 9.399416279945765,
+      "failed_calls": 0
+    },
+    "tesseract-heading-canonical": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 12,
+      "apple_calls": 0,
+      "seconds": 13.628388333003386,
+      "page_equivalents": 9.399416279945765,
+      "failed_calls": 0
+    },
+    "selective-apple-crop": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 12,
+      "apple_calls": 0,
+      "seconds": 13.628388333003386,
+      "page_equivalents": 9.399416279945765,
+      "failed_calls": 0
+    },
+    "selective-apple-page": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 12,
+      "apple_calls": 0,
+      "seconds": 13.628388333003386,
+      "page_equivalents": 9.399416279945765,
+      "failed_calls": 0
+    },
+    "apple-page-canonical": {
+      "pages": 8,
+      "present": 6,
+      "correct": 6,
+      "abstained": 0,
+      "wrong": 0,
+      "correct-absence": 2,
+      "false-positive": 0,
+      "failed": 0,
+      "unscored": 0,
+      "regressions_vs_heading": [],
+      "calls": 8,
+      "apple_calls": 8,
+      "seconds": 7.131446250999943,
+      "page_equivalents": 8.0,
+      "failed_calls": 0
+    }
+  },
+  "strata": {
+    "born-digital-forced-ocr": {
+      "tesseract-page": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 4,
+        "apple_calls": 0,
+        "seconds": 6.034962749999977,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      },
+      "tesseract-heading": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.544030875002136,
+        "page_equivalents": 4.699543899657925,
+        "failed_calls": 0
+      },
+      "tesseract-heading-canonical": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.544030875002136,
+        "page_equivalents": 4.699543899657925,
+        "failed_calls": 0
+      },
+      "selective-apple-crop": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.544030875002136,
+        "page_equivalents": 4.699543899657925,
+        "failed_calls": 0
+      },
+      "selective-apple-page": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 6.544030875002136,
+        "page_equivalents": 4.699543899657925,
+        "failed_calls": 0
+      },
+      "apple-page-canonical": {
+        "pages": 4,
+        "present": 4,
+        "correct": 4,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 0,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 4,
+        "apple_calls": 4,
+        "seconds": 3.4529106260015396,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      }
+    },
+    "published-scan": {
+      "tesseract-page": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 4,
+        "apple_calls": 0,
+        "seconds": 6.379125458000999,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      },
+      "tesseract-heading": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 7.08435745800125,
+        "page_equivalents": 4.69987238028784,
+        "failed_calls": 0
+      },
+      "tesseract-heading-canonical": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 7.08435745800125,
+        "page_equivalents": 4.69987238028784,
+        "failed_calls": 0
+      },
+      "selective-apple-crop": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 7.08435745800125,
+        "page_equivalents": 4.69987238028784,
+        "failed_calls": 0
+      },
+      "selective-apple-page": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 6,
+        "apple_calls": 0,
+        "seconds": 7.08435745800125,
+        "page_equivalents": 4.69987238028784,
+        "failed_calls": 0
+      },
+      "apple-page-canonical": {
+        "pages": 4,
+        "present": 2,
+        "correct": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct-absence": 2,
+        "false-positive": 0,
+        "failed": 0,
+        "unscored": 0,
+        "regressions_vs_heading": [],
+        "calls": 4,
+        "apple_calls": 4,
+        "seconds": 3.6785356249984034,
+        "page_equivalents": 4.0,
+        "failed_calls": 0
+      }
+    }
+  },
+  "evaluator_archive_sha256": "ab1332e8474a9fa4cfffe395671e014576b6e26d0a860462e9c02eeee56e7597"
+}

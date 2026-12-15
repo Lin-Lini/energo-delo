@@ -1,0 +1,19 @@
+{
+  "schema": "energo-layout-policy/1",
+  "frozen_at": "2026-10-13T15:01:22.012521+00:00",
+  "source_sha256": {
+    "scripts/scan_layout_research.py": "015e7ba2f56b2c534de8e63d4567d44cc9877eb43608da3ca2902d3536737ee1",
+    "scripts/hard_scan_analysis.py": "fa42930a40dfae6809ebdf0c9ab5299113e8cfb4a124db5419b19c720d37bde3",
+    "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+    "backend/app/extraction/court.py": "9da972b50e7f79ddbfcbd643e1b493e512ea9a4e529f7d6263462274d49b5ccb"
+  },
+  "development": "regional-hard-scans-v1 is exposed. No independent improvement claim.",
+  "fresh_validation": "Unseen PDF contents from GIS ZPP 324927, 137516, 336167; additional candidates may be selected by scan/topic before OCR. Freeze PDFs, gold, pages before inference. Same Achinsk court is a template transfer probe, not court-held-out. No policy changes after evaluation.",
+  "fields": "v2 case boundary before NFKC; only scoped Latin a suffix; join year spaces without digit repair; unique header case/date; explicit title and narrative boundary; suppress obligation fallback after unreadable explicit claims disposition. v1 paired comparator.",
+  "layout": "After frozen OSD confidence >=5; landscape ratio >=1.25; central 45-55% cut minimizing 8-bit column ink average then distance to center. Gray<180, y8-92%, strip radius .008W, ink <=.015, overall ink >=.001, no OCR box crossing strip. No labels/manual angles. Compare original order, left-right bbox reorder, separate crop OCR. This heuristic is not table/layout classifier.",
+  "engines": "Existing Tesseract5.5.3 PSM3 and Apple accurate3; EasyOCR1.7.2 CPU ru/en greedy canvas2560. Dev layout ablation on EasyOCR-OSD; fresh baseline all3, fresh split/order EasyOCR-OSD.",
+  "metrics": "Strict five fields per document; present correct, absence correct, abstain, wrong, failed; mechanically supported quotes; selected pages only. Paired field deltas not significance. No CER/WER without full transcription.",
+  "paid_calls": 0,
+  "training_overlap": "unknown",
+  "annotation_review": "assistant visual, human reviewer pending"
+}

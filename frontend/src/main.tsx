@@ -1,8 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import "@fontsource-variable/golos-text";
+import { applyAppearance, readAppearance } from "./appearance";
+import "@fontsource-variable/onest";
 import "./styles/index.css";
+
+// До первого кадра: сохранённая тёмная тема не вспыхивает светлым фоном.
+applyAppearance(readAppearance());
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -1,0 +1,180 @@
+{
+  "schema": "energo-ocr-corpus/1",
+  "id": "vsrf-case-holdout-v1",
+  "created_at": "2026-10-13T12:54:10.590538+00:00",
+  "selection_rule": "Four new official VS RF acts selected by energy/water queries before this corpus OCR; first and last page, two published scans and two born-digital PDFs. Fixed convenience sample, not random. Two appeals intentionally contain both current and previous case identifiers.",
+  "split": "fresh-case-evaluation",
+  "render": {
+    "dpi": 300,
+    "colorspace": "gray",
+    "alpha": false
+  },
+  "documents": [
+    {
+      "id": "vsrf-2377398",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf/2377398",
+      "sha256": "802cf5ad4cf90da564748c57b6ce03b952c0a7af775be27bcdd90a2858d00c15",
+      "pages": 11,
+      "selected_pages": [
+        1,
+        11
+      ],
+      "page_images": [
+        1,
+        1
+      ],
+      "downloaded_at": "2026-10-13T12:49:56.846467+00:00",
+      "path": "documents/vsrf-2377398.pdf",
+      "group_id": "case:АПЛ24-224",
+      "case_number": "АПЛ24-224",
+      "related_case_numbers": [
+        "АКПИ24-50"
+      ],
+      "document_date": "2024-06-18",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act from public publisher, private research copy; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2445322",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf/2445322",
+      "sha256": "1c786223d49a8a4018547075195e8ab0a4c6e71025b9c6c2a6ef33dcdd094d9a",
+      "pages": 9,
+      "selected_pages": [
+        1,
+        9
+      ],
+      "page_images": [
+        1,
+        1
+      ],
+      "downloaded_at": "2026-10-13T12:49:58.773808+00:00",
+      "path": "documents/vsrf-2445322.pdf",
+      "group_id": "case:АПЛ24-510",
+      "case_number": "АПЛ24-510",
+      "related_case_numbers": [
+        "АКПИ24-894"
+      ],
+      "document_date": "2025-02-21",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act from public publisher, private research copy; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2460310",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2460310",
+      "sha256": "19ba0b1bdd6362d8407ab0195d3bd6a2744b5182e0ac27d4279101ab5b7cf8b3",
+      "pages": 11,
+      "selected_pages": [
+        1,
+        11
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:50:02.153663+00:00",
+      "path": "documents/vsrf-2460310.pdf",
+      "group_id": "case:А69-1429/2023",
+      "case_number": "А69-1429/2023",
+      "related_case_numbers": [],
+      "document_date": "2025-05-12",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act from public publisher, private research copy; no new license or anonymization claimed."
+    },
+    {
+      "id": "vsrf-2458274",
+      "url": "https://www.vsrf.ru/lk/practice/stor_pdf_ec/2458274",
+      "sha256": "7a54064c32643ee39b90f3e097d2e416153c39f5cb950a6b4ffd082059b758d3",
+      "pages": 17,
+      "selected_pages": [
+        1,
+        17
+      ],
+      "page_images": [
+        0,
+        0
+      ],
+      "downloaded_at": "2026-10-13T12:50:04.131116+00:00",
+      "path": "documents/vsrf-2458274.pdf",
+      "group_id": "case:А56-85715/2023",
+      "case_number": "А56-85715/2023",
+      "related_case_numbers": [],
+      "document_date": "2025-04-25",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr",
+      "publisher": "Верховный Суд Российской Федерации",
+      "rights": "Official judicial act from public publisher, private research copy; no new license or anonymization claimed."
+    }
+  ],
+  "pages": [
+    {
+      "id": "vsrf-2377398-p1",
+      "document_id": "vsrf-2377398",
+      "page": 1,
+      "group_id": "case:АПЛ24-224",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2377398-p11",
+      "document_id": "vsrf-2377398",
+      "page": 11,
+      "group_id": "case:АПЛ24-224",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2445322-p1",
+      "document_id": "vsrf-2445322",
+      "page": 1,
+      "group_id": "case:АПЛ24-510",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2445322-p9",
+      "document_id": "vsrf-2445322",
+      "page": 9,
+      "group_id": "case:АПЛ24-510",
+      "split": "fresh-case-evaluation",
+      "stratum": "published-scan"
+    },
+    {
+      "id": "vsrf-2460310-p1",
+      "document_id": "vsrf-2460310",
+      "page": 1,
+      "group_id": "case:А69-1429/2023",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2460310-p11",
+      "document_id": "vsrf-2460310",
+      "page": 11,
+      "group_id": "case:А69-1429/2023",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2458274-p1",
+      "document_id": "vsrf-2458274",
+      "page": 1,
+      "group_id": "case:А56-85715/2023",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr"
+    },
+    {
+      "id": "vsrf-2458274-p17",
+      "document_id": "vsrf-2458274",
+      "page": 17,
+      "group_id": "case:А56-85715/2023",
+      "split": "fresh-case-evaluation",
+      "stratum": "born-digital-forced-ocr"
+    }
+  ]
+}

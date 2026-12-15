@@ -1,0 +1,238 @@
+.viewer-tabs {
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.viewer-tabs button {
+  flex-shrink: 0;
+}
+.participants-panel {
+  min-width: 0;
+}
+.participants-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.participants-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.participants-panel > .section-hint {
+  margin: 12px 0;
+}
+.participants-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.participants-filters label {
+  display: grid;
+  flex: 1;
+  min-width: 140px;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.participants-filters input,
+.participants-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+.participant-list {
+  display: grid;
+  gap: 14px;
+  padding: 3px;
+}
+.participant-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.participant-card.is-selected {
+  border-color: var(--primary);
+}
+.participant-card h4,
+.participant-preview h4 {
+  margin: 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.participant-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.participant-roles > span {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+.participant-roles > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  color: var(--primary-text);
+  background: var(--primary-soft);
+  border-radius: 6px;
+}
+.participant-card dl,
+.participant-preview dl {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.participant-card dl > div {
+  display: grid;
+  grid-template-columns: minmax(74px, 0.35fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.participant-card dt,
+.participant-preview dt {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.participant-card dd,
+.participant-preview dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.participant-source {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  color: var(--text);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.participant-source small {
+  color: var(--primary-text);
+  white-space: nowrap;
+}
+.participant-source:hover {
+  background: var(--primary-soft);
+}
+.participant-missing {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.participants-notice {
+  margin: 12px 0;
+  padding: 10px;
+  border-left: 2px solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.participants-selection {
+  padding: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.participant-card details {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.participant-card summary {
+  padding-block: 6px;
+  cursor: pointer;
+  color: var(--primary-text);
+}
+.participant-card ul {
+  padding-left: 16px;
+}
+.participant-card li + li {
+  margin-top: 10px;
+}
+.participant-card blockquote {
+  margin: 4px 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  color: var(--text-2);
+}
+.participant-preview {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.participant-preview p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.participant-preview dl > div {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.participant-preview dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 5px;
+}
+.participant-preview dd > strong {
+  font-weight: 550;
+}
+.participant-overwrite {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.participant-overwrite input {
+  flex: none;
+  margin-top: 3px;
+}
+.participant-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.participant-preview-actions .button {
+  white-space: normal;
+}
+@media (max-width: 420px) {
+  .participant-card {
+    padding: 12px;
+  }
+  .participant-card dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

@@ -1,89 +1,5 @@
 /* Дизайн-токены, сброс стилей и общие элементы интерфейса. */
 
-:root {
-  color-scheme: light;
-  --font-sans:
-    "Golos Text Variable", system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-  --bg: #f4f5f8;
-  --surface: #ffffff;
-  --surface-2: #f8f9fb;
-  --surface-3: #eef0f4;
-  --border: #e3e6ec;
-  --border-strong: #cfd4dd;
-  --text: #121826;
-  --text-2: #4a5468;
-  --text-3: #687185;
-
-  --primary: #3758f9;
-  --primary-hover: #2847e3;
-  --primary-soft: #edf0ff;
-  --primary-text: #2a45d2;
-  --on-primary: #ffffff;
-  --success: #12a05c;
-  --success-soft: #e7f7ee;
-  --success-text: #0b7642;
-  --warning: #e08a00;
-  --warning-soft: #fff4dd;
-  --warning-text: #9a5a00;
-  --danger: #e0352b;
-  --danger-soft: #fdecea;
-  --danger-text: #b42318;
-  --violet: #7a4cf0;
-  --violet-soft: #f2edff;
-  --violet-text: #5a32c8;
-  --accent: #ffc531;
-
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05);
-  --shadow: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
-  --shadow-lg: 0 24px 48px -12px rgb(16 24 40 / 0.28);
-  --backdrop: rgb(15 20 35 / 0.45);
-
-  --sidebar-width: 264px;
-  --rail-width: 76px;
-  --mobile-header-height: 56px;
-  --bottom-nav-height: 64px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0d1017;
-    --surface: #151922;
-    --surface-2: #1a1f2a;
-    --surface-3: #232937;
-    --border: #2a3140;
-    --border-strong: #3a4357;
-    --text: #e8ebf2;
-    --text-2: #b6bccb;
-    --text-3: #8b93a7;
-
-    --primary: #5b78ff;
-    --primary-hover: #7189ff;
-    --primary-soft: #1e2748;
-    --primary-text: #a3b4ff;
-    --success-soft: #11291e;
-    --success-text: #55d494;
-    --warning-soft: #2d2410;
-    --warning-text: #f2b852;
-    --danger-soft: #331817;
-    --danger-text: #ff8b82;
-    --violet-soft: #251d40;
-    --violet-text: #b9a2ff;
-
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow: 0 1px 3px rgb(0 0 0 / 0.4);
-    --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.6);
-    --backdrop: rgb(0 0 0 / 0.6);
-  }
-}
-
 *,
 *::before,
 *::after {
@@ -130,7 +46,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.5;
 }
 
 a {
@@ -199,13 +115,13 @@ input[type="checkbox"] {
 }
 
 .button.primary {
-  background: var(--primary);
+  background: var(--primary-fill);
   color: var(--on-primary);
   box-shadow: var(--shadow-sm);
 }
 
 .button.primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: var(--primary-fill-hover);
 }
 
 .button.secondary {
@@ -758,7 +674,114 @@ progress::-moz-progress-bar {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Настройки комфорта действуют также для индикаторов и модальных окон. */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea
+) {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+:where(input, select, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+:where(input, textarea)::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+:where(button, input, select, textarea) {
+  scroll-margin: 20px;
+}
+:where(button, a, input, select, textarea):focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.button:active:not(:disabled),
+.icon-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.button,
+.icon-button {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+.card {
+  border-radius: var(--radius-lg);
+}
+.toast > span {
+  overflow-wrap: anywhere;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--primary-fill);
+  color: var(--on-primary);
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.button > svg,
+.icon-button > svg {
+  flex-shrink: 0;
+}
+.search-field input:focus-visible,
+.compose-box textarea:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.chips button {
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 6px 12px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notice,
+.inline-error {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .main :where(button, a, input, select, textarea, summary) {
+    scroll-margin-block: calc(var(--mobile-header-height) + 12px)
+      calc(var(--bottom-nav-height) + 12px);
   }
 }

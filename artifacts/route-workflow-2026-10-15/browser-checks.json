@@ -1,0 +1,19 @@
+{
+  "desktopWidth": 1280,
+  "tabletWidth": 900,
+  "mobileWidth": 390,
+  "bodyOverflowAtCheckedWidths": false,
+  "originalImageLoaded": true,
+  "sourceQuoteMatchesAmount": true,
+  "separateQueueAndTaskViews": true,
+  "unsavedBackGuard": true,
+  "sectionJumpKeepsForm": true,
+  "serverSaveAndReopen": true,
+  "backRestoresRowFocus": true,
+  "originalNoteRestored": true,
+  "lightAndDark": true,
+  "originalThemeRestored": true,
+  "localFonts": true,
+  "catalogSourceLinksVisible": true,
+  "consoleWarningsErrors": []
+}

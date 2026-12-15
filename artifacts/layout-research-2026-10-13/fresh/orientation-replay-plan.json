@@ -1,0 +1,7 @@
+{
+  "frozen_at": "2026-10-13T15:13:00.194985+00:00",
+  "baseline_manifest_sha256": "0534b50efa69ee82e076df88fb49dbd54a875dee7ec5658dafc33dbc3838a159",
+  "decisions_manifest_sha256": "e0e1b142013bdd79f06448a69da9cba43aedb6e9d65d612349d942271821c039",
+  "script_sha256": "700372bac16f26e3ddb6789e661041b35d05216c3ed782bef50c5c102db44d40",
+  "rule": "Apply same prespecified OSD decisions to EasyOCR, no gold selection; fresh inference policy predated OCR."
+}

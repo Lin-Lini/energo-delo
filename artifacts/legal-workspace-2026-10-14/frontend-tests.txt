@@ -1,0 +1,33 @@
+
+> energodelo-web@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/lin-lin/.codex/worktrees/document-research/интерРАО/frontend
+
+ ✓ src/Navigation.test.tsx (6 tests) 495ms
+ ✓ src/QualityView.test.tsx (2 tests) 477ms
+   ✓ QualityView profiles > requests the exact proxy-qwen-122b report without reusing other model metrics  375ms
+ ✓ src/MailView.test.tsx (4 tests) 556ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 716ms
+ ✓ src/App.test.tsx (3 tests) 845ms
+   ✓ App > открывается на реестре документов  481ms
+ ✓ src/CopilotView.test.tsx (3 tests) 1160ms
+   ✓ CopilotView > просит выбрать документ, пока ничего не выбрано  358ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  422ms
+   ✓ CopilotView > отправляет вопрос по Enter  378ms
+ ✓ src/RegistryView.test.tsx (7 tests) 1177ms
+   ✓ RegistryView > загружает первую страницу реестра и показывает документы  470ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 1285ms
+   ✓ DocumentViewer > сразу показывает спорные поля, если они есть  355ms
+   ✓ DocumentViewer > сохраняет исправленное значение с номером ревизии  324ms
+ ✓ src/ui.test.tsx (6 tests) 82ms
+ ✓ src/LegalWorkspace.test.tsx (6 tests) 1781ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  873ms
+   ✓ Рабочая очередь юриста > не теряет несохранённую заметку при обнаружении чужой ревизии  333ms
+ ✓ src/Pagination.test.tsx (5 tests) 121ms
+
+ Test Files  11 passed (11)
+      Tests  56 passed (56)
+   Start at  01:22:50
+   Duration  4.01s (transform 1.15s, setup 2.09s, collect 4.83s, tests 8.70s, environment 9.08s, prepare 1.51s)

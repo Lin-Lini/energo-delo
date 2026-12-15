@@ -24,6 +24,13 @@ describe("serviceStatus", () => {
     });
   });
 
+  it("не сообщает о готовности до первого ответа сервера", () => {
+    expect(serviceStatus(null, "")).toMatchObject({
+      tone: "checking",
+      label: "Подключаемся…",
+    });
+  });
+
   it("по умолчанию — готов к работе локально", () => {
     expect(serviceStatus(makeOverview(), "")).toEqual({
       tone: "ok",
@@ -33,7 +40,7 @@ describe("serviceStatus", () => {
   });
 });
 
-const status = serviceStatus(null, "");
+const status = serviceStatus(makeOverview(), "");
 
 describe("Sidebar", () => {
   it("отмечает текущий раздел и показывает счётчики", () => {
@@ -55,7 +62,7 @@ describe("Sidebar", () => {
     expect(screen.getByText("Готов к работе")).toBeVisible();
   });
 
-  it("переходит в выбранный раздел, а логотип ведёт в реестр", async () => {
+  it("переходит в выбранный раздел, а логотип ведёт в рабочую очередь", async () => {
     const onNavigate = vi.fn();
     render(
       <Sidebar
@@ -70,7 +77,7 @@ describe("Sidebar", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "ЭнергоДело — на главную" }),
     );
-    expect(onNavigate.mock.calls).toEqual([["settings"], ["registry"]]);
+    expect(onNavigate.mock.calls).toEqual([["settings"], ["legal"]]);
   });
 });
 
@@ -90,7 +97,10 @@ describe("BottomNav", () => {
       .map((button) => button.textContent);
     expect(labels).toEqual(NAV_ITEMS.map((item) => item.shortLabel));
 
-    await userEvent.click(screen.getByRole("button", { name: "Качество" }));
-    expect(onNavigate).toHaveBeenCalledWith("quality");
+    expect(
+      screen.queryByRole("button", { name: /Качество/ }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Настройки" }));
+    expect(onNavigate).toHaveBeenCalledWith("settings");
   });
 });

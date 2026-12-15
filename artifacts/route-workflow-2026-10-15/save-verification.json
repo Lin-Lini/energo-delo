@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "behavior_source_commit": "d72cf5b",
+  "real_save_confirmed_on_server": true,
+  "reopened_saved_note_in_new_route": true,
+  "original_comment_restored_through_ui": true,
+  "untouched_tasks": 4,
+  "intentional_changes": [
+    {
+      "task_id": "3ba6137145c84856922e4c83ccb019a7",
+      "document_id": "3983a396521d41deb4a8dc9d60eaaaea",
+      "revision_before": 3,
+      "revision_after": 5
+    }
+  ],
+  "expected_audit_append_count": 2,
+  "all_original_hashes_and_extracted_facts_unchanged": true,
+  "all_task_business_fields_restored": true,
+  "previous_layout_test_also_appended_two_events": "earlier local test, preserved without deleting audit"
+}

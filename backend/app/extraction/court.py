@@ -16,8 +16,14 @@ from functools import lru_cache
 from app.domain import OCR_COLUMNS, Evidence, ExtractedField, ExtractionResult, Issue, PageText
 
 SUPPLEMENT_MARKER = "[Повторное OCR верхней части страницы]"
+REGION_MARKER = "[Дополнительное OCR области]"
 
-DATE = r"\d{1,2}[./-]\d{1,2}[./]\d{4}"
+
+def primary_text(text: str) -> str:
+    return text.split(REGION_MARKER, 1)[0].split(SUPPLEMENT_MARKER, 1)[0].strip()
+
+
+DATE = r"(?<!\d)\d{1,2}[./-]\d{1,2}[./]\d{4}(?!\d)"
 MONTHS = {
     "января": 1,
     "февраля": 2,
@@ -32,7 +38,7 @@ MONTHS = {
     "ноября": 11,
     "декабря": 12,
 }
-WRITTEN_DATE = r"[«\"']?\d{1,2}[»\"']?\s+(?:" + "|".join(MONTHS) + r")\s+\d{4}"
+WRITTEN_DATE = r"(?<!\d)[«\"']?\d{1,2}[»\"']?\s+(?:" + "|".join(MONTHS) + r")\s+\d{4}(?!\d)"
 ANY_DATE = rf"(?:{DATE}|{WRITTEN_DATE})"
 WORD = r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?"
 NAME = rf"{WORD}(?:\s*\({WORD}\))?\s+{WORD}\s+[А-ЯЁ][а-яё]*(?:вич[ау]?|вн[аыеу]|ич[ау]?|ичн[аыеу])"
@@ -49,8 +55,8 @@ def compact(text: str) -> str:
 
 
 def parse_date(value: str) -> str | None:
-    numeric = re.search(r"(\d{1,2})[./-](\d{1,2})[./](\d{4})", value)
-    written = re.search(r"(\d{1,2})[»\"']?\s+(" + "|".join(MONTHS) + r")\s+(\d{4})", value, re.I)
+    numeric = re.search(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./](\d{4})(?!\d)", value)
+    written = re.search(r"(?<!\d)(\d{1,2})[»\"']?\s+(" + "|".join(MONTHS) + r")\s+(\d{4})(?!\d)", value, re.I)
     if numeric:
         day, month, year = map(int, numeric.groups())
     elif written:
@@ -135,7 +141,7 @@ class CourtDocument:
     def __init__(self, pages: list[PageText], filename: str):
         self.pages = pages
         self.texts = [compact(page.text) for page in pages]
-        self.primary_texts = [text.split(SUPPLEMENT_MARKER, 1)[0].strip() for text in self.texts]
+        self.primary_texts = [primary_text(text) for text in self.texts]
         self.supplements = [
             text.split(SUPPLEMENT_MARKER, 1)[1].strip() for text in self.texts if SUPPLEMENT_MARKER in text
         ]
@@ -161,7 +167,9 @@ class CourtDocument:
         )
 
     def issue(self, code: str, message: str, field: str | None = None):
-        self.result.issues.append(Issue(code=code, message=message, field=field))
+        issue = Issue(code=code, message=message, field=field)
+        if issue not in self.result.issues:
+            self.result.issues.append(issue)
 
     def put_date(self, key: str, match: re.Match | None, group: str | int = 1):
         if match:

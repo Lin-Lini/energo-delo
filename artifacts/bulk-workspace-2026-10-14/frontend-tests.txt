@@ -1,0 +1,34 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /Users/lin-lin/.codex/worktrees/document-research/интерРАО/frontend
+
+ ✓ src/UploadDialog.test.tsx (6 tests) 282ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 424ms
+ ✓ src/App.test.tsx (3 tests) 282ms
+ ✓ src/RegistryView.test.tsx (7 tests) 493ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 539ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 656ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  389ms
+ ✓ src/CopilotView.test.tsx (3 tests) 896ms
+   ✓ CopilotView > отправляет вопрос по Enter  349ms
+ ✓ src/MailView.test.tsx (4 tests) 191ms
+ ✓ src/Navigation.test.tsx (6 tests) 155ms
+ ✓ src/Pagination.test.tsx (5 tests) 116ms
+ ✓ src/QualityView.test.tsx (2 tests) 146ms
+ ✓ src/ui.test.tsx (6 tests) 111ms
+ ✓ src/LegalWorkspace.test.tsx (7 tests) 1403ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  371ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  356ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 2788ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  977ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  619ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  382ms
+   ✓ ignores an older calculation response after the receipt changes  531ms
+
+ Test Files  14 passed (14)
+      Tests  71 passed (71)
+   Start at  23:47:57
+   Duration  3.80s (transform 731ms, setup 1.43s, collect 3.64s, tests 8.48s, environment 3.86s, prepare 783ms)

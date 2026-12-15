@@ -157,14 +157,23 @@ export function PageHeader({
   title,
   description,
   actions,
+  section,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
+  section?: { index: string; label: string };
 }) {
   return (
     <header className="page-header">
       <div className="page-header-text">
+        {section && (
+          <div className="page-kicker">
+            <span>{section.index}</span>
+            <i aria-hidden="true" />
+            {section.label}
+          </div>
+        )}
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
@@ -213,6 +222,14 @@ export function useDialog(
     document.body.style.overflow = "hidden";
     ref.current?.focus();
     function handleKey(event: KeyboardEvent) {
+      // A nested Radix alert handles Escape itself and may synchronously unmount.
+      // Do not let the parent dialog immediately reopen it or steal its Tab key.
+      if (
+        event.defaultPrevented ||
+        (event.target instanceof Element &&
+          event.target.closest('[role="alertdialog"]'))
+      )
+        return;
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab" || !ref.current) return;
       const focusable = Array.from(

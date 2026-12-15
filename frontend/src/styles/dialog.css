@@ -148,3 +148,22 @@
     flex: 1;
   }
 }
+
+.dialog {
+  max-height: calc(100dvh - 48px);
+}
+.dialog-header > div,
+.upload-files {
+  min-width: 0;
+}
+.dialog-footer {
+  flex-wrap: wrap;
+}
+.dialog-footer .button {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .dialog {
+    max-height: 92dvh;
+  }
+}

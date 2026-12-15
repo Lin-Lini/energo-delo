@@ -5,11 +5,20 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
+class SourceWord(BaseModel):
+    """Offsets into PageText.text; box is relative to the displayed, rotated page."""
+
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    box: tuple[float, float, float, float]
+
+
 class PageText(BaseModel):
     number: int
     text: str
     method: Literal["text", "ocr", "xml"] = "text"
     confidence: float | None = None
+    words: list[SourceWord] = Field(default_factory=list)
 
 
 class Evidence(BaseModel):

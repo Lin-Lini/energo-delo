@@ -1,0 +1,10 @@
+{
+  "frozen_at": "2026-10-13T14:13:58.790563+00:00",
+  "purpose": "After the raw comparison exposed EasyOCR orientation failure, replay already-frozen Tesseract OSD decisions through EasyOCR on rotated pages only. Exploratory within-sample ablation, not new holdout evidence.",
+  "baseline_manifest_sha256": "5129dfec4086fb5ebac4e394ba15ba66e2879bacd74d79a11abb0eb7bfca2c06",
+  "decisions_manifest_sha256": "ea61c393ca2c187154373f1ecca8413a5d402cbc54c949a44299f33594693b63",
+  "script_sha256": "700372bac16f26e3ddb6789e661041b35d05216c3ed782bef50c5c102db44d40",
+  "labels_in_inference": false,
+  "manual_angles": false,
+  "api_calls": 0
+}

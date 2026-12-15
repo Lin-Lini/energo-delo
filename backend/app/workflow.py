@@ -8,14 +8,15 @@ from pathlib import Path
 
 from app.config import Settings
 from app.domain import ExtractionResult, PageText
-from app.extraction.court import extract_court
+from app.extraction.court import extract_court, primary_text
 from app.extraction.fssp import extract_fssp, extract_fssp_pdf
 from app.extraction.triage import find_markers
 from app.model import ModelAdapter
+from app.ocr_refinement import refine_court
 from app.pdf_reader import read_pdf
 from app.validation import validate_result
 
-WORKFLOW_VERSION = "documents/2.0"
+WORKFLOW_VERSION = "documents/2.1"
 
 
 @dataclass(frozen=True)
@@ -57,8 +58,9 @@ class Trace:
 
 
 class DocumentWorkflow:
-    def __init__(self, config: Settings):
+    def __init__(self, config: Settings, *, pdf_reader=None):
         self.config = config
+        self.pdf_reader = pdf_reader or read_pdf
 
     def run(self, path: Path, filename: str) -> ExtractionResult:
         trace = Trace()
@@ -66,7 +68,7 @@ class DocumentWorkflow:
             raw = path.read_bytes()
             event["source_sha256"] = hashlib.sha256(raw).hexdigest()
             if path.suffix.lower() == ".pdf":
-                pages = read_pdf(path, self.config.cache_dir)
+                pages = self.pdf_reader(path, self.config.cache_dir)
             elif path.suffix.lower() == ".xml":
                 pages = []
             else:
@@ -81,12 +83,19 @@ class DocumentWorkflow:
                 )
                 result = extract_fssp_pdf(pages, filename) if is_fssp else extract_court(pages, filename)
                 result.pages = pages
+        with trace.stage("reader.refine", "tool") as event:
+            if path.suffix.lower() == ".pdf":
+                before = {key: field.model_dump() for key, field in result.fields.items()}
+                result = refine_court(path, result, self.config.cache_dir)
+                event["recovered_fields"] = [
+                    key for key, field in result.fields.items() if field.model_dump() != before.get(key)
+                ]
         with trace.stage("legal", "rules"):
             if path.suffix.lower() == ".pdf":
                 primary = [
                     PageText(
                         number=p.number,
-                        text=p.text.split("[Повторное OCR верхней части страницы]")[0],
+                        text=primary_text(p.text),
                         method=p.method,
                         confidence=p.confidence,
                     )

@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { useRef } from "react";
+import { describe, expect, it, vi } from "vitest";
 import {
   Empty,
   PageHeader,
@@ -8,6 +9,7 @@ import {
   isXml,
   shortFilename,
   typeLabel,
+  useDialog,
 } from "./ui";
 
 describe("подписи", () => {
@@ -29,6 +31,38 @@ describe("подписи", () => {
     expect(isXml("fssp_001.XML")).toBe(true);
     expect(isXml("Акт_01.pdf")).toBe(false);
   });
+});
+
+it("родительский диалог не перехватывает Escape вложенного предупреждения или обработанное событие", () => {
+  const close = vi.fn();
+  function Dialog() {
+    const ref = useRef<HTMLDivElement>(null);
+    useDialog(ref, close);
+    return (
+      <div ref={ref} tabIndex={-1}>
+        <button onKeyDown={(event) => event.preventDefault()}>
+          Обработать клавишу
+        </button>
+        <button>Закрыть родителя</button>
+        <div role="alertdialog">
+          <button>Продолжить правки</button>
+        </div>
+      </div>
+    );
+  }
+  render(<Dialog />);
+  fireEvent.keyDown(screen.getByRole("button", { name: "Продолжить правки" }), {
+    key: "Escape",
+  });
+  fireEvent.keyDown(
+    screen.getByRole("button", { name: "Обработать клавишу" }),
+    { key: "Escape" },
+  );
+  expect(close).not.toHaveBeenCalled();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Закрыть родителя" }), {
+    key: "Escape",
+  });
+  expect(close).toHaveBeenCalledOnce();
 });
 
 describe("StatusBadge", () => {

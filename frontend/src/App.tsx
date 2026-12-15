@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, Check, RefreshCw, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, Check, RefreshCw, X } from "lucide-react";
 import { request } from "./api";
 import { BottomNav, MobileHeader, Sidebar, serviceStatus } from "./Navigation";
 import RegistryView from "./RegistryView";
@@ -9,13 +9,23 @@ import UploadDialog from "./UploadDialog";
 import QualityView from "./QualityView";
 import MailView from "./MailView";
 import SettingsView from "./SettingsView";
+import LegalWorkspace from "./LegalWorkspace";
+import RecoveryWorkspace from "./RecoveryWorkspace";
 import { messageOf } from "./ui";
-import type { Batch, MailItem, Overview, PageName } from "./types";
+import { useAppearance } from "./appearance";
+import UnsavedChangesDialog from "./UnsavedChangesDialog";
+import type {
+  Batch,
+  MailItem,
+  Overview,
+  PageName,
+  SourceTarget,
+} from "./types";
 
 type Toast = { message: string; error: boolean };
 
 export default function App() {
-  const [view, setView] = useState<PageName>("registry");
+  const [view, setView] = useState<PageName>("legal");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [batches, setBatches] = useState<Batch[]>([]);
   const [mail, setMail] = useState<MailItem[]>([]);
@@ -23,16 +33,46 @@ export default function App() {
   const [lastUpdate, setLastUpdate] = useState(0);
   const [sendingMail, setSendingMail] = useState(false);
   const [openDocumentId, setOpenDocumentId] = useState<string | null>(null);
+  const [openSource, setOpenSource] = useState<SourceTarget | null>(null);
+  const openDocument = useCallback((id: string, source?: SourceTarget) => {
+    setOpenSource(source || null);
+    setOpenDocumentId(id);
+  }, []);
   const [copilotDocumentId, setCopilotDocumentId] = useState<string | null>(
     null,
   );
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [recoveryContext, setRecoveryContext] = useState<{
+    documentId?: string;
+    matterId?: string | null;
+  } | null>(null);
+  const [legalDocumentId, setLegalDocumentId] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [legalDirty, setLegalDirty] = useState(false);
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+  const guard = useCallback(
+    (action: () => void) => {
+      if (legalDirty) setPendingAction(() => action);
+      else action();
+    },
+    [legalDirty],
+  );
+  const cancelLeave = useCallback(() => setPendingAction(null), []);
+  useEffect(() => {
+    if (!legalDirty) return;
+    const prevent = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", prevent);
+    return () => window.removeEventListener("beforeunload", prevent);
+  }, [legalDirty]);
 
   const notify = useCallback(
     (message: string, error = false) => setToast({ message, error }),
     [],
   );
+  const { appearance, changeAppearance } = useAppearance(notify);
 
   const refresh = useCallback(async () => {
     try {
@@ -68,8 +108,11 @@ export default function App() {
   }, [toast]);
 
   function navigate(page: PageName) {
-    setView(page);
-    window.scrollTo(0, 0);
+    if (page === view) return;
+    guard(() => {
+      setView(page);
+      window.scrollTo(0, 0);
+    });
   }
 
   async function sendMail(ids?: string[]) {
@@ -115,10 +158,13 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">
+        Перейти к содержимому
+      </a>
       <Sidebar {...navProps} status={status} />
       <MobileHeader status={status} />
 
-      <main className="main">
+      <main className="main" id="main-content" tabIndex={-1}>
         <div className="page">
           {connectionError && (
             <div className="notice notice-danger" role="alert">
@@ -143,7 +189,7 @@ export default function App() {
               batches={batches}
               lastUpdate={lastUpdate}
               sendingMail={sendingMail}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               onUpload={() => setUploadOpen(true)}
               onRefresh={handleChange}
               onSendToLawyer={sendMail}
@@ -153,7 +199,7 @@ export default function App() {
           {view === "copilot" && (
             <CopilotView
               initialDocumentId={copilotDocumentId}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               onMail={() => navigate("mail")}
             />
           )}
@@ -164,28 +210,102 @@ export default function App() {
               busy={sendingMail}
               local={overview?.mail_mode !== "smtp"}
               onSend={() => void sendMail()}
-              onOpen={setOpenDocumentId}
+              onOpen={openDocument}
               notify={notify}
             />
           )}
-          {view === "quality" && <QualityView onOpen={setOpenDocumentId} />}
-          {view === "settings" && <SettingsView overview={overview} />}
+          {view === "quality" && (
+            <>
+              <button
+                className="link-button settings-back"
+                onClick={() => navigate("settings")}
+              >
+                <ArrowLeft size={15} /> Назад в настройки
+              </button>
+              <QualityView onOpen={openDocument} />
+            </>
+          )}
+          {view === "settings" && (
+            <SettingsView
+              overview={overview}
+              appearance={appearance}
+              onAppearanceChange={changeAppearance}
+              onQuality={() => navigate("quality")}
+            />
+          )}
+          {view === "legal" && recoveryContext && (
+            <RecoveryWorkspace
+              initialDocumentId={recoveryContext.documentId}
+              initialMatterId={recoveryContext.matterId}
+              lastUpdate={lastUpdate}
+              onOpen={openDocument}
+              notify={notify}
+              guard={guard}
+              onDirtyChange={setLegalDirty}
+              onSelectMatter={(id) =>
+                setRecoveryContext((old) =>
+                  old ? { ...old, matterId: id } : old,
+                )
+              }
+              onBack={() => guard(() => setRecoveryContext(null))}
+            />
+          )}
+          {view === "legal" && !recoveryContext && (
+            <LegalWorkspace
+              lastUpdate={lastUpdate}
+              initialDocumentId={legalDocumentId}
+              onOpen={openDocument}
+              notify={notify}
+              guard={guard}
+              onDirtyChange={setLegalDirty}
+              onUpload={() => setUploadOpen(true)}
+              onRecoveries={(documentId) =>
+                guard(() => {
+                  setLegalDocumentId(documentId || null);
+                  setRecoveryContext({ documentId });
+                })
+              }
+            />
+          )}
         </div>
       </main>
 
       <BottomNav {...navProps} />
+      {pendingAction && (
+        <UnsavedChangesDialog
+          onCancel={cancelLeave}
+          onDiscard={() => {
+            const action = pendingAction;
+            setPendingAction(null);
+            setLegalDirty(false);
+            action();
+          }}
+        />
+      )}
 
       {openDocumentId && (
         <DocumentViewer
+          key={openDocumentId}
           id={openDocumentId}
+          source={openSource}
           onClose={closeDocument}
           onChange={handleChange}
           notify={notify}
-          onCopilot={() => {
-            setCopilotDocumentId(openDocumentId);
-            setOpenDocumentId(null);
-            navigate("copilot");
-          }}
+          onCopilot={() =>
+            guard(() => {
+              setCopilotDocumentId(openDocumentId);
+              setOpenDocumentId(null);
+              setView("copilot");
+            })
+          }
+          onLegal={() =>
+            guard(() => {
+              setLegalDocumentId(openDocumentId);
+              setOpenDocumentId(null);
+              setRecoveryContext(null);
+              setView("legal");
+            })
+          }
         />
       )}
       {uploadOpen && (

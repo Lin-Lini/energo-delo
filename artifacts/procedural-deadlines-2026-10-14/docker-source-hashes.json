@@ -1,0 +1,19 @@
+{
+  "image_id": "sha256:e05b4b16b3f570863cb5bc25f8e2a0f6d7145977ccde238f2aa70f61dc743084",
+  "all_host_and_container_hashes_equal": true,
+  "sha256": {
+    "backend/app/access.py": "5b89e6e24249669bb826fd2b1d38b7a97a278bb70aa4a0566083a5c207a44687",
+    "backend/app/deadlines.py": "03929fe8abda6d995c6851bf71f02b531545fc5ca20c01562a9e62875184fbbc",
+    "backend/app/legal_workspace.py": "a11032c455961da91767fb4538f82396538dd23e791a77abdcf2b85c76f56783",
+    "backend/app/main.py": "80c506a3745e04d341751807c9399188615618ca9f391a7bc0bab305fe593b23",
+    "backend/app/work_items.py": "034c3f3b8d22f254e7871b45dda88776ba5a180b56713c110384baa586a8329e",
+    "frontend/dist/favicon.svg": "90206910d36216a70f75e1ff25b91c537ce6f3d268527889d042bf1f5f820c90",
+    "frontend/dist/index.html": "df1c15544de3e9cb0b51a1590e6916d92fcae4b71dab27bff68e02a86824f040",
+    "frontend/dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2": "05befabe4813f41238ce6ea4f5ecd6b758591e9ef2f303a9932bff68ba66dc66",
+    "frontend/dist/assets/index-BqUqQX53.js": "b98a4d972cc7c5c7574b47fc5343d0484ad73909fc9ef85bf1fb1fdc4cf68ca5",
+    "frontend/dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2": "17d048ca05cb1218af3c0d6dcdf882989e6d1cc5dcb598ea50eaf54850ff7229",
+    "frontend/dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2": "9a69d0aa4734c4022224c002a3d944a702e0204972a49d892789f5668b922c2a",
+    "frontend/dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2": "70cf502d77aa23c8a573db8853f20a8db705d18414d170f257a9e939113aad47",
+    "frontend/dist/assets/index-BCyqaw2v.css": "2dd9e64c6a70b730d69e434dda6a39e4417e666e27ac24fdfd6fd737be1f3c5b"
+  }
+}

@@ -1,0 +1,55 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 /ui
+
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 3162ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  1151ms
+   ✓ Рабочая очередь юриста > отправляет отметки, результат, ревизию и явное удаление срока  345ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  339ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  781ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 4046ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  1372ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  848ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  965ms
+   ✓ ignores an older calculation response after the receipt changes  558ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 670ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  398ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 1086ms
+   ✓ keeps the selected document when changing composition and never writes to the API  430ms
+   ✓ filters by known facts and assignee, handles an empty result, and does not make new requests  495ms
+ ✓ src/App.test.tsx (5 tests) 3078ms
+   ✓ App > открывается на журнале и даёт явное действие для документа  543ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  1383ms
+   ✓ требует явного отказа от правок при закрытии карточки  812ms
+ ✓ src/RegistryView.test.tsx (7 tests) 1147ms
+   ✓ RegistryView > загружает первую страницу реестра и показывает документы  372ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 2512ms
+   ✓ DocumentViewer > сразу показывает спорные поля, если они есть  351ms
+   ✓ DocumentViewer > показывает цитату из источника для выбранного поля  442ms
+   ✓ DocumentViewer > сохраняет исправленное значение с номером ревизии  926ms
+ ✓ src/CopilotView.test.tsx (3 tests) 1956ms
+   ✓ CopilotView > просит выбрать документ, пока ничего не выбрано  509ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  720ms
+   ✓ CopilotView > отправляет вопрос по Enter  724ms
+ ✓ src/Navigation.test.tsx (7 tests) 296ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 748ms
+   ✓ saves multiple named filters and restores each without selecting documents  503ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 543ms
+ ✓ src/appearance.test.tsx (3 tests) 360ms
+ ✓ src/ui.test.tsx (6 tests) 839ms
+   ✓ StatusBadge > показывает подпись статуса  385ms
+   ✓ PageHeader > выводит заголовок, описание и действия  397ms
+ ✓ src/MailView.test.tsx (4 tests) 1025ms
+   ✓ MailView > без писем показывает пустое состояние  465ms
+   ✓ MailView > открывает выбранное письмо и карточку документа  407ms
+ ✓ src/Pagination.test.tsx (5 tests) 423ms
+ ✓ src/QualityView.test.tsx (2 tests) 447ms
+   ✓ QualityView profiles > requests the exact proxy-qwen-122b report without reusing other model metrics  340ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  23:06:09
+   Duration  24.20s (transform 1.49s, setup 3.56s, collect 5.76s, tests 22.34s, environment 9.67s, prepare 2.75s)

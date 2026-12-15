@@ -1,0 +1,52 @@
+{
+  "schema": "energo-ocr-protocol/1",
+  "frozen_at": "2026-10-13T12:55:09.651229+00:00",
+  "corpus_sha256": "824cc01c30d6a3671caee63d63cd0d7c9ea6ebd0f9565fc04d0d238b28571a54",
+  "annotations_sha256": "4aaac500440c8062e43ee89f4bba648d2fc3bf56ed2a50903b99c9e8bf9f6111",
+  "annotation_scope": "case-field-only",
+  "case_source_files": {
+    "scripts/case_ocr.py": "bd96fcc2fb86aa9e441658e7c7ae628d2ecb03598e105674fee4783ade6517d0",
+    "scripts/ocr_benchmark.py": "e6428366045a809b34f14de889c15b63c45fbf6d1655e19fbcb02cbe353aaf76",
+    "scripts/vision_ocr.swift": "c4408d7b3caf15acc8c32f518baf59a226d74b35c97aed500d4aefeec3fcd4e7"
+  },
+  "settings": {
+    "dpi": 300,
+    "heading_fraction": 0.35,
+    "tesseract_languages": "rus+eng",
+    "tesseract_page_psm": 3,
+    "tesseract_heading_psm": 6,
+    "repeat_heading": "first page only, primary text > 50 characters, same as production reader",
+    "grammar": "arbitration А1..999-number/(19|20)yy; administrative АКПИyy-number or АПЛyy-number",
+    "normalization": "whitespace and dash typography; optionally leading Latin A -> Cyrillic А only",
+    "selection": "first-page administrative candidate in top 35% takes precedence; otherwise unique full-page candidate",
+    "fallback": "only on first page when canonical heading baseline abstains; disagreements remain abstentions",
+    "no_digit_repair": true,
+    "api_calls": 0
+  },
+  "policies": [
+    "tesseract-page",
+    "tesseract-heading",
+    "tesseract-heading-canonical",
+    "selective-apple-crop",
+    "selective-apple-page",
+    "apple-page-canonical"
+  ],
+  "metrics": [
+    "exact case value; present correct/abstained/wrong; absent correct/false-positive",
+    "paired regressions against same-parser heading baseline",
+    "OCR calls, area, observed time; no isolated timing claim"
+  ],
+  "independence_audit": {
+    "files_checked": 84,
+    "duplicate_hash_or_case_found": [],
+    "scope": "Exact PDF/XML SHA256 and primary/related case strings in old tables, saved results and first pilot manifest. No model training independence claim."
+  },
+  "limitations": [
+    "Only four new cases, same publisher, no generalization or statistical significance claim",
+    "Assistant verified fields visually; independent human review pending",
+    "Excerpts are not full transcription and must not be used for CER/WER",
+    "After evaluation this set is exposed; future tuning needs new holdout",
+    "Contains public source personal names; private research copy, no blanket public redistribution license",
+    "Case grammar/selection is an experimental parser, not production end-to-end extraction; unsupported formats remain unresolved"
+  ]
+}

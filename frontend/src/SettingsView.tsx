@@ -1,8 +1,17 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Cpu, Mail, RefreshCw, Workflow } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  Cpu,
+  Mail,
+  RefreshCw,
+  Workflow,
+} from "lucide-react";
 import { request } from "./api";
 import { PageHeader, messageOf } from "./ui";
 import type { Overview } from "./types";
+import AppearanceSettings from "./AppearanceSettings";
+import type { Appearance } from "./appearance";
 
 type ModelCheck = { available: boolean; message: string };
 
@@ -22,8 +31,14 @@ function modelStatus(overview: Overview | null, check: ModelCheck | null) {
 
 export default function SettingsView({
   overview,
+  appearance,
+  onAppearanceChange,
+  onQuality,
 }: {
   overview: Overview | null;
+  appearance: Appearance;
+  onAppearanceChange: (value: Appearance) => void;
+  onQuality: () => void;
 }) {
   const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
@@ -56,7 +71,8 @@ export default function SettingsView({
     <>
       <PageHeader
         title="Настройки"
-        description="Модель, почта и параметры обработки. Меняются в конфигурации сервера."
+        section={{ index: "05", label: "Параметры сервиса" }}
+        description="Оформление под вас, подключение модели и параметры обработки"
       />
       {error && (
         <div className="inline-error" role="alert">
@@ -65,6 +81,7 @@ export default function SettingsView({
         </div>
       )}
       <div className="settings-grid">
+        <AppearanceSettings value={appearance} onChange={onAppearanceChange} />
         <section className="card settings-card">
           <div className="settings-card-head">
             <span className="stat-icon tone-primary">
@@ -180,6 +197,16 @@ export default function SettingsView({
           </details>
         </section>
       </div>
+      <section className="settings-research" aria-labelledby="research-title">
+        <h2 id="research-title">Диагностика и исследования</h2>
+        <p>
+          Сверка распознавания с эталонной разметкой учебного набора. Для
+          настройки и сравнения моделей.
+        </p>
+        <button className="link-button" onClick={onQuality}>
+          Отчёт о качестве распознавания <ArrowRight size={15} />
+        </button>
+      </section>
     </>
   );
 }

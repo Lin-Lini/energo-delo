@@ -1,0 +1,20 @@
+{
+  "persistence": "passed",
+  "tasks": 3,
+  "preserved": [
+    "priorities",
+    "assignees",
+    "due_at",
+    "due_note",
+    "tags",
+    "checklist",
+    "comments",
+    "status",
+    "revision",
+    "source_fields",
+    "audit",
+    "document_links"
+  ],
+  "original_sha256_verified": 3,
+  "health": "ok"
+}

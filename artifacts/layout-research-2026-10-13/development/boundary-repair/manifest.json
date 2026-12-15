@@ -1,0 +1,40 @@
+{
+  "schema": "energo-case-boundary-repair/1",
+  "state": "completed",
+  "created_at": "2026-10-13T15:10:52.120422+00:00",
+  "interpretation": "Exploratory post-hoc; preserve frozen v2 results",
+  "plan_sha256": "a0465ef61020af34d44a93262f0ee0d381fa51bc1695d0a6cd8cb037d2efa91e",
+  "source_sha256": "72a891d56f1484a23c2f274bdb0f151cf0b89e9b743530766611631a0dd1dcaf",
+  "corpus_sha256": "f9e7162f3475911adcd98c14c4d2d6cde2abf351f920e90734cbfcab44f91a6b",
+  "protocol_sha256": "de23ac35ed634c1c45c796df81a0ca9fb6fc88005962ae22721194d462aa39bd",
+  "annotations_sha256": "26ee0cc922e8cf4775bda56ce59df7f7fc968988b07fb593a1f34c11833756e2",
+  "predictions_sha256": "85c6c61e3f73081b260a9a8a2608e46d8b27be48d21bd3014e59ed374177514e",
+  "evaluation_sha256": "821a4c2804f9055d3f3fd6692b1f85a070d5ad2ae524de2049782006493fa7e6",
+  "inputs": {
+    "tesseract": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/tesseract",
+      "manifest_sha256": "75ddf5649f5ca045657f76efb285d97ba01af23122cfa4ea7ae69d6e8ea92240",
+      "predictions_sha256": "e7ce661e499b0f37e0105fd1f1c17e136e41a299adf376b49c7641823f93cd06"
+    },
+    "apple-vision": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/apple-vision",
+      "manifest_sha256": "000f791183e2f5ec328411baccfc90f8c969bc7b75cd391b047bf9385ec064f3",
+      "predictions_sha256": "00b111462b8dcc2c60d07aba44048fde0743dae47ec98e82127d376dc516bb6e"
+    },
+    "easyocr-osd": {
+      "path": "artifacts/regional-hard-scans-2026-10-13/ocr/easyocr-osd",
+      "manifest_sha256": "5bb125bd53afb12f87f1b7374d7f98a17242e1cd7a98c82cc6dd8aa2b195740a",
+      "predictions_sha256": "590a7a3740b19802f41af0fe4dbfbce8f469dac0ee39c6202d8488ad60a6ab1d"
+    },
+    "easyocr-osd-order": {
+      "path": "artifacts/layout-research-2026-10-13/development/ocr/easyocr-osd-order",
+      "manifest_sha256": "13b02b9e45f8f1d7c4c0c9301c53013a6bde98ee0f48f77dc85f6ef5996f528f",
+      "predictions_sha256": "0c275641d640296a2d9d39dcd0c29c3d7d79062050d92a30fae4fb46e4c1e15b"
+    },
+    "easyocr-osd-split": {
+      "path": "artifacts/layout-research-2026-10-13/development/ocr/easyocr-osd-split",
+      "manifest_sha256": "b43317a4ad5feb2d9b02df7cd0bf668548bb4df845ffe695a82bb3edf473ff72",
+      "predictions_sha256": "bd03be78cf3965247bd3c01eb216839fe28966e4b38907cf84eff84fdcca5743"
+    }
+  }
+}

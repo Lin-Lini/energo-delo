@@ -159,7 +159,16 @@
 }
 
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  scroll-padding: 8px;
+}
+.registry .table-wrap {
+  padding: 4px 12px;
+}
+.documents-table {
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .documents-table,
@@ -189,15 +198,21 @@
 
 .documents-table tbody tr {
   cursor: pointer;
-  transition: background-color 0.12s;
 }
-
-.documents-table tbody tr:hover {
+.documents-table tbody td {
+  transition: background-color 0.15s;
+}
+.documents-table tbody tr:where(:hover, :focus-within) td {
   background: var(--surface-2);
 }
-
-.documents-table tbody tr.selected {
+.documents-table tbody tr.selected td {
   background: var(--primary-soft);
+}
+.documents-table tbody td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+.documents-table tbody td:last-child {
+  border-radius: 0 12px 12px 0;
 }
 
 .documents-table tbody tr:last-child td {
@@ -206,7 +221,7 @@
 
 .documents-table .cell-check {
   width: 48px;
-  padding-left: 20px;
+  padding-left: 12px;
 }
 
 /* max-width: 0 позволяет обрезать длинное имя файла внутри ячейки. */
@@ -222,7 +237,7 @@
 
 .documents-table .cell-open {
   width: 44px;
-  padding-right: 16px;
+  padding-right: 12px;
   color: var(--text-3);
 }
 
@@ -433,7 +448,7 @@
   color: var(--text-3);
 }
 
-.menu-list button:hover {
+.menu-list button:hover:not(:disabled) {
   background: var(--surface-3);
 }
 
@@ -488,11 +503,17 @@
 
   .registry-toolbar .segmented {
     width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 5px;
   }
 
   .registry-toolbar .segmented button {
-    flex: 1 0 auto;
-    padding: 0 8px;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+    padding: 8px;
   }
 
   .registry-filters {
@@ -525,13 +546,17 @@
   .documents-table tbody tr {
     display: grid;
     grid-template-areas:
-      "check document document document"
-      ". status lawyer fields";
-    grid-template-columns: 24px auto auto minmax(0, 1fr);
+      "check document document"
+      ". status lawyer"
+      ". fields fields";
+    grid-template-columns: 24px minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px 12px;
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 16px 12px;
+    margin-block: 4px;
+    border: 0;
+    border-radius: 12px;
+    transition: background-color 0.15s;
   }
 
   .documents-table tbody tr:last-child {
@@ -542,8 +567,25 @@
     display: block;
     padding: 0;
     border: 0;
+    min-width: 0;
   }
-
+  .documents-table tbody tr:where(:hover, :focus-within) {
+    background: var(--surface-2);
+  }
+  .documents-table tbody tr.selected {
+    background: var(--primary-soft);
+  }
+  .documents-table tbody tr td {
+    background: transparent;
+    border-radius: 0;
+  }
+  .documents-table .badge,
+  .documents-table .lawyer-mark {
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+    padding-block: 4px;
+  }
   .documents-table .cell-check {
     grid-area: check;
     width: auto;
@@ -559,7 +601,24 @@
 
   .documents-table .cell-fields {
     grid-area: fields;
-    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .documents-table .cell-fields::before {
+    content: "Извлечено полей";
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .documents-table .cell-fields:has(> .muted) {
+    display: none;
+  }
+  .documents-table .field-progress {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
   }
 
   .documents-table .cell-status {
@@ -590,4 +649,37 @@
   opacity: 0.55;
   pointer-events: none;
   transition: opacity 0.15s;
+}
+
+.registry-filters {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.registry-filters .search-field {
+  flex: 1;
+  max-width: 100%;
+}
+.menu-list {
+  min-width: min(230px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+}
+.menu-list button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .registry-filters .search-field {
+    flex: 1 1 100%;
+  }
+  .documents-table .cell-fields::before {
+    white-space: nowrap;
+  }
+  .documents-table .field-progress {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .documents-table .field-progress-bar {
+    display: none;
+  }
 }

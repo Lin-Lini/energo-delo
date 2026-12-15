@@ -1,0 +1,60 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 /ui
+
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 4177ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  1329ms
+   ✓ Рабочая очередь юриста > не теряет несохранённую заметку при обнаружении чужой ревизии  569ms
+   ✓ Рабочая очередь юриста > отправляет отметки, результат, ревизию и явное удаление срока  363ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  913ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  695ms
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 4357ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  1376ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  1145ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  925ms
+   ✓ shows the server's calendar coverage refusal instead of a guessed date  321ms
+   ✓ ignores an older calculation response after the receipt changes  550ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 880ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  544ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 2182ms
+   ✓ keeps the selected document when changing composition and never writes to the API  417ms
+   ✓ filters by known facts and assignee, handles an empty result, and does not make new requests  920ms
+   ✓ reports a failed read and can retry without substituting made-up data  599ms
+ ✓ src/App.test.tsx (5 tests) 4961ms
+   ✓ App > открывается на журнале и даёт явное действие для документа  368ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  1677ms
+   ✓ требует явного отказа от правок при закрытии карточки  2564ms
+ ✓ src/RegistryView.test.tsx (7 tests) 2853ms
+   ✓ RegistryView > загружает первую страницу реестра и показывает документы  916ms
+   ✓ RegistryView > фильтрует по статусу через вкладки  617ms
+   ✓ RegistryView > направляет юристу только подходящие выбранные документы  377ms
+   ✓ RegistryView > для пустого реестра предлагает загрузить документы  316ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 2118ms
+   ✓ DocumentViewer > сразу показывает спорные поля, если они есть  674ms
+   ✓ DocumentViewer > переключает фильтр полей  469ms
+   ✓ DocumentViewer > сохраняет исправленное значение с номером ревизии  463ms
+ ✓ src/CopilotView.test.tsx (3 tests) 1126ms
+   ✓ CopilotView > просит выбрать документ, пока ничего не выбрано  331ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  419ms
+   ✓ CopilotView > отправляет вопрос по Enter  375ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 772ms
+   ✓ saves multiple named filters and restores each without selecting documents  434ms
+   ✓ undoing deletion preserves views saved after that deletion  335ms
+ ✓ src/Navigation.test.tsx (7 tests) 430ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 705ms
+ ✓ src/appearance.test.tsx (3 tests) 1181ms
+   ✓ remembers explicit theme and motion choices across remounts  908ms
+ ✓ src/MailView.test.tsx (4 tests) 1218ms
+   ✓ MailView > без писем показывает пустое состояние  440ms
+   ✓ MailView > открывает выбранное письмо и карточку документа  471ms
+ ✓ src/ui.test.tsx (6 tests) 275ms
+ ✓ src/Pagination.test.tsx (5 tests) 377ms
+ ✓ src/QualityView.test.tsx (2 tests) 293ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  23:01:00
+   Duration  28.95s (transform 1.32s, setup 4.42s, collect 5.06s, tests 27.91s, environment 12.63s, prepare 2.41s)

@@ -1,0 +1,252 @@
+{
+  "schema": "energo-hard-scan-annotations/1",
+  "provenance": "assistant visual inspection before experimental OCR",
+  "human_review": "pending",
+  "scope": "Five fields on selected pages; full missing date year is unreadable not absent; no completion from web card. Principal debt absent in every case, negative-only evidence.",
+  "documents": [
+    {
+      "document_id": "zpp-324927",
+      "fields": {
+        "case_number": {
+          "state": "present",
+          "value": "2-196/2021",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2-196/2021"
+            }
+          ]
+        },
+        "act_date": {
+          "state": "present",
+          "value": "2021-12-15",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "15 декабря 2021"
+            }
+          ]
+        },
+        "disposition": {
+          "state": "present",
+          "value": "partial_grant",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "удовлетворить частично"
+            }
+          ]
+        },
+        "awarded_fee_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        },
+        "awarded_principal_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        }
+      }
+    },
+    {
+      "document_id": "zpp-137516",
+      "fields": {
+        "case_number": {
+          "state": "present",
+          "value": "2-667/18",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2-667/18"
+            }
+          ]
+        },
+        "act_date": {
+          "state": "present",
+          "value": "2018-07-05",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "05 июля 2018"
+            }
+          ]
+        },
+        "disposition": {
+          "state": "present",
+          "value": "partial_grant",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "удовлетворить частично"
+            }
+          ]
+        },
+        "awarded_fee_rub": {
+          "state": "present",
+          "value": 12000,
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "12000"
+            }
+          ]
+        },
+        "awarded_principal_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        }
+      }
+    },
+    {
+      "document_id": "zpp-336167",
+      "fields": {
+        "case_number": {
+          "state": "present",
+          "value": "2-3800/2022",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2-3800/2022"
+            }
+          ]
+        },
+        "act_date": {
+          "state": "present",
+          "value": "2022-11-02",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "02 ноября 2022"
+            }
+          ]
+        },
+        "disposition": {
+          "state": "present",
+          "value": "partial_grant",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "удовлетворить частично"
+            }
+          ]
+        },
+        "awarded_fee_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        },
+        "awarded_principal_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        }
+      }
+    },
+    {
+      "document_id": "zpp-96042",
+      "fields": {
+        "case_number": {
+          "state": "present",
+          "value": "2-287/2017",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2-287/2017"
+            }
+          ]
+        },
+        "act_date": {
+          "state": "unreadable",
+          "value": null,
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "08 июня [год удалён] года"
+            }
+          ],
+          "scope": "Year redacted. Expected uncertain; neither guessed full date nor absent."
+        },
+        "disposition": {
+          "state": "present",
+          "value": "obligation_ordered",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "Обязать"
+            }
+          ]
+        },
+        "awarded_fee_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        },
+        "awarded_principal_rub": {
+          "state": "absent",
+          "value": null,
+          "evidence": [],
+          "scope": "No quantified award in selected visible operative pages; not unseen-page claim."
+        }
+      }
+    }
+  ],
+  "ocr_mentions": [
+    {
+      "document_id": "zpp-324927",
+      "page": 1,
+      "field": "case_number",
+      "surface": "2-196/2021"
+    },
+    {
+      "document_id": "zpp-324927",
+      "page": 1,
+      "field": "act_date",
+      "surface": "15 декабря 2021"
+    },
+    {
+      "document_id": "zpp-137516",
+      "page": 1,
+      "field": "case_number",
+      "surface": "2-667/18"
+    },
+    {
+      "document_id": "zpp-137516",
+      "page": 1,
+      "field": "act_date",
+      "surface": "05 июля 2018"
+    },
+    {
+      "document_id": "zpp-137516",
+      "page": 5,
+      "field": "awarded_fee_rub",
+      "surface": "12000"
+    },
+    {
+      "document_id": "zpp-336167",
+      "page": 1,
+      "field": "case_number",
+      "surface": "2-3800/2022"
+    },
+    {
+      "document_id": "zpp-336167",
+      "page": 1,
+      "field": "act_date",
+      "surface": "02 ноября 2022"
+    },
+    {
+      "document_id": "zpp-96042",
+      "page": 1,
+      "field": "case_number",
+      "surface": "2-287/2017"
+    }
+  ],
+  "blank_pages": []
+}

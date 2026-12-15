@@ -1,0 +1,14 @@
+{
+  "motion": "system",
+  "queueTop": 506.2421875,
+  "ready": {
+    "animation": "ready-breathe",
+    "duration": "3.6s"
+  },
+  "theme": "dark",
+  "viewport": {
+    "bodyWidth": 1280,
+    "height": 900,
+    "width": 1280
+  }
+}

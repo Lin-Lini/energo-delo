@@ -159,6 +159,27 @@ def test_lawyer_cannot_modify_another_assignment(product):
         ).status_code
         == 403
     )
+
+
+def test_operator_can_assign_but_not_claim_completed_checklist(product):
+    _, _, client, ids, headers = product
+    item = {"id": "source", "label": "Сверить источник", "done": True}
+    payload = {"document_id": ids[0], "assignee": "lawyer", "checklist": [item]}
+    assert client.post("/api/legal-tasks", json=payload, headers=headers["operator"]).status_code == 403
+    payload["checklist"][0]["done"] = False
+    task = client.post("/api/legal-tasks", json=payload, headers=headers["operator"]).json()
+    assert (
+        client.patch(
+            "/api/legal-tasks/" + task["id"],
+            json={"revision": 0, "checklist": [item | {"done": True}]},
+            headers=headers["operator"],
+        ).status_code
+        == 403
+    )
+    public = client.get("/api/legal-workspace/options", headers=headers["lawyer"]).json()
+    assert public["role"] == "lawyer" and public["actor"] == "lawyer"
+    assert set(public["assignees"]) == {"admin", "lawyer", "another-lawyer"}
+    assert not any("token" in key.lower() for key in public)
     assert (
         client.patch(
             "/api/legal-tasks/" + task["id"],
@@ -327,3 +348,63 @@ def test_unregistered_assignee_rejected(product):
         ).status_code
         == 422
     )
+
+
+def test_deadline_preview_all_roles_and_assignment_write_boundaries(product):
+    app, _, client, ids, headers = product
+    calculation = {
+        "rule_id": "gpk_order_objection",
+        "received_on": "2026-10-14",
+        "receipt_note": "Учебное уведомление",
+        "confirmed": True,
+    }
+    for role in ("admin", "lawyer", "operator"):
+        assert (
+            client.post("/api/deadlines/calculate", json=calculation, headers=headers[role]).status_code
+            == 200
+        )
+    assert client.post("/api/deadlines/calculate", json=calculation).status_code == 401
+    created = client.post(
+        "/api/legal-tasks",
+        json={"document_id": ids[0], "assignee": "lawyer", "deadline": calculation},
+        headers=headers["operator"],
+    )
+    assert created.status_code == 201
+    task = created.json()
+    url = f"/api/legal-tasks/{task['id']}"
+    assert (
+        client.patch(
+            url, json={"revision": 0, "deadline": calculation}, headers=headers["another-lawyer"]
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            url,
+            json={"revision": 0, "deadline": {**calculation, "received_on": "2026-10-15"}},
+            headers=headers["lawyer"],
+        ).status_code
+        == 200
+    )
+    assert app.state.store.get(ids[0])["audit"][-1]["payload"]["actor"] == "lawyer"
+
+
+def test_bulk_operations_are_owner_bound_and_operator_admin_only(product):
+    app, _, client, ids, headers = product
+    body = {
+        "selections": [{"document_id": ids[0], "task_id": None, "revision": None}],
+        "create_missing": True,
+        "assignee": "lawyer",
+    }
+    assert client.post("/api/legal-bulk/preview", json=body, headers=headers["lawyer"]).status_code == 403
+    assert client.post("/api/legal-bulk/preview", json=body).status_code == 401
+    created = client.post("/api/legal-bulk/preview", json=body, headers=headers["operator"])
+    assert created.status_code == 200
+    plan = created.json()
+    url = f"/api/legal-bulk/{plan['id']}"
+    assert client.get(url, headers=headers["lawyer"]).status_code == 403
+    assert client.get(url, headers=headers["admin"]).status_code == 404
+    assert client.post(url + "/apply", headers=headers["admin"]).status_code == 404
+    result = client.post(url + "/apply", headers=headers["operator"])
+    assert result.status_code == 200 and result.json()["applied"] == 1
+    assert app.state.store.get(ids[0])["audit"][-1]["payload"]["actor"] == "operator"

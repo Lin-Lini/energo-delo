@@ -1,0 +1,49 @@
+
+> energodelo-web@1.0.0 test
+> vitest run --run --maxWorkers=2
+
+
+ RUN  v3.2.7 <workspace>/frontend
+
+ ✓ src/DeadlineCalculator.test.tsx (6 tests) 4553ms
+   ✓ Procedural deadline > automatically calculates after confirmed receipt data and shows day-by-day reasons  1484ms
+   ✓ Procedural deadline > includes a regional holiday with its basis and resets confirmation  1350ms
+   ✓ saves edited receipt as an input, never sends a browser-computed due_at, and can return to manual  829ms
+   ✓ ignores an older calculation response after the receipt changes  537ms
+ ✓ src/App.test.tsx (5 tests) 4365ms
+   ✓ App > открывается на журнале и даёт явное действие для документа  953ms
+   ✓ App > переключает разделы через меню  505ms
+   ✓ защищает заметки при смене раздела и снимает защиту только после сохранения  1763ms
+   ✓ требует явного отказа от правок при закрытии карточки  930ms
+ ✓ src/BulkLegalWork.test.tsx (5 tests) 1341ms
+   ✓ previews explicit changes and revisions, then applies the same immutable operation  904ms
+ ✓ src/LegalWorkspace.test.tsx (8 tests) 3918ms
+   ✓ Рабочая очередь юриста > открывает поручение с источниками и передаёт фильтры на сервер  1491ms
+   ✓ Рабочая очередь юриста > не теряет несохранённую заметку при обнаружении чужой ревизии  395ms
+   ✓ Рабочая очередь юриста > отправляет отметки, результат, ревизию и явное удаление срока  491ms
+   ✓ Рабочая очередь юриста > при ручном поручении требует основание и даёт свой чек-лист  622ms
+   ✓ сохраняет явный выбор между страницами и не подменяет выбранные ревизии при обновлении  582ms
+ ✓ src/CopilotView.test.tsx (3 tests) 1081ms
+   ✓ CopilotView > задаёт вопрос по выбранному документу и показывает ответ  367ms
+   ✓ CopilotView > отправляет вопрос по Enter  423ms
+ ✓ src/DocumentViewer.test.tsx (8 tests) 1102ms
+ ✓ src/RegistryView.test.tsx (7 tests) 986ms
+ ✓ src/directions/VisualDirections.test.tsx (4 tests) 1266ms
+   ✓ keeps the selected document when changing composition and never writes to the API  540ms
+   ✓ filters by known facts and assignee, handles an empty result, and does not make new requests  408ms
+ ✓ src/SavedLegalViews.test.tsx (3 tests) 1029ms
+   ✓ saves multiple named filters and restores each without selecting documents  739ms
+ ✓ src/UploadDialog.test.tsx (6 tests) 779ms
+ ✓ src/Navigation.test.tsx (7 tests) 436ms
+ ✓ src/MailView.test.tsx (4 tests) 435ms
+ ✓ src/QualityView.test.tsx (2 tests) 375ms
+ ✓ src/appearance.test.tsx (3 tests) 852ms
+   ✓ remembers explicit theme and motion choices across remounts  627ms
+ ✓ src/Pagination.test.tsx (5 tests) 544ms
+   ✓ Pagination > отмечает текущую страницу и пропуски  343ms
+ ✓ src/ui.test.tsx (6 tests) 215ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  01:54:44
+   Duration  30.49s (transform 1.41s, setup 4.45s, collect 6.81s, tests 23.28s, environment 13.39s, prepare 2.13s)

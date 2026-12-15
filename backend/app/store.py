@@ -33,6 +33,19 @@ def summary(result: dict | None) -> dict:
     }
 
 
+def requires_review(result: ExtractionResult) -> bool:
+    required = (
+        ("фио", "дело_номер", "дз_осн")
+        if result.table == "ocr"
+        else (("DbtrName", "IpNo", "DocType") if result.table == "xml" else ())
+    )
+    return (
+        any(not result.fields.get(k) or result.fields[k].value is None for k in required)
+        or any(i.severity != "info" for i in result.issues)
+        or result.document_type == "unknown"
+    )
+
+
 class Store:
     def __init__(self, directory: Path):
         self.directory = directory.resolve()
@@ -211,17 +224,7 @@ class Store:
 
     def finish(self, doc_id: str, result: ExtractionResult):
         payload = result.model_dump_json()
-        required = (
-            ("фио", "дело_номер", "дз_осн")
-            if result.table == "ocr"
-            else (("DbtrName", "IpNo", "DocType") if result.table == "xml" else ())
-        )
-        missing_required = any(not result.fields.get(k) or result.fields[k].value is None for k in required)
-        review = (
-            missing_required
-            or any(i.severity != "info" for i in result.issues)
-            or result.document_type == "unknown"
-        )
+        review = requires_review(result)
         with self.connect() as db:
             db.execute(
                 "UPDATE documents SET status=?, result=?, original_result=?,summary_json=?,error=NULL WHERE id=?",
@@ -232,6 +235,58 @@ class Store:
                     json.dumps(summary(result.model_dump())),
                     doc_id,
                 ),
+            )
+
+    def refresh_unreviewed(self, doc_id: str, result: ExtractionResult, revision: int, digest: str):
+        """Explicit local maintenance; never overwrite any human correction/review.
+
+        Keep the first machine result, original file, assignments, links and mail.
+        Revision also invalidates existing source anchors and recovery confirmations.
+        """
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone()
+            if not row or row["revision"] != revision or row["sha256"] != digest:
+                raise RevisionConflict
+            previous = json.loads(row["result"] or "null")
+            if (
+                not previous
+                or row["reviewed"]
+                or row["status"] not in {"ready", "review"}
+                or any(
+                    f.get("status") == "corrected" or f.get("evidence", {}).get("method") == "human"
+                    for f in previous.get("fields", {}).values()
+                )
+                or db.execute(
+                    "SELECT 1 FROM audit WHERE document_id=? AND action IN ('edit','review')", (doc_id,)
+                ).fetchone()
+            ):
+                raise ValueError("Документ уже редактировался или подтверждён сотрудником")
+            if any(previous.get(k) != getattr(result, k) for k in ("document_type", "table", "needs_lawyer")):
+                raise ValueError("Изменился тип документа или маршрут; нужна отдельная проверка")
+            changes = {
+                key: {"before": previous.get("fields", {}).get(key), "after": field.value}
+                for key, field in result.fields.items()
+                if field.model_dump() != previous.get("fields", {}).get(key)
+            }
+            db.execute(
+                "UPDATE documents SET result=?,summary_json=?,status=?,revision=revision+1 WHERE id=?",
+                (
+                    result.model_dump_json(),
+                    json.dumps(summary(result.model_dump())),
+                    "review" if requires_review(result) else "ready",
+                    doc_id,
+                ),
+            )
+            changes["_processing"] = {
+                "reason": "local_ocr_refinement",
+                "engine": result.engine,
+                "issues_before": previous.get("issues", []),
+                "issues_after": [i.model_dump() for i in result.issues],
+            }
+            db.execute(
+                "INSERT INTO audit(document_id,created_at,action,payload) VALUES(?,?,?,?)",
+                (doc_id, now(), "processed", json.dumps(changes, ensure_ascii=False)),
             )
 
     def fail(self, doc_id: str, error: str):
@@ -257,8 +312,18 @@ class Store:
     ):
         clauses, params = [], []
         if query:
-            clauses.append("instr(CASEFOLD(d.filename),?)>0")
-            params.append(query.casefold())
+            expressions = ["d.filename"] + [
+                f"json_extract(d.result,'$.fields.\"{key}\".value')"
+                for key in ("дело_номер", "IdDeloNo", "IdDocNo", "IpNo", "фио", "DbtrName", "инн", "снилс")
+            ]
+            clauses.append(
+                "("
+                + " OR ".join(
+                    f"instr(CASEFOLD(COALESCE(CAST({value} AS TEXT),'')),?)>0" for value in expressions
+                )
+                + ")"
+            )
+            params.extend([query.casefold()] * len(expressions))
         if status == "lawyer":
             clauses.append("json_extract(d.summary_json,'$.needs_lawyer')=1")
         elif status != "all":

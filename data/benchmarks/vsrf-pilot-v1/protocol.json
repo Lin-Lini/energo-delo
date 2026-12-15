@@ -1,0 +1,36 @@
+{
+  "schema": "energo-ocr-protocol/1",
+  "frozen_at": "2026-10-13T12:26:31.273190+00:00",
+  "corpus_sha256": "6a17dcab892837e29ab669dce27973b92627195199787006033ea001588a828c",
+  "annotations_sha256": "4d09779ee60c1d27798a9a442fa85ef047573f110be0f60e64ac3eab645c9b19",
+  "models": [
+    "tesseract-psm3-rus-eng",
+    "easyocr-1.7.2-ru-en-cpu",
+    "apple-vision-revision3-accurate-ru-en"
+  ],
+  "parameters": "Fixed defaults before predictions; one full-page raster at 300 dpi; no repeated heading in page transcription; language correction on for Apple; EasyOCR greedy, canvas_size=2560, mag_ratio=1, paragraph=False, gpu=False.",
+  "metrics": [
+    "micro/macro CER",
+    "micro/macro WER",
+    "compact CER",
+    "digit sequence error rate",
+    "annotated value retention (not field extraction accuracy)"
+  ],
+  "strata": [
+    "published-scan",
+    "born-digital-forced-ocr"
+  ],
+  "independence_audit": {
+    "development_inputs_checked": 76,
+    "duplicate_hash_or_case_found": [],
+    "scope": "SHA256 of old input PDFs/XML; exact case strings in existing CSV and saved research JSON; no model-training independence claim"
+  },
+  "limitations": [
+    "One publisher, convenience sample, only first/last pages",
+    "Assistant reviewed references; no independent human annotation",
+    "After this evaluation these pages are exposed; do not tune and claim fresh holdout performance",
+    "No unseen test reserve in this pilot",
+    "Six text PDFs are forced OCR, not real scans",
+    "Hidden OCR layer of scanned PDFs used only as annotation draft, not inference input"
+  ]
+}

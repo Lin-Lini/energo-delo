@@ -1,0 +1,36 @@
+{
+  "retrieved_on": "2026-10-13",
+  "sources": [
+    {
+      "title": "Tesseract ImproveQuality",
+      "url": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html",
+      "research_implication": "Skew, borders and page segmentation modes are separate controls. Keep PSM3 fixed in this ablation; split physical spreads before OCR, without threshold/deskew changes."
+    },
+    {
+      "title": "EasyOCR API",
+      "url": "https://jaided.ai/easyocr/documentation/",
+      "research_implication": "canvas_size controls max image dimension; paragraph grouping x_ths/y_ths applies only when paragraph=True. Our paragraph=False baseline does not benefit from changing those parameters."
+    },
+    {
+      "title": "EasyOCR1.7.2 resize implementation",
+      "url": "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/easyocr/imgproc.py",
+      "research_implication": "resize_aspect_ratio caps max(height,width)*mag_ratio at square_size. Native3509x2480 spread -> scale2560/3509; half1754x2480 -> no detector downscale. Control full image at canvas4096."
+    },
+    {
+      "title": "Docling technical report v5",
+      "url": "https://arxiv.org/html/2408.09869v5",
+      "research_implication": "Specialized layout and table models plus document assembly. Relevant alternative for reading order; its reported broad capabilities do not establish Russian court-scan performance."
+    },
+    {
+      "title": "PP-StructureV3 official pipeline",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/pipeline_usage/PP-StructureV3.en.md",
+      "research_implication": "Separate layout, orientation, unwarping, OCR, tables and seals; reading-order recovery supported. Some layout models described as trained on Chinese/English data: domain transfer must be tested locally."
+    },
+    {
+      "title": "From PDF to RAG-Ready v2",
+      "url": "https://arxiv.org/abs/2604.04948",
+      "research_implication": "21 configurations, 36 Portuguese administrative documents, 50 questions. Downstream QA and structural handling differ from character accuracy. We adopt paired downstream field evaluation, not their scores or rankings."
+    }
+  ],
+  "notes": "Primary docs/research only; no external benchmark scores transplanted to Russian judgments. See report for untested alternatives."
+}

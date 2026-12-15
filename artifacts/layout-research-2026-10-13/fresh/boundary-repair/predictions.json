@@ -1,0 +1,674 @@
+[
+  {
+    "document_id": "zpp-324927",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [],
+    "normalization_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021",
+        "operations": [
+          "numero_boundary_before_nfkc"
+        ]
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-137516",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 12000.0,
+        "page": 5,
+        "quote": "Взыскать с ГП AO \"Южный водоканал\" в доход бюджета бюджетной системы Российской Федерации государственную пошлину в сумме 12 000 рублей.",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18",
+        "operations": [
+          "numero_boundary_before_nfkc"
+        ]
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-336167",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-3800/2022",
+        "page": 1,
+        "quote": "2-3800/2022",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-11-02",
+        "page": 1,
+        "quote": "02 ноября 2022",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 5,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [],
+    "normalization_audit": [
+      {
+        "value": "2-3800/2022",
+        "quote": "2-3800/2022",
+        "operations": [
+          "numero_boundary_before_nfkc"
+        ]
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-3800/2022",
+        "quote": "2-3800/2022"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-96042",
+    "engine": "tesseract",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2- 287/2017",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 8,
+        "quote": "Обязать",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2- 287/2017",
+        "operations": [
+          "numero_boundary_before_nfkc"
+        ]
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2- 287/2017"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-324927",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [],
+    "normalization_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-137516",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "present",
+        "value": 12000.0,
+        "page": 5,
+        "quote": "Взыскать с ГП ЯО \"Южный водоканал\" в доход бюджета бюджетной системы Российской Федерации государственную пошлину в сумме 12 000 рублей.",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-336167",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2022-11-02",
+        "page": 1,
+        "quote": "02 ноября 2022",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 5,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [],
+    "normalization_audit": [],
+    "boundary_repair_audit": []
+  },
+  {
+    "document_id": "zpp-96042",
+    "engine": "apple-vision",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2-287/2017",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2-287/2017",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2-287/2017"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-324927",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-196/2021",
+        "page": 1,
+        "quote": "2-196/2021",
+        "supported": true
+      },
+      "act_date": {
+        "state": "present",
+        "value": "2021-12-15",
+        "page": 1,
+        "quote": "15 декабря 2021",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 8,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [],
+    "normalization_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-196/2021",
+        "quote": "2-196/2021"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-137516",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-667/18",
+        "page": 1,
+        "quote": "2-667/18",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "partial_grant",
+        "page": 4,
+        "quote": "удовлетворить частично",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-667/18",
+        "quote": "2-667/18"
+      }
+    ]
+  },
+  {
+    "document_id": "zpp-336167",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [],
+    "boundary_repair_audit": []
+  },
+  {
+    "document_id": "zpp-96042",
+    "engine": "easyocr",
+    "ocr_failed": false,
+    "fields": {
+      "case_number": {
+        "state": "present",
+        "value": "2-287/2017",
+        "page": 1,
+        "quote": "2-287/2017",
+        "supported": true
+      },
+      "act_date": {
+        "state": "uncertain",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "disposition": {
+        "state": "present",
+        "value": "obligation_ordered",
+        "page": 8,
+        "quote": "Обязать",
+        "supported": true
+      },
+      "awarded_fee_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      },
+      "awarded_principal_rub": {
+        "state": "absent",
+        "value": null,
+        "page": null,
+        "quote": "",
+        "supported": true
+      }
+    },
+    "diagnostics": [
+      "missing_or_conflicting_header_date"
+    ],
+    "normalization_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2-287/2017",
+        "operations": []
+      }
+    ],
+    "boundary_repair_audit": [
+      {
+        "value": "2-287/2017",
+        "quote": "2-287/2017"
+      }
+    ]
+  }
+]

@@ -1,8 +1,15 @@
+@import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
 @import "./registry.css";
 @import "./viewer.css";
+@import "./review.css";
+@import "./participants.css";
 @import "./copilot.css";
 @import "./mail.css";
 @import "./quality.css";
 @import "./dialog.css";
+@import "./legal.css";
+@import "./workbench.css";
+
+@import "./recoveries.css";

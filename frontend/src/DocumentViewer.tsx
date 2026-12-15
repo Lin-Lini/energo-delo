@@ -16,6 +16,7 @@ import {
   Save,
   Scale,
   X,
+  ClipboardList,
 } from "lucide-react";
 import { documentFile, request } from "./api";
 import {
@@ -30,10 +31,17 @@ import {
   typeLabel,
   useDialog,
 } from "./ui";
-import type { DocumentDetail, Field } from "./types";
+import type { DocumentDetail, Field, SourceTarget } from "./types";
+import SourcePreview from "./SourcePreview";
+import DocumentSearch from "./DocumentSearch";
+import ReviewChecklist, { BackToReview } from "./ReviewChecklist";
+import { buildReviewPlan, type ReviewStep } from "./reviewPlan";
+import UnsavedChangesDialog from "./UnsavedChangesDialog";
+import { fieldSource } from "./documentSources";
+import ParticipantsPanel from "./ParticipantsPanel";
 
-type Tab = "fields" | "markers" | "audit";
-type FieldFilter = "all" | "attention" | "missing";
+type Tab = "fields" | "participants" | "markers" | "search" | "audit";
+type FieldFilter = "all" | "attention" | "missing" | "review";
 
 /** Служебные колонки, которые сотрудник не редактирует. */
 const READONLY_FIELDS = [
@@ -48,41 +56,81 @@ const AUDIT_ACTIONS: Record<string, string> = {
   review: "Проверено сотрудником",
   edit: "Исправлены значения полей",
   processed: "Обработка завершена",
+  task_bulk_applied: "Пакетное изменение поручения",
+  participant_selected: "Выбран должник для реестра",
 };
 
 const isMissing = (field: Field) => field.value === null || field.value === "";
 
 type Props = {
   id: string;
+  source?: SourceTarget | null;
   onClose: () => void;
   onChange: () => void;
   notify: (message: string, error?: boolean) => void;
   onCopilot: () => void;
+  onLegal?: () => void;
 };
 
 export default function DocumentViewer({
   id,
+  source,
   onClose,
   onChange,
   notify,
   onCopilot,
+  onLegal,
 }: Props) {
   const [document, setDocument] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(source?.page || 1);
+  const [anchor, setAnchor] = useState<SourceTarget | null>(source || null);
   const [tab, setTab] = useState<Tab>("fields");
   // На телефоне документ и данные показываются по очереди.
-  const [mobilePane, setMobilePane] = useState<"source" | "data">("data");
+  const [mobilePane, setMobilePane] = useState<"source" | "data">(
+    source ? "source" : "data",
+  );
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [showText, setShowText] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [imageError, setImageError] = useState(false);
   const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
+  const [reviewStepId, setReviewStepId] = useState<string | null>(null);
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [participantDraft, setParticipantDraft] = useState(false);
+  const [participantBusy, setParticipantBusy] = useState(false);
+  const pendingNavigation = useRef<() => void>(() => {});
+  function navigateSafely(action: () => void) {
+    if (saving || participantBusy || confirmClose) return;
+    if (Object.keys(edits).length || participantDraft) {
+      pendingNavigation.current = action;
+      setConfirmClose(true);
+    } else action();
+  }
+  const closeAction = useRef<() => void>(() => {});
+  closeAction.current = () => navigateSafely(onClose);
+  const closeSafely = useCallback(() => closeAction.current(), []);
   const panel = useRef<HTMLDivElement>(null);
-  useDialog(panel, onClose);
+  useDialog(panel, closeSafely);
+
+  useEffect(() => {
+    if (!Object.keys(edits).length && !participantDraft) return;
+    const preventLoss = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", preventLoss);
+    return () => window.removeEventListener("beforeunload", preventLoss);
+  }, [edits, participantDraft]);
+
+  function switchTab(next: Tab) {
+    if (participantDraft) navigateSafely(() => setTab(next));
+    else if (!participantBusy) setTab(next);
+  }
 
   const refresh = useCallback(async () => {
     try {
@@ -108,6 +156,14 @@ export default function DocumentViewer({
   }, [document?.status, refresh]);
 
   useEffect(() => setImageError(false), [page]);
+
+  useEffect(() => {
+    setAnchor(source || null);
+    if (source) {
+      setPage(source.page);
+      setMobilePane("source");
+    }
+  }, [source]);
 
   useEffect(() => {
     if (document?.document_type === "legal_act") setTab("markers");
@@ -141,6 +197,8 @@ export default function DocumentViewer({
       });
       setEdits({});
       setEditing(null);
+      setAnchor(null);
+      setSelectedField(null);
       await refresh();
       onChange();
       notify(
@@ -171,26 +229,65 @@ export default function DocumentViewer({
 
   function selectField(name: string, field: Field) {
     setSelectedField(name);
-    if (field.evidence?.page) setPage(field.evidence.page);
+    const target = fieldSource(
+      field,
+      document?.result?.pages || [],
+      document?.revision || 0,
+    );
+    if (target) {
+      setPage(target.page);
+      setAnchor(target);
+    } else setAnchor(null);
   }
 
-  function showSourcePage(sourcePage?: number) {
-    if (sourcePage) setPage(sourcePage);
+  function showSource(target: SourceTarget) {
+    setPage(target.page);
+    setAnchor(target);
     setMobilePane("source");
   }
 
   const result = document?.result;
+  const reviewSteps = buildReviewPlan(result || null);
+  const reviewStep = reviewSteps.find((step) => step.id === reviewStepId);
+  function selectReviewStep(step: ReviewStep | null) {
+    setReviewStepId(step?.id || null);
+    setFieldFilter(step ? "review" : "all");
+    setEditing(null);
+    if (step) {
+      const key =
+        step.fields.find(
+          (key) =>
+            result?.fields[key] &&
+            fieldSource(
+              result.fields[key],
+              result.pages,
+              document?.revision || 0,
+            )?.quote,
+        ) || step.fields[0];
+      if (key && result?.fields[key]) selectField(key, result.fields[key]);
+      else {
+        setSelectedField(null);
+        setAnchor(null);
+      }
+    }
+  }
+  function filterFields(filter: FieldFilter) {
+    setReviewStepId(null);
+    setFieldFilter(filter);
+  }
   const fields = Object.entries(result?.fields || {});
   const attentionCount = fields.filter(
     ([, field]) => field.status === "uncertain",
   ).length;
   const missingCount = fields.filter(([, field]) => isMissing(field)).length;
-  const visibleFields = fields.filter(([, field]) =>
-    fieldFilter === "attention"
-      ? field.status === "uncertain"
-      : fieldFilter === "missing"
-        ? isMissing(field)
-        : true,
+  const visibleFields = fields.filter(([name, field]) =>
+    fieldFilter === "review" && reviewStep
+      ? reviewStep.fields.includes(name)
+      : fieldFilter === "attention"
+        ? field.status === "uncertain"
+        : fieldFilter === "missing"
+          ? isMissing(field)
+          : true,
   );
   const currentPage = result?.pages.find((item) => item.number === page);
   const activeField = selectedField ? result?.fields[selectedField] : null;
@@ -205,7 +302,7 @@ export default function DocumentViewer({
     <div
       className="modal-backdrop"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) closeSafely();
       }}
     >
       <div
@@ -234,19 +331,38 @@ export default function DocumentViewer({
             )}
           </div>
           <div className="viewer-actions">
+            {onLegal && (
+              <button
+                className="button secondary"
+                onClick={() => navigateSafely(onLegal)}
+                aria-label="Поручение юристу"
+                title="Открыть поручение юристу"
+                disabled={!result || inProgress || document?.status === "error"}
+              >
+                <ClipboardList size={16} />
+                <span className="hide-on-mobile">Поручение юристу</span>
+                <span className="viewer-action-short" aria-hidden="true">
+                  Поручение
+                </span>
+              </button>
+            )}
             <button
               className="button secondary"
-              onClick={onCopilot}
+              onClick={() => navigateSafely(onCopilot)}
+              aria-label="Спросить помощника"
               disabled={!result || inProgress || document?.status === "error"}
               title="Задать вопрос по документу"
             >
               <MessageSquare size={16} />
               <span className="hide-on-mobile">Спросить помощника</span>
+              <span className="viewer-action-short" aria-hidden="true">
+                Помощник
+              </span>
             </button>
             <button
               className="icon-button"
               aria-label="Закрыть карточку"
-              onClick={onClose}
+              onClick={closeSafely}
             >
               <X size={20} />
             </button>
@@ -300,6 +416,21 @@ export default function DocumentViewer({
                         : "Текстовый слой PDF"}
                   </span>
                   <div className="source-actions">
+                    {!xml && !showAsText && (
+                      <select
+                        className="source-zoom"
+                        aria-label="Масштаб оригинала"
+                        value={zoom}
+                        onChange={(event) =>
+                          setZoom(Number(event.target.value))
+                        }
+                      >
+                        <option value={1}>По ширине</option>
+                        <option value={1.25}>125%</option>
+                        <option value={1.5}>150%</option>
+                        <option value={2}>200%</option>
+                      </select>
+                    )}
                     {!xml && (
                       <button
                         className="button ghost small"
@@ -320,20 +451,18 @@ export default function DocumentViewer({
                   </div>
                 </div>
 
-                <div className={`source-canvas ${showAsText ? "as-text" : ""}`}>
-                  {showAsText ? (
-                    <pre className="source-text">
-                      {currentPage?.text || "Текст страницы пока не извлечён."}
-                    </pre>
-                  ) : (
-                    <img
-                      className="source-page"
-                      src={`/api/documents/${encodeURIComponent(id)}/pages/${page}`}
-                      alt={`Страница ${page} документа ${document.filename}`}
-                      onError={() => setImageError(true)}
-                    />
-                  )}
-                </div>
+                <SourcePreview
+                  id={id}
+                  filename={document.filename}
+                  revision={document.revision}
+                  page={page}
+                  text={currentPage?.text || ""}
+                  asText={showAsText}
+                  anchor={anchor}
+                  zoom={zoom}
+                  onImageError={() => setImageError(true)}
+                  onShowText={() => setShowText(true)}
+                />
 
                 {activeField?.evidence?.quote && selectedField && (
                   <div className="source-quote">
@@ -373,15 +502,22 @@ export default function DocumentViewer({
                   <button
                     role="tab"
                     aria-selected={tab === "fields"}
-                    onClick={() => setTab("fields")}
+                    onClick={() => switchTab("fields")}
                   >
                     Поля{" "}
                     <span className="segmented-count">{fields.length}</span>
                   </button>
                   <button
                     role="tab"
+                    aria-selected={tab === "participants"}
+                    onClick={() => switchTab("participants")}
+                  >
+                    Участники
+                  </button>
+                  <button
+                    role="tab"
                     aria-selected={tab === "markers"}
-                    onClick={() => setTab("markers")}
+                    onClick={() => switchTab("markers")}
                   >
                     Юристу{" "}
                     <span className="segmented-count">
@@ -390,8 +526,15 @@ export default function DocumentViewer({
                   </button>
                   <button
                     role="tab"
+                    aria-selected={tab === "search"}
+                    onClick={() => switchTab("search")}
+                  >
+                    Поиск
+                  </button>
+                  <button
+                    role="tab"
                     aria-selected={tab === "audit"}
-                    onClick={() => setTab("audit")}
+                    onClick={() => switchTab("audit")}
                   >
                     История
                   </button>
@@ -436,6 +579,25 @@ export default function DocumentViewer({
                       </Empty>
                     ) : (
                       <>
+                        <ReviewChecklist
+                          steps={reviewSteps}
+                          activeId={reviewStepId}
+                          hasSource={
+                            !!reviewStep?.fields.some(
+                              (key) =>
+                                result?.fields[key] &&
+                                fieldSource(
+                                  result.fields[key],
+                                  result.pages,
+                                  document.revision,
+                                )?.quote,
+                            )
+                          }
+                          reviewed={document.reviewed}
+                          onSelect={selectReviewStep}
+                          onSearch={() => setTab("search")}
+                          onParticipants={() => switchTab("participants")}
+                        />
                         {(result?.issues.length || 0) > 0 && (
                           <details className="issues">
                             <summary>
@@ -465,35 +627,45 @@ export default function DocumentViewer({
                         >
                           <button
                             aria-pressed={fieldFilter === "all"}
-                            onClick={() => setFieldFilter("all")}
+                            onClick={() => filterFields("all")}
                           >
                             Все · {fields.length}
                           </button>
                           <button
                             aria-pressed={fieldFilter === "attention"}
-                            onClick={() => setFieldFilter("attention")}
+                            onClick={() => filterFields("attention")}
                           >
                             Спорные · {attentionCount}
                           </button>
                           <button
                             aria-pressed={fieldFilter === "missing"}
-                            onClick={() => setFieldFilter("missing")}
+                            onClick={() => filterFields("missing")}
                           >
                             Не найдены · {missingCount}
                           </button>
+                          {reviewStep && (
+                            <button
+                              aria-pressed={fieldFilter === "review"}
+                              onClick={() => setFieldFilter("review")}
+                            >
+                              Пункт сверки · {reviewStep.fields.length}
+                            </button>
+                          )}
                         </div>
 
                         {visibleFields.length === 0 ? (
                           <Empty
                             title={
-                              fieldFilter === "attention"
-                                ? "Спорных значений нет"
-                                : "Пропусков нет"
+                              fieldFilter === "review" && reviewStep
+                                ? "Нет привязанных полей"
+                                : fieldFilter === "attention"
+                                  ? "Спорных значений нет"
+                                  : "Пропусков нет"
                             }
                           >
                             <button
                               className="button secondary small"
-                              onClick={() => setFieldFilter("all")}
+                              onClick={() => filterFields("all")}
                             >
                               Показать все поля
                             </button>
@@ -505,6 +677,12 @@ export default function DocumentViewer({
                                 key={name}
                                 name={name}
                                 field={field}
+                                source={fieldSource(
+                                  field,
+                                  result?.pages || [],
+                                  document.revision,
+                                )}
+                                xml={xml}
                                 selected={selectedField === name}
                                 editing={editing === name}
                                 draft={edits[name]}
@@ -519,9 +697,10 @@ export default function DocumentViewer({
                                     [name]: value,
                                   }))
                                 }
-                                onShowSource={() =>
-                                  showSourcePage(field.evidence?.page)
-                                }
+                                onShowSource={() => {
+                                  selectField(name, field);
+                                  setMobilePane("source");
+                                }}
                               />
                             ))}
                           </div>
@@ -543,7 +722,12 @@ export default function DocumentViewer({
                               key={`${marker.marker_id}-${index}`}
                               onClick={() => {
                                 setSelectedField(null);
-                                showSourcePage(marker.page);
+                                if (marker.page)
+                                  showSource({
+                                    page: marker.page,
+                                    quote: marker.quote,
+                                    revision: document.revision,
+                                  });
                               }}
                             >
                               <span className="marker-heading">
@@ -571,6 +755,47 @@ export default function DocumentViewer({
                         <p>Документ не нужно направлять юристу.</p>
                       </Empty>
                     ))}
+
+                  {tab === "search" && result && (
+                    <>
+                      {reviewStep && (
+                        <BackToReview onClick={() => setTab("fields")} />
+                      )}
+                      <DocumentSearch
+                        id={id}
+                        revision={document.revision}
+                        onSelect={(target) => {
+                          setSelectedField(null);
+                          showSource(target);
+                        }}
+                      />
+                    </>
+                  )}
+
+                  {tab === "participants" && result && (
+                    <ParticipantsPanel
+                      id={id}
+                      revision={document.revision}
+                      hasFieldEdits={hasEdits}
+                      onSource={(target) => {
+                        setSelectedField(null);
+                        showSource(target);
+                      }}
+                      onSaved={async () => {
+                        setAnchor(null);
+                        setSelectedField(null);
+                        setMobilePane("data");
+                        await refresh();
+                        onChange();
+                        notify(
+                          "Должник для реестра выбран. Проверьте обновлённые реквизиты.",
+                        );
+                      }}
+                      onDirty={setParticipantDraft}
+                      onBusy={setParticipantBusy}
+                      onRefresh={refresh}
+                    />
+                  )}
 
                   {tab === "audit" && (
                     <>
@@ -624,7 +849,9 @@ export default function DocumentViewer({
                   )}
                   <button
                     className="button secondary"
-                    disabled={!hasEdits || saving}
+                    disabled={
+                      !hasEdits || saving || participantBusy || participantDraft
+                    }
                     onClick={() => void save(false)}
                   >
                     {saving ? (
@@ -636,7 +863,13 @@ export default function DocumentViewer({
                   </button>
                   <button
                     className="button primary"
-                    disabled={saving || !result || inProgress}
+                    disabled={
+                      saving ||
+                      !result ||
+                      inProgress ||
+                      participantBusy ||
+                      participantDraft
+                    }
                     onClick={() => void save(true)}
                   >
                     <CheckCheck size={16} />
@@ -648,6 +881,12 @@ export default function DocumentViewer({
           </>
         )}
       </div>
+      {confirmClose && (
+        <UnsavedChangesDialog
+          onCancel={() => setConfirmClose(false)}
+          onDiscard={() => pendingNavigation.current()}
+        />
+      )}
     </div>
   );
 }
@@ -671,6 +910,8 @@ function methodText(method: string) {
 function FieldCard({
   name,
   field,
+  source,
+  xml,
   selected,
   editing,
   draft,
@@ -681,6 +922,8 @@ function FieldCard({
 }: {
   name: string;
   field: Field;
+  source: SourceTarget | null;
+  xml: boolean;
   selected: boolean;
   editing: boolean;
   draft?: string;
@@ -749,9 +992,14 @@ function FieldCard({
             </span>
           )}
         </span>
-        {field.evidence?.page && (
-          <button className="page-ref" onClick={onShowSource}>
-            стр. {field.evidence.page}
+        {source && (
+          <button
+            className="page-ref"
+            onClick={onShowSource}
+            title={field.evidence?.locator || "Показать в оригинале"}
+            aria-label={`Показать источник: ${fieldLabel(name)}, ${xml ? "XML" : `страница ${source.page}`}`}
+          >
+            {xml ? "XML" : `стр. ${source.page}`}
             <ChevronRight size={12} />
           </button>
         )}

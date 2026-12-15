@@ -1,0 +1,79 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.42kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 280B done
+#3 DONE 0.0s
+
+#4 [frontend 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#4 resolve docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 34.67kB 0.0s done
+#5 DONE 0.0s
+
+#6 [frontend 2/6] WORKDIR /ui
+#6 CACHED
+
+#7 [frontend 3/6] COPY frontend/package*.json ./
+#7 CACHED
+
+#8 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [frontend 5/6] COPY frontend/ ./
+#9 DONE 0.0s
+
+#10 [frontend 6/6] RUN npm run build
+#10 0.271
+#10 0.271 > energodelo-web@1.0.0 build
+#10 0.271 > tsc -b && vite build
+#10 0.271
+#10 4.942 vite v6.4.3 building for production...
+#10 5.004 transforming...
+#10 7.787 ✓ 1693 modules transformed.
+#10 7.908 rendering chunks...
+#10 7.981 computing gzip size...
+#10 7.993 dist/visual-directions.html                                       0.64 kB │ gzip:  0.39 kB
+#10 7.993 dist/design-system.html                                           0.78 kB │ gzip:  0.44 kB
+#10 7.993 dist/index.html                                                   1.19 kB │ gzip:  0.57 kB
+#10 7.993 dist/assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2        10.54 kB
+#10 7.993 dist/assets/onest-vietnamese-wght-normal-BBxOatbv.woff2          12.40 kB
+#10 7.993 dist/assets/onest-cyrillic-wght-normal-DayYxulF.woff2            15.86 kB
+#10 7.993 dist/assets/golos-text-cyrillic-ext-wght-normal-hICkpzq7.woff2   17.51 kB
+#10 7.993 dist/assets/onest-symbols-wght-normal-DxQzqQfC.woff2             18.17 kB
+#10 7.993 dist/assets/golos-text-latin-ext-wght-normal-B-I5lbAQ.woff2      19.18 kB
+#10 7.993 dist/assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2       22.03 kB
+#10 7.993 dist/assets/onest-math-wght-normal-Bl4ZGkZl.woff2                25.48 kB
+#10 7.993 dist/assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2           28.45 kB
+#10 7.993 dist/assets/onest-latin-wght-normal-Dun_Rd-l.woff2               33.76 kB
+#10 7.993 dist/assets/golos-text-latin-wght-normal-BS5oQT7X.woff2          37.92 kB
+#10 7.993 dist/assets/designSystem-FNfm3tBl.css                             3.67 kB │ gzip:  1.00 kB
+#10 7.993 dist/assets/visualDirections-DfcL5VGp.css                        20.27 kB │ gzip:  4.67 kB
+#10 7.993 dist/assets/index-_ZQ28S6W.css                                   97.19 kB │ gzip: 18.09 kB
+#10 7.994 dist/assets/api-lhbteOE_.js                                       1.49 kB │ gzip:  0.89 kB
+#10 7.994 dist/assets/index-CFGBp8rO.js                                     6.75 kB │ gzip:  2.65 kB
+#10 7.994 dist/assets/designSystem-CvGfizwD.js                             11.76 kB │ gzip:  3.77 kB
+#10 7.994 dist/assets/visualDirections-BgexF_sH.js                         18.38 kB │ gzip:  5.67 kB
+#10 7.994 dist/assets/app-Cl3qgVIj.js                                     221.13 kB │ gzip: 62.94 kB
+#10 7.994 dist/assets/ui-T0sHuj2l.js                                      235.23 kB │ gzip: 73.33 kB
+#10 7.994 ✓ built in 3.03s
+#10 DONE 8.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:d46ae3188ac65812f7e7f4cf2dcc4694771f1cd73d1f674ed50164ab39164183 done
+#11 exporting config sha256:1b2ee71585f8c926962716508382bf8df802abe3edf400046bb9e132f4a59f40 done
+#11 exporting attestation manifest sha256:84bd97a73ce5e99679a3bc9ae050be96c5a06b444cf377f1fc75007176bedd43 done
+#11 exporting manifest list sha256:8fb9d814f9658964f24826b1c4828414c463052107b1f2dab06b218294264723 done
+#11 naming to docker.io/library/energo-delo:row-hover-frontend done
+#11 unpacking to docker.io/library/energo-delo:row-hover-frontend 0.0s done
+#11 DONE 0.3s

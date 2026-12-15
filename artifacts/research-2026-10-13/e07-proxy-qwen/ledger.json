@@ -1,0 +1,79 @@
+{
+  "settings": {
+    "profile": "proxy-qwen-122b",
+    "analysis": "local-rules+model-missing-only",
+    "model": "qwen/qwen3.5-122b-a10b",
+    "baseline_manifest_sha256": "8434a8fa5f98f5ff2b7d8ee16f0d1a2bd52e53d8730965791db572ae9baee6f2",
+    "max_documents": 3,
+    "max_context_chars": 12000,
+    "max_output_tokens": 4096,
+    "reasoning": "low",
+    "retries": 0,
+    "budget_rub": 20.0,
+    "input_rub_per_million": 38.95,
+    "output_rub_per_million": 326.32,
+    "tariff_date": "2026-10-13"
+  },
+  "records": [
+    {
+      "file": "fssp/O_IP_ACT_REOPEN_CANCEL/fssp_013.xml",
+      "reservation_before": 0.0,
+      "status": "completed",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 3931,
+        "completion_tokens": 1001,
+        "total_tokens": 4932
+      },
+      "estimated_cost_rub": 0.47975877,
+      "reservation_after": 2.1544788200000005,
+      "elapsed_seconds": 21.726
+    },
+    {
+      "file": "fssp/O_IP_ACT_RETURN/fssp_018.pdf",
+      "reservation_before": 2.1544788200000005,
+      "status": "completed",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 3735,
+        "completion_tokens": 844,
+        "total_tokens": 4579
+      },
+      "estimated_cost_rub": 0.42089233000000004,
+      "reservation_after": 4.44006334,
+      "elapsed_seconds": 9.7904
+    },
+    {
+      "file": "ocr/writs_scan/ocr_015.pdf",
+      "reservation_before": 4.44006334,
+      "status": "completed",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 3009,
+        "completion_tokens": 5073,
+        "total_tokens": 8082
+      },
+      "estimated_cost_rub": 1.77262191,
+      "reservation_after": 6.5106828100000005,
+      "elapsed_seconds": 56.3036
+    }
+  ],
+  "reserved_rub": 6.5106828100000005,
+  "reservations": [
+    {
+      "input_token_estimate": 20998,
+      "output_token_limit": 4096,
+      "reserved_rub": 2.1544788200000005
+    },
+    {
+      "input_token_estimate": 24364,
+      "output_token_limit": 4096,
+      "reserved_rub": 2.28558452
+    },
+    {
+      "input_token_estimate": 18845,
+      "output_token_limit": 4096,
+      "reserved_rub": 2.07061947
+    }
+  ]
+}
