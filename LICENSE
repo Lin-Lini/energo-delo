@@ -1,0 +1,90 @@
+EnergoDelo View-Only License
+Version 1.0
+
+Copyright (c) 2026 Lin-Lini and the respective copyright holders.
+All rights reserved.
+
+1. Scope and ownership
+
+"Material" means the original source code, scripts, prompts, tests,
+documentation, designs, and other original project material accompanying this
+notice, but only to the extent that the relevant copyright holder has the
+right to license it under these terms. "Licensor" means that copyright holder
+with respect to their own Material. Ownership remains with the respective
+copyright holders; repository ownership does not transfer a contributor's
+rights to another person.
+
+Third-party software, fonts, libraries, datasets, court documents, and other
+externally sourced material are not relicensed by this notice. Their own
+licenses, notices, and applicable legal status continue to govern them.
+In particular, the notices in frontend/public/licenses/ remain in effect.
+
+2. Permission to view
+
+Subject to these terms, the Licensor permits you to access, read, and inspect
+the Material solely to understand the project. Temporary technical copies
+necessary for this viewing, such as a browser cache, are permitted for that
+purpose only. Copyright, attribution, and license notices must be retained
+in any copies permitted under this license.
+
+This is a proprietary, view-only license. It is not an open-source license
+and does not authorize use of the software.
+
+3. Rights not granted
+
+Except as stated in section 2 or preserved by section 4, you must obtain
+prior written permission from the relevant copyright holder(s) before you:
+
+- run, compile, test, install, deploy, host, or otherwise use the Material;
+- use the Material within an organization, a product, a service, or another
+  project, or incorporate or reuse it in whole or in protected parts;
+- copy, modify, translate, adapt, or create derivative works of the Material;
+- publish, distribute, sublicense, sell, rent, or otherwise supply the
+  Material, modified versions, or builds to another person;
+- use the Material to train or fine-tune models, or include it in training
+  datasets.
+
+These restrictions apply to commercial and non-commercial activities alike,
+including personal, internal, educational, and research use. Giving credit
+or making a project available without charge does not supply permission.
+No patent or trademark rights are granted. Rights not expressly granted
+remain reserved.
+
+4. GitHub terms, statutory rights, and existing permissions
+
+These terms do not override permissions granted directly under the applicable
+GitHub Terms of Service, including the permissions associated with viewing
+and forking a public repository through GitHub. Those platform permissions
+do not constitute an additional software-use license from the Licensor.
+
+Nothing in this license limits rights or exceptions that cannot lawfully be
+restricted, imposes restrictions on material outside the Licensor's rights,
+or revokes permissions validly granted under an earlier or separate license.
+Public access alone grants no additional permission beyond this license,
+applicable platform terms, and applicable law.
+
+5. Separate authorization
+
+Requests for a different license may be directed to the repository owner,
+Lin-Lini, through the contact information on https://github.com/Lin-Lini.
+Permission must be given in writing by the relevant copyright holder(s) and
+identify the permitted scope. A request, silence, access to the repository,
+or the presence of development instructions is not authorization. Permission
+from one contributor covers only rights that contributor can grant.
+
+6. Termination
+
+Permission under section 2 ends automatically if you breach these terms.
+You must then stop activities relying on that permission and remove copies
+made under it, except where retention is required by law. Termination does
+not affect independent rights preserved by section 4 or waive remedies for
+an earlier breach.
+
+7. Warranty and liability
+
+The Material is made available without assurances of accuracy, fitness,
+merchantability, non-infringement, availability, or support. It is not a
+promise of legally reliable document analysis or legal advice. To the
+extent permitted by applicable law, the copyright holders disclaim
+warranties and liability for loss or damage arising from the Material.
+This section does not exclude liability that cannot lawfully be excluded.
